@@ -179,7 +179,21 @@
     "connectedToCount": "收录在 {count} 个频道",
     "linksToCount": "链接到 {count} 个 Block",
     "linkedFromCount": "被 {count} 个 Block 链接",
-    "untitled": "（无标题）"
+    "untitled": "（无标题）",
+    "embedTool": "引用 Block",
+    "embedSearch": "搜索要引用的 Block…",
+    "embedNoMatch": "没有匹配的 Block",
+    "embedChange": "换一个",
+    "embedFrom": "引用自 {name}",
+    "embedOpen": "查看原 Block",
+    "embedRemoved": "引用的 Block 已被移除",
+    "usedIn": "用在 {count} 个地方",
+    "usedInHint": "修改这里，下面这些地方会一起更新。",
+    "usedInWiki": "Wiki 词条",
+    "usedInBlocks": "其他 Block",
+    "usedInChannels": "频道",
+    "usedInHidden": "另有 {count} 处不公开",
+    "editSyncNotice": "这个 Block 被用在 {count} 个地方，保存后会一起更新。"
   },
   "Feed": {
     "title": "动态",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "不认领",
     "claimCategoryLabel": "只认领这个分类（可选）",
     "claimCategoryPlaceholder": "如：基础保养，留空表示整个分类",
-    "claimHint": "认领后，本页和上级页面的维护者可以编辑这个分类下的单品。"
+    "claimHint": "认领后，本页和上级页面的维护者可以编辑这个分类下的单品。",
+    "viewBlock": "查看这个 Block"
   },
   "Theme": {
     "ariaLabel": "切换风格",

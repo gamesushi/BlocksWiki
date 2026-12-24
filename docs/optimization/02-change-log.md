@@ -203,3 +203,21 @@
 - 之前的 wiki 22 项、模板 17 项（按"三个模板都已启用"更新了 3 条断言）、权限 21 项全部通过。
 - 截图核对：首页、三个板块页、菜谱详情、地点详情、旅游浏览、英文美食页；Are.na 主题；手机 390px 无横向溢出；浏览器无报错、无 5xx。
 - 测试内容（菜谱、地点、心得，以及旧测试在菜谱启用后误建的 3 条）已删除，测试账号已封禁。改动前备份：`api/.tmp/backup_pre_5.68/data_pre_sections.db`。
+
+## 第九轮：Block 多处引用、一处修改全站生效
+**原则**：内容是一小段一小段的 Block；同一个 Block 可以被很多地方引用，引用处只存它的 id，显示时取最新内容。改一次，所有引用它的地方一起更新。
+
+| # | 改动 | 文件 |
+|---|---|---|
+| 79 | 编辑器新增「引用 Block」块工具：在正文里整块嵌入另一个 Block（存 `{type:'blockEmbed', data:{blockId}}`，不存内容副本） | `web/components/block-embed-tool.ts`、`block-editor.tsx` |
+| 80 | 渲染时批量取被嵌入 Block 的最新内容；只展开一层（防循环）；被删除时显示"引用的 Block 已被移除" | `web/lib/embeds.ts`、`web/lib/render-blocks.tsx` |
+| 81 | 嵌入也算 block→block 引用：保存时自动建边、计反链（和正文里的 /block 链接同一套） | `api/src/utils/reconcile-block-links.ts` |
+| 82 | Wiki 页引用的 Block 显示**完整最新内容**，不再只显示摘要 | `web/app/actions/wiki.ts`、`wiki-content.tsx` |
+| 83 | 新接口 `GET /blocks/:id/usages`：被哪些 Wiki 页、哪些 Block（链接或嵌入）、哪些频道用到；私密频道和草稿页只计数 | block controller / routes |
+| 84 | 详情页侧栏"用在 N 个地方"；编辑框顶部提示"被用在 N 个地方，保存后会一起更新" | `web/components/block-usages.tsx`、`edit-block-form.tsx` |
+| 85 | 顺带修复：正文文字写死了 `text-neutral-700`（深色主题看不清）；纯文字 Block 详情页顶部重复正文的色块；发布按钮旧样式 | `render-blocks.tsx`、block 详情页、`block-editor.tsx` |
+
+### 验证
+- 端到端 11 项通过：嵌入保存、建边、反链 +1、"用在哪里"列出 Wiki 与 Block、B 页和 Wiki 页显示 A 的内容；**只改 A 后，B 页和 Wiki 页都变成新内容**；A 删除后 B 显示"已移除"。
+- 浏览器实测：登录 → 发布页工具箱选「引用 Block」→ 搜索 → 选中 → 发布，新页面显示被引用内容和"引用自 … · 查看原 Block"。
+- `tsc`、ESLint（0 错误）、`next build` 通过；11 种语言 643 个键对齐。测试数据已删除，测试账号已封禁。

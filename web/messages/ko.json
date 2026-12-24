@@ -179,7 +179,21 @@
     "connectedToCount": "{count}개 채널에 연결됨",
     "linksToCount": "{count}개 Block으로 연결",
     "linkedFromCount": "{count}개 Block에서 연결됨",
-    "untitled": "(제목 없음)"
+    "untitled": "(제목 없음)",
+    "embedTool": "Block 삽입",
+    "embedSearch": "삽입할 Block 검색…",
+    "embedNoMatch": "일치하는 Block이 없습니다",
+    "embedChange": "바꾸기",
+    "embedFrom": "{name} 작성",
+    "embedOpen": "원본 Block 보기",
+    "embedRemoved": "삽입한 Block이 삭제되었습니다",
+    "usedIn": "{count}곳에서 사용 중",
+    "usedInHint": "여기를 고치면 아래 모든 곳이 함께 바뀝니다.",
+    "usedInWiki": "Wiki 항목",
+    "usedInBlocks": "다른 Block",
+    "usedInChannels": "채널",
+    "usedInHidden": "비공개 {count}곳 더",
+    "editSyncNotice": "이 Block은 {count}곳에서 사용 중입니다. 저장하면 모두 함께 바뀝니다."
   },
   "Feed": {
     "title": "피드",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "담당 안 함",
     "claimCategoryLabel": "이 카테고리만 (선택)",
     "claimCategoryPlaceholder": "예: 기초 스킨케어. 비우면 카테고리 전체",
-    "claimHint": "설정하면 이 페이지와 상위 페이지의 관리자가 이 카테고리의 제품을 편집할 수 있습니다."
+    "claimHint": "설정하면 이 페이지와 상위 페이지의 관리자가 이 카테고리의 제품을 편집할 수 있습니다.",
+    "viewBlock": "이 Block 보기"
   },
   "Theme": {
     "ariaLabel": "테마 전환",

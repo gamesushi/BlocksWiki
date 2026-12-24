@@ -179,7 +179,21 @@
     "connectedToCount": "Conectado a {count, plural, one {# canal} other {# canais}}",
     "linksToCount": "Liga para {count, plural, one {# Block} other {# Blocks}}",
     "linkedFromCount": "Citado por {count, plural, one {# Block} other {# Blocks}}",
-    "untitled": "Sem título"
+    "untitled": "Sem título",
+    "embedTool": "Incorporar Block",
+    "embedSearch": "Buscar um Block para incorporar…",
+    "embedNoMatch": "Nenhum Block corresponde",
+    "embedChange": "Trocar",
+    "embedFrom": "De {name}",
+    "embedOpen": "Abrir Block",
+    "embedRemoved": "O Block incorporado foi removido",
+    "usedIn": "Usado em {count, plural, one {# lugar} other {# lugares}}",
+    "usedInHint": "Edite aqui e todos os lugares abaixo são atualizados.",
+    "usedInWiki": "Entradas da Wiki",
+    "usedInBlocks": "Outros Blocks",
+    "usedInChannels": "Canais",
+    "usedInHidden": "{count, plural, one {# lugar privado} other {# lugares privados}}",
+    "editSyncNotice": "Este Block é usado em {count, plural, one {# lugar} other {# lugares}}; ao salvar, todos são atualizados."
   },
   "Feed": {
     "title": "Feed",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "Nenhuma",
     "claimCategoryLabel": "Só esta categoria (opcional)",
     "claimCategoryPlaceholder": "ex.: Cuidados; vazio = categoria inteira",
-    "claimHint": "Os responsáveis por esta página e pelas superiores poderão editar os produtos desta categoria."
+    "claimHint": "Os responsáveis por esta página e pelas superiores poderão editar os produtos desta categoria.",
+    "viewBlock": "Abrir este Block"
   },
   "Theme": {
     "ariaLabel": "Trocar tema",

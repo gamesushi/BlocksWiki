@@ -179,7 +179,21 @@
     "connectedToCount": "Connected to {count, plural, one {# channel} other {# channels}}",
     "linksToCount": "Links to {count, plural, one {# Block} other {# Blocks}}",
     "linkedFromCount": "Linked from {count, plural, one {# Block} other {# Blocks}}",
-    "untitled": "Untitled"
+    "untitled": "Untitled",
+    "embedTool": "Embed Block",
+    "embedSearch": "Search for a Block to embed…",
+    "embedNoMatch": "No matching Block",
+    "embedChange": "Change",
+    "embedFrom": "From {name}",
+    "embedOpen": "Open Block",
+    "embedRemoved": "The embedded Block was removed",
+    "usedIn": "Used in {count, plural, one {# place} other {# places}}",
+    "usedInHint": "Edit this and every place below updates with it.",
+    "usedInWiki": "Wiki entries",
+    "usedInBlocks": "Other Blocks",
+    "usedInChannels": "Channels",
+    "usedInHidden": "{count, plural, one {# private place} other {# private places}}",
+    "editSyncNotice": "This Block is used in {count, plural, one {# place} other {# places}}; saving updates all of them."
   },
   "Feed": {
     "title": "Feed",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "None",
     "claimCategoryLabel": "Only this category (optional)",
     "claimCategoryPlaceholder": "e.g. Skincare; leave empty for the whole category",
-    "claimHint": "Maintainers of this page and its parents can then edit products in this category."
+    "claimHint": "Maintainers of this page and its parents can then edit products in this category.",
+    "viewBlock": "Open this Block"
   },
   "Theme": {
     "ariaLabel": "Switch theme",

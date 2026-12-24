@@ -233,3 +233,22 @@ export async function revertBlock(
     return { ok: false, error: t('saveFailed') };
   }
 }
+
+export type BlockUsages = {
+  total: number;
+  wiki: { slug: string; title: string }[];
+  blocks: { documentId: string; excerpt: string }[];
+  channels: { slug: string; title: string }[];
+  /** 私密频道、草稿 Wiki 页：只计数不列出 */
+  hidden: number;
+};
+
+/** 这个 Block 被用在哪里（Wiki 页、其他 Block 的链接或嵌入、频道） */
+export async function getBlockUsages(documentId: string): Promise<BlockUsages | null> {
+  try {
+    const res = await strapiFetch<{ data: BlockUsages }>(`/blocks/${encodeURIComponent(documentId)}/usages`, { revalidate: 0 });
+    return res.data;
+  } catch {
+    return null;
+  }
+}

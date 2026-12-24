@@ -15,6 +15,9 @@ import { getMyReactionState } from '@/app/actions/reactions';
 import { getAvatarMap } from '@/app/actions/profile';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
 import { RenderBlocks } from '@/lib/render-blocks';
+import { collectEmbedIds, fetchEmbeds } from '@/lib/embeds';
+import { getBlockUsages } from '@/app/actions/blocks';
+import { BlockUsages } from '@/components/block-usages';
 import { sourceHost } from '@/lib/markdown';
 import { ConnectButton } from '@/components/connect-button';
 import { DeleteButton } from '@/components/delete-button';
@@ -151,6 +154,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const outgoingLinks = outgoingRes.data;
   const incomingLinks = incomingRes.data;
   const tpl = block.templateKey && block.templateKey !== 'beauty' ? await getTemplate(block.templateKey) : null;
+  const [embeds, usages] = await Promise.all([fetchEmbeds(collectEmbedIds(block.content)), getBlockUsages(block.documentId)]);
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
   const isAuthor = me?.username === block.creatorName;
@@ -205,7 +209,8 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
 
       {/* 题图 hero：有 coverImageUrl 显示真图，否则按标题自动生成美术字题图 */}
       {/* 单品已在产品卡里展示原图，不再重复一张放大模糊的横幅 */}
-      {!block.templateKey && !block.productAttrs && (
+      {/* 只有真的有题图才显示横幅；纯文字 Block 的横幅只会把正文再重复一遍 */}
+      {!block.templateKey && !block.productAttrs && block.coverImageUrl && (
         <div className="bw-thumb mx-auto mb-8 h-52 max-w-screen-xl">
           <BlockCover block={block} size="hero" className="h-full w-full" />
         </div>
@@ -231,6 +236,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           )}
           <RenderBlocks
             content={block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') ? stripProductEcho(block.content) : block.content}
+            embeds={embeds}
           />
         </article>
 
@@ -369,6 +375,9 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               </ul>
           </div>
           )}
+
+          {/* 用在哪里：改这个 Block，这些地方一起更新 */}
+          {usages && usages.total > 0 && <BlockUsages usages={usages} />}
 
           {/* 评论 */}
           <CommentSection

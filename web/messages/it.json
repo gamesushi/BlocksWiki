@@ -179,7 +179,21 @@
     "connectedToCount": "Collegato a {count, plural, one {# canale} other {# canali}}",
     "linksToCount": "Rimanda a {count, plural, one {# Block} other {# Block}}",
     "linkedFromCount": "Citato da {count, plural, one {# Block} other {# Block}}",
-    "untitled": "Senza titolo"
+    "untitled": "Senza titolo",
+    "embedTool": "Incorpora Block",
+    "embedSearch": "Cerca un Block da incorporare…",
+    "embedNoMatch": "Nessun Block corrispondente",
+    "embedChange": "Cambia",
+    "embedFrom": "Da {name}",
+    "embedOpen": "Apri il Block",
+    "embedRemoved": "Il Block incorporato è stato rimosso",
+    "usedIn": "Usato in {count, plural, one {# punto} other {# punti}}",
+    "usedInHint": "Modificalo qui e tutti i punti sotto si aggiornano.",
+    "usedInWiki": "Voci Wiki",
+    "usedInBlocks": "Altri Block",
+    "usedInChannels": "Canali",
+    "usedInHidden": "{count, plural, one {# punto privato} other {# punti privati}}",
+    "editSyncNotice": "Questo Block è usato in {count, plural, one {# punto} other {# punti}}; salvando si aggiornano tutti."
   },
   "Feed": {
     "title": "Feed",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "Nessuna",
     "claimCategoryLabel": "Solo questa categoria (facoltativo)",
     "claimCategoryPlaceholder": "es. Cura della pelle; vuoto = intera categoria",
-    "claimHint": "I responsabili di questa pagina e delle superiori potranno modificare i prodotti di questa categoria."
+    "claimHint": "I responsabili di questa pagina e delle superiori potranno modificare i prodotti di questa categoria.",
+    "viewBlock": "Apri questo Block"
   },
   "Theme": {
     "ariaLabel": "Cambia tema",

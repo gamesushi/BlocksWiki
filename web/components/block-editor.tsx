@@ -16,6 +16,7 @@ import {
 import { useTranslations } from 'next-intl';
 import type EditorJS from '@editorjs/editorjs';
 import { BlockLinkInlineTool, WikiLinkInlineTool } from '@/components/block-link-inline-tool';
+import { BlockEmbedTool } from '@/components/block-embed-tool';
 import { createBlock, type TemplatePayload } from '@/app/actions/blocks';
 import type { EditorJsOutput } from '@/lib/types';
 
@@ -137,6 +138,8 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
           holder: HOLDER_ID,
           placeholder: t('editorPlaceholder'),
           minHeight: 120,
+          // 工具箱里显示的工具名按工具的 toolbox.title 查表；「引用 Block」用本地化名称
+          i18n: { messages: { toolNames: { Block: t('embedTool') } } },
           // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
           ...(initialData ? { data: initialData as any } : {}),
           tools: {
@@ -148,6 +151,16 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
             },
             list: { class: List, inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'] },
             quote: { class: Quote, inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'] },
+            // 整块引用另一个 Block：显示它的实时内容，对方改了这里跟着变
+            blockEmbed: {
+              class: BlockEmbedTool,
+              config: {
+                title: t('embedTool'),
+                placeholder: t('embedSearch'),
+                empty: t('embedNoMatch'),
+                change: t('embedChange'),
+              },
+            },
             blockLink: {
               // 选中文字 → 弹搜索框 → 选 block → 包成 /block/<id> 链接，
               // 由 reconcile 在保存时自动建 Connection 边并记反链。
@@ -218,7 +231,7 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
               type="button"
               onClick={submit}
               disabled={isPending}
-              className="rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-content shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-40"
+              className="bw-btn px-6 py-2.5"
             >
               {isPending ? tc('saving') : (submitLabel ?? t('publishBlock'))}
             </button>

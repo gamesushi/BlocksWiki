@@ -179,7 +179,21 @@
     "connectedToCount": "Relié à {count, plural, one {# chaîne} other {# chaînes}}",
     "linksToCount": "Renvoie vers {count, plural, one {# Block} other {# Blocks}}",
     "linkedFromCount": "Cité par {count, plural, one {# Block} other {# Blocks}}",
-    "untitled": "Sans titre"
+    "untitled": "Sans titre",
+    "embedTool": "Intégrer un Block",
+    "embedSearch": "Chercher un Block à intégrer…",
+    "embedNoMatch": "Aucun Block correspondant",
+    "embedChange": "Changer",
+    "embedFrom": "De {name}",
+    "embedOpen": "Ouvrir le Block",
+    "embedRemoved": "Le Block intégré a été supprimé",
+    "usedIn": "Utilisé à {count, plural, one {# endroit} other {# endroits}}",
+    "usedInHint": "Modifiez-le ici : tous les endroits ci-dessous suivent.",
+    "usedInWiki": "Entrées Wiki",
+    "usedInBlocks": "Autres Blocks",
+    "usedInChannels": "Chaînes",
+    "usedInHidden": "{count, plural, one {# endroit privé} other {# endroits privés}}",
+    "editSyncNotice": "Ce Block est utilisé à {count, plural, one {# endroit} other {# endroits}} ; l’enregistrer les met tous à jour."
   },
   "Feed": {
     "title": "Fil",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "Aucune",
     "claimCategoryLabel": "Seulement cette catégorie (facultatif)",
     "claimCategoryPlaceholder": "ex. Soin ; vide = toute la catégorie",
-    "claimHint": "Les responsables de cette page et de ses parents pourront modifier les produits de cette catégorie."
+    "claimHint": "Les responsables de cette page et de ses parents pourront modifier les produits de cette catégorie.",
+    "viewBlock": "Ouvrir ce Block"
   },
   "Theme": {
     "ariaLabel": "Changer de thème",

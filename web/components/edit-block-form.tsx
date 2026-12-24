@@ -22,6 +22,7 @@ export function EditBlockForm({
   initialAttrs = null,
   revision,
   canChangeTemplate = true,
+  usageCount = 0,
 }: {
   documentId: string;
   initialData: EditorJsOutput;
@@ -34,6 +35,8 @@ export function EditBlockForm({
   /** 共管内容的当前版本号；有值时保存带上它，并显示"修改说明" */
   revision?: number;
   canChangeTemplate?: boolean;
+  /** 这个 Block 被用在几处：改了会同步到那里 */
+  usageCount?: number;
 }) {
   const router = useRouter();
   const editorRef = useRef<BlockEditorHandle>(null);
@@ -65,6 +68,9 @@ export function EditBlockForm({
       >
         {/* 题图 + 描述区 */}
         <div className="max-h-[45%] shrink-0 space-y-3 overflow-y-auto border-b border-base-300 px-6 pb-3 pt-5">
+          {usageCount > 0 && (
+            <p className="bw-tag w-fit px-2.5 py-1 text-xs">{tBlock('editSyncNotice', { count: usageCount })}</p>
+          )}
           <div>
             <label className="mb-1 block text-xs font-medium text-base-content/60">
               {tBlock('coverUrlLabel')}

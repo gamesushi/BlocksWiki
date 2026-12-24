@@ -159,14 +159,18 @@ export async function WikiContent({
           return (
             <figure key={si} className="bw-card group p-5">
               {item.note && <figcaption className="mb-3 bw-sep">{item.note}</figcaption>}
-              <p className="whitespace-pre-line text-sm leading-relaxed text-base-content/80">
-                {item.block.excerpt}
-              </p>
+              {item.content?.blocks?.length ? (
+                <div className="text-[15px]">
+                  <RenderBlocks content={item.content} />
+                </div>
+              ) : (
+                <p className="whitespace-pre-line text-sm leading-relaxed text-base-content/80">{item.block.excerpt}</p>
+              )}
               <Link
                 href={`/block/${item.block.documentId}`}
                 className="mt-3 inline-flex items-center gap-1 text-xs bw-muted hover:text-base-content"
               >
-                {'查看完整内容'}
+                {t('viewBlock')}
                 <span className="transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
               {item.block.sourceUrl &&

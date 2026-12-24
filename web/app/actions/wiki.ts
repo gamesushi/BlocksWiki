@@ -4,6 +4,7 @@ import { revalidatePath, updateTag } from 'next/cache';
 import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
 import { includeAllStances } from '@/lib/blocks-query';
+import { fetchEmbeds } from '@/lib/embeds';
 import type {
   Block,
   Channel,
@@ -42,7 +43,7 @@ export async function getWikiPage(slug: string): Promise<WikiPage | null> {
 
 export type ResolvedItem =
   | { type: 'text'; content: EditorJsOutput }
-  | { type: 'block'; note?: string; blockId: string; block: Block | null }
+  | { type: 'block'; note?: string; blockId: string; block: Block | null; content?: EditorJsOutput | null }
   | { type: 'channel'; note?: string; channel: Channel | null }
   | {
       type: 'opinions';
@@ -166,12 +167,23 @@ export async function resolveWikiItems(items: WikiItem[], slug?: string): Promis
   ]);
 
   const opinionBySlot = new Map(opinionResults.map((r) => [r.slot, r]));
+  // 引用的 Block 取完整正文（Wiki 页里显示的是它的最新内容：改那个 Block，这里跟着变）。
+  // 只取被引用的那几条，且走独立批量查询，不把大字段塞进上面的轻量列表。
+  const embedded = await fetchEmbeds(blockIds.slice(0, 60));
+  const contentMap: Record<string, EditorJsOutput | null> = {};
+  for (const [id, b] of Object.entries(embedded)) contentMap[id] = b?.content ?? null;
 
   return items.map((it, slot): ResolvedItem => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
     if (it.type === 'text') return { type: 'text', content: it.content as any };
     if (it.type === 'block')
-      return { type: 'block', note: it.note, blockId: it.blockId, block: blockMap.get(it.blockId) ?? null };
+      return {
+        type: 'block',
+        note: it.note,
+        blockId: it.blockId,
+        block: blockMap.get(it.blockId) ?? null,
+        content: contentMap[it.blockId] ?? null,
+      };
     if (it.type === 'opinions') {
       const got = opinionBySlot.get(slot);
       const topN = Math.min(10, Math.max(1, it.topN ?? 1));

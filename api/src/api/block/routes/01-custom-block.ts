@@ -17,6 +17,12 @@ export default {
     },
     {
       method: 'GET',
+      path: '/blocks/:id/usages',
+      handler: 'block.usages',
+      config: { policies: [] },
+    },
+    {
+      method: 'GET',
       path: '/blocks/:id/revisions',
       handler: 'block.revisions',
       config: { policies: [] },

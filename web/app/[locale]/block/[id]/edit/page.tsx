@@ -7,6 +7,7 @@ import { getSession } from '@/app/actions/auth';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
 import { EditBlockForm } from '@/components/edit-block-form';
 import { getTemplates } from '@/app/actions/templates';
+import { getBlockUsages } from '@/app/actions/blocks';
 import type { Block } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,7 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
     notFound();
   }
 
-  const [session, templates] = await Promise.all([getSession(), getTemplates()]);
+  const [session, templates, usages] = await Promise.all([getSession(), getTemplates(), getBlockUsages(id)]);
   // 后端算好的权限（作者本人，或锁定单品的管理员/分类维护者）
   const canEdit = block.viewerCan ? block.viewerCan.edit : session?.me.username === block.creatorName;
   if (!session || !canEdit) {
@@ -45,6 +46,7 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
       initialAttrs={(block.productAttrs as Record<string, unknown> | null) ?? null}
       revision={block.coManaged ? block.revision ?? 1 : undefined}
       canChangeTemplate={!!block.viewerCan?.admin || !block.templateKey}
+      usageCount={usages?.total ?? 0}
     />
   );
 }

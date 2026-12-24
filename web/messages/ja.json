@@ -179,7 +179,21 @@
     "connectedToCount": "{count} 個のチャンネルに接続",
     "linksToCount": "{count} 個の Block にリンク",
     "linkedFromCount": "{count} 個の Block からリンク",
-    "untitled": "（無題）"
+    "untitled": "（無題）",
+    "embedTool": "Block を埋め込む",
+    "embedSearch": "埋め込む Block を検索…",
+    "embedNoMatch": "該当する Block がありません",
+    "embedChange": "変更",
+    "embedFrom": "{name} より",
+    "embedOpen": "元の Block を見る",
+    "embedRemoved": "埋め込んだ Block は削除されました",
+    "usedIn": "{count} か所で使われています",
+    "usedInHint": "ここを編集すると、下の場所もすべて更新されます。",
+    "usedInWiki": "Wiki 項目",
+    "usedInBlocks": "ほかの Block",
+    "usedInChannels": "チャンネル",
+    "usedInHidden": "ほかに非公開の {count} か所",
+    "editSyncNotice": "この Block は {count} か所で使われています。保存するとすべて更新されます。"
   },
   "Feed": {
     "title": "フィード",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "担当しない",
     "claimCategoryLabel": "このカテゴリのみ（任意）",
     "claimCategoryPlaceholder": "例：基礎スキンケア。空欄ならカテゴリ全体",
-    "claimHint": "設定すると、このページと上位ページのメンテナーがこのカテゴリの商品を編集できます。"
+    "claimHint": "設定すると、このページと上位ページのメンテナーがこのカテゴリの商品を編集できます。",
+    "viewBlock": "この Block を見る"
   },
   "Theme": {
     "ariaLabel": "テーマを切り替え",

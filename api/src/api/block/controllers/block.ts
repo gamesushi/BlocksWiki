@@ -289,6 +289,55 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     return { data: updated };
   },
 
+  /**
+   * GET /blocks/:id/usages —— 这个 Block 被用在哪里（改一处，这些地方一起更新）。
+   * Wiki 页：items 里引用了它（按 JSON 文本匹配，Wiki 页数量小）；
+   * 其他 Block：正文链接或嵌入了它（block→block 边）；频道：被连结进的频道。
+   * 私密频道与草稿 Wiki 页只计数、不列出标题。
+   */
+  async usages(ctx) {
+    const documentId = ctx.params.id;
+    if (!/^[A-Za-z0-9]+$/.test(documentId ?? '')) return ctx.badRequest();
+    const exists = await strapi.db.query(BLOCK_UID).count({ where: { documentId } });
+    if (!exists) return ctx.notFound();
+
+    const knex = strapi.db.connection;
+    const needle = `%"blockId":"${documentId}"%`;
+    const wikiRows: any[] = await knex('wiki_pages').select('slug', 'title', 'published').where('items', 'like', needle);
+    const refRows: any[] = await knex.raw(
+      `SELECT b.document_id AS id, b.excerpt AS excerpt
+         FROM connections c
+         JOIN connections_target_block_lnk t ON t.connection_id = c.id
+         JOIN blocks tb ON tb.id = t.block_id
+         JOIN connections_block_lnk s ON s.connection_id = c.id
+         JOIN blocks b ON b.id = s.block_id
+        WHERE tb.document_id = ? AND c.pair_key LIKE 'blk:%'`,
+      [documentId]
+    );
+    const chanRows: any[] = await knex.raw(
+      `SELECT ch.slug AS slug, ch.title AS title, ch.visibility AS visibility
+         FROM connections c
+         JOIN connections_block_lnk s ON s.connection_id = c.id
+         JOIN blocks b ON b.id = s.block_id
+         JOIN connections_channel_lnk l ON l.connection_id = c.id
+         JOIN channels ch ON ch.id = l.channel_id
+        WHERE b.document_id = ?`,
+      [documentId]
+    );
+    const wiki = wikiRows.filter((w) => w.published).map((w) => ({ slug: w.slug, title: w.title }));
+    const channels = chanRows.filter((c) => c.visibility !== 'private').map((c) => ({ slug: c.slug, title: c.title }));
+    const blocks = refRows.map((r) => ({ documentId: r.id, excerpt: r.excerpt }));
+    return {
+      data: {
+        total: wikiRows.length + chanRows.length + refRows.length,
+        wiki,
+        blocks,
+        channels,
+        hidden: wikiRows.length - wiki.length + (chanRows.length - channels.length),
+      },
+    };
+  },
+
   /** GET /blocks/:id/revisions?page=N —— 共管内容的版本列表 */
   async revisions(ctx) {
     const documentId = ctx.params.id;

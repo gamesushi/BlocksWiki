@@ -179,7 +179,21 @@
     "connectedToCount": "收錄在 {count} 個頻道",
     "linksToCount": "連到 {count} 個 Block",
     "linkedFromCount": "被 {count} 個 Block 連結",
-    "untitled": "（無標題）"
+    "untitled": "（無標題）",
+    "embedTool": "引用 Block",
+    "embedSearch": "搜尋要引用的 Block…",
+    "embedNoMatch": "沒有符合的 Block",
+    "embedChange": "換一個",
+    "embedFrom": "引用自 {name}",
+    "embedOpen": "查看原 Block",
+    "embedRemoved": "引用的 Block 已被移除",
+    "usedIn": "用在 {count} 個地方",
+    "usedInHint": "修改這裡，下面這些地方會一起更新。",
+    "usedInWiki": "Wiki 詞條",
+    "usedInBlocks": "其他 Block",
+    "usedInChannels": "頻道",
+    "usedInHidden": "另有 {count} 處不公開",
+    "editSyncNotice": "這個 Block 被用在 {count} 個地方，儲存後會一起更新。"
   },
   "Feed": {
     "title": "動態",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "不認領",
     "claimCategoryLabel": "只認領這個分類（選填）",
     "claimCategoryPlaceholder": "如：基礎保養，留空表示整個分類",
-    "claimHint": "認領後，本頁和上層頁面的維護者可以編輯這個分類下的單品。"
+    "claimHint": "認領後，本頁和上層頁面的維護者可以編輯這個分類下的單品。",
+    "viewBlock": "查看這個 Block"
   },
   "Theme": {
     "ariaLabel": "切換風格",

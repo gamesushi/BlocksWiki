@@ -37,6 +37,7 @@ const READ_ACTIONS = [
   // 共管内容（单品、词条）的版本历史公开可读
   'api::block.block.revisions',
   'api::block.block.revisionDetail',
+  'api::block.block.usages',
   // 分类模板定义与筛选项计数
   'api::template.template.list',
   'api::template.template.facets',

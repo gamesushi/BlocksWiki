@@ -179,7 +179,21 @@
     "connectedToCount": "Связано с каналами: {count}",
     "linksToCount": "Ссылается на Block: {count}",
     "linkedFromCount": "Ссылаются Block: {count}",
-    "untitled": "Без названия"
+    "untitled": "Без названия",
+    "embedTool": "Вставить Block",
+    "embedSearch": "Найти Block для вставки…",
+    "embedNoMatch": "Подходящих Block нет",
+    "embedChange": "Заменить",
+    "embedFrom": "Автор: {name}",
+    "embedOpen": "Открыть Block",
+    "embedRemoved": "Вставленный Block удалён",
+    "usedIn": "Используется в местах: {count}",
+    "usedInHint": "Измените здесь — все места ниже обновятся вместе.",
+    "usedInWiki": "Статьи Wiki",
+    "usedInBlocks": "Другие Block",
+    "usedInChannels": "Каналы",
+    "usedInHidden": "Ещё скрытых мест: {count}",
+    "editSyncNotice": "Этот Block используется в местах: {count}. После сохранения обновятся все."
   },
   "Feed": {
     "title": "Лента",
@@ -388,7 +402,8 @@
     "claimTemplateNone": "Нет",
     "claimCategoryLabel": "Только эта категория (необязательно)",
     "claimCategoryPlaceholder": "напр. Уход; пусто = вся категория",
-    "claimHint": "Кураторы этой страницы и родительских смогут редактировать товары этой категории."
+    "claimHint": "Кураторы этой страницы и родительских смогут редактировать товары этой категории.",
+    "viewBlock": "Открыть этот Block"
   },
   "Theme": {
     "ariaLabel": "Переключить тему",
