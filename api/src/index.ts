@@ -34,6 +34,9 @@ const READ_ACTIONS = [
   'plugin::users-permissions.user.find',
   // 关注/粉丝列表：个人页本来就公开，列表同样公开可读
   'api::follow.follow.list',
+  // 共管内容（单品、词条）的版本历史公开可读
+  'api::block.block.revisions',
+  'api::block.block.revisionDetail',
   // 分类模板定义与筛选项计数
   'api::template.template.list',
   'api::template.template.facets',
@@ -47,6 +50,7 @@ const GRANTS: Record<string, string[]> = {
     'api::block.block.update',
     'api::block.block.updateDescription',
     'api::block.block.delete',
+    'api::block.block.revert',
     // 立场切换：路由对登录用户开放，controller 内校验 isAdmin（与 wiki 写操作同款）
     'api::block.block.setStance',
     'api::comment.comment.create',
@@ -171,6 +175,9 @@ const INDEX_STATEMENTS = [
   'CREATE INDEX IF NOT EXISTS idx_block_tpl_cbr ON blocks (template_key, facet_category, facet_brand, facet_region, hidden)',
   'CREATE INDEX IF NOT EXISTS idx_block_tpl_rbc ON blocks (template_key, facet_region, facet_brand, facet_category, hidden)',
   'CREATE INDEX IF NOT EXISTS idx_block_tpl_brc ON blocks (template_key, facet_brand, facet_region, facet_category, hidden)',
+  // 共管内容版本：按 block 取列表、按版本取快照；按模板找认领它的 Wiki 页
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_block_rev_ver ON block_revisions (block_document_id, version)',
+  'CREATE INDEX IF NOT EXISTS idx_wiki_tpl ON wiki_pages (template_key)',
   'CREATE INDEX IF NOT EXISTS idx_block_tpl_score ON blocks (template_key, facet_score DESC)',
   // 更新查询规划器的统计信息（只分析需要的表，开销很小），否则多个索引并存时可能选错
   'PRAGMA optimize',

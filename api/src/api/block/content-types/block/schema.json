@@ -161,6 +161,11 @@
     "facetScore": {
       "type": "float",
       "description": "派生排序列：0–1 归一化评分。"
+    },
+    "revision": {
+      "type": "integer",
+      "min": 1,
+      "description": "乐观锁版本号。空等同于 1（从未被编辑过的导入数据）。"
     }
   }
 }

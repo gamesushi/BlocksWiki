@@ -5,6 +5,37 @@
  */
 import { factories } from '@strapi/strapi';
 import { getTemplate, sanitizeAttrs } from '../../../utils/templates';
+import {
+  blockPerms,
+  isCoManaged,
+  ensureBaseline,
+  writeBlockRevision,
+  listBlockRevisions,
+  getBlockRevision,
+} from '../../../utils/block-perms';
+
+const BLOCK_UID = 'api::block.block';
+const PERM_FIELDS = ['documentId', 'locked', 'templateKey', 'facetCategory'];
+
+/**
+ * 乐观锁：把 revision 从 expected 原子地加 1。从未编辑过的行 revision 为空，视同 1。
+ * 返回新版本号；被别人抢先改过返回 null。
+ */
+async function bumpRevision(strapi: any, documentId: string, expected: number): Promise<number | null> {
+  const where =
+    expected === 1
+      ? { documentId, $or: [{ revision: 1 }, { revision: null }] }
+      : { documentId, revision: expected };
+  const res = await strapi.db.query(BLOCK_UID).updateMany({ where, data: { revision: expected + 1 } });
+  return res?.count ? expected + 1 : null;
+}
+
+function conflict(ctx: any, current: number) {
+  ctx.status = 409;
+  return {
+    error: { status: 409, name: 'ConflictError', message: '这条内容刚被别人修改过。', details: { currentRevision: current } },
+  };
+}
 
 type EditorJsBlock = { id?: string; type: string; data: Record<string, any> };
 type EditorJsOutput = { time?: number; version?: string; blocks: EditorJsBlock[] };
@@ -99,14 +130,6 @@ function callerSpecifiedStance(ctx: any): boolean {
   return (ctx.query as any)?.filters?.stance !== undefined;
 }
 
-/** locked 的 Block 只有管理员能写；未锁定的沿用"仅作者本人"。 */
-function canWriteBlock(ctx: any, block: any): boolean {
-  const user = ctx.state.user;
-  if (!user) return false;
-  if (block?.locked) return !!user.isAdmin;
-  return block?.creator?.id === user.id;
-}
-
 export default factories.createCoreController('api::block.block', ({ strapi }) => ({
   /**
    * 列表：被审核下架的 Block 对普通用户隐藏（管理员仍可见，便于复核）；
@@ -127,6 +150,19 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     const data = (res as any)?.data;
     if (data && data.hidden && !ctx.state.user?.isAdmin) {
       return ctx.notFound('内容已被下架');
+    }
+    if (data?.documentId) {
+      // 当前访问者的权限：前端据此决定是否显示编辑、历史、回滚入口
+      const row: any = await strapi.db.query(BLOCK_UID).findOne({
+        where: { documentId: data.documentId },
+        select: [...PERM_FIELDS, 'revision'],
+        populate: { creator: { select: ['id'] } },
+      });
+      if (row) {
+        data.viewerCan = await blockPerms(strapi, ctx.state.user, row);
+        data.revision = row.revision ?? 1;
+        data.coManaged = isCoManaged(row);
+      }
     }
     return res;
   },
@@ -177,7 +213,8 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     if (!user) return ctx.unauthorized('登录后才能编辑 Block。');
 
     const documentId = ctx.params.id;
-    const { content, blockType, tags, coverImageUrl, templateKey, productAttrs } = ctx.request.body?.data ?? {};
+    const { content, blockType, tags, coverImageUrl, templateKey, productAttrs, baseRevision, summary } =
+      ctx.request.body?.data ?? {};
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -185,24 +222,39 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       return ctx.badRequest('不能保存空 Block。');
     }
 
-    const block = await strapi.documents('api::block.block').findOne({
-      documentId,
-      fields: ['documentId', 'locked', 'productAttrs'],
-      populate: { creator: { fields: ['id'] } },
+    const block: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS, 'productAttrs', 'content', 'creatorName', 'revision'],
+      populate: { creator: { select: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (!canWriteBlock(ctx, block)) {
+    const can = await blockPerms(strapi, user, block);
+    if (!can.edit) {
       return ctx.forbidden(
-        (block as any).locked
-          ? '该内容已被 Wiki 锁定，仅管理员可编辑。'
-          : '只能编辑自己发布的 Block。'
+        block.locked ? '该内容由 Wiki 维护，只有管理员和该分类的维护者可以编辑。' : '只能编辑自己发布的 Block。'
       );
     }
+    // 维护者不能把单品改成别的类型，也不能去掉类型（结构由管理员决定）
+    if (!can.admin && block.locked && templateKey !== undefined && templateKey !== block.templateKey) {
+      return ctx.forbidden('只有管理员可以更改内容类型。');
+    }
 
-    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs, (block as any).productAttrs);
+    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs, block.productAttrs);
     if (!tplData.ok) return ctx.badRequest(tplData.error);
     const safeTags = await resolveTagIds(strapi, tags);
     const safeCover = sanitizeCoverUrl(coverImageUrl);
+
+    // 共管内容：带版本号保存，留快照
+    const coManaged = isCoManaged(block);
+    let nextRevision: number | null = null;
+    if (coManaged) {
+      const current = block.revision ?? 1;
+      if (baseRevision === undefined && !can.admin) return ctx.badRequest('缺少 baseRevision。');
+      const expected = baseRevision === undefined ? current : Number(baseRevision);
+      await ensureBaseline(strapi, block);
+      nextRevision = await bumpRevision(strapi, documentId, expected);
+      if (nextRevision === null) return conflict(ctx, current);
+    }
 
     const updated = await strapi.documents('api::block.block').update({
       documentId,
@@ -215,8 +267,111 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       },
       populate: { creator: { fields: ['id', 'username'] } },
     });
+    if (coManaged && nextRevision !== null) {
+      await writeBlockRevision(strapi, {
+        blockDocumentId: documentId,
+        version: nextRevision,
+        action: 'update',
+        content: (updated as any).content,
+        productAttrs: (updated as any).productAttrs ?? null,
+        templateKey: (updated as any).templateKey ?? null,
+        summary,
+        editorId: user.id,
+        editorName: user.username,
+      });
+    }
     return { data: updated };
   },
+
+  /** GET /blocks/:id/revisions?page=N —— 共管内容的版本列表 */
+  async revisions(ctx) {
+    const documentId = ctx.params.id;
+    const row: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS, 'hidden', 'revision', 'excerpt'],
+      populate: { creator: { select: ['id'] } },
+    });
+    if (!row || (row.hidden && !ctx.state.user?.isAdmin)) return ctx.notFound();
+    const page = Math.max(1, parseInt((ctx.query as any).page ?? '1', 10) || 1);
+    const pageSize = 30;
+    const { total, rows } = await listBlockRevisions(strapi, documentId, page, pageSize);
+    return {
+      data: rows,
+      meta: {
+        pagination: { page, pageSize, total },
+        block: { documentId, excerpt: row.excerpt, revision: row.revision ?? 1 },
+        viewerCan: await blockPerms(strapi, ctx.state.user, row),
+      },
+    };
+  },
+
+  /** GET /blocks/:id/revisions/:version —— 某版快照 + 上一版 */
+  async revisionDetail(ctx) {
+    const documentId = ctx.params.id;
+    const v = parseInt(ctx.params.version, 10);
+    if (!Number.isInteger(v) || v < 1) return ctx.badRequest('version 非法。');
+    const row: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS, 'hidden', 'revision', 'excerpt'],
+      populate: { creator: { select: ['id'] } },
+    });
+    if (!row || (row.hidden && !ctx.state.user?.isAdmin)) return ctx.notFound();
+    const cur = await getBlockRevision(strapi, documentId, v);
+    if (!cur) return ctx.notFound();
+    const prev = v > 1 ? await getBlockRevision(strapi, documentId, v - 1) : null;
+    return {
+      data: { current: cur, previous: prev },
+      meta: {
+        block: { documentId, excerpt: row.excerpt, revision: row.revision ?? 1 },
+        viewerCan: await blockPerms(strapi, ctx.state.user, row),
+      },
+    };
+  },
+
+  /** POST /blocks/:id/revert  body: { version, baseRevision } —— 把某版写回为新的一版 */
+  async revert(ctx) {
+    const user = ctx.state.user;
+    if (!user) return ctx.unauthorized();
+    const documentId = ctx.params.id;
+    const row: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS, 'revision'],
+      populate: { creator: { select: ['id'] } },
+    });
+    if (!row) return ctx.notFound();
+    if (!(await blockPerms(strapi, user, row)).edit) return ctx.forbidden('你没有编辑这条内容的权限。');
+
+    const { version, baseRevision } = ctx.request.body ?? {};
+    const target: any = await getBlockRevision(strapi, documentId, Number(version));
+    if (!target) return ctx.notFound('找不到这个版本。');
+    const expected = Number(baseRevision);
+    if (!Number.isInteger(expected)) return ctx.badRequest('缺少 baseRevision。');
+    const next = await bumpRevision(strapi, documentId, expected);
+    if (next === null) return conflict(ctx, row.revision ?? 1);
+
+    await strapi.documents(BLOCK_UID).update({
+      documentId,
+      data: {
+        content: target.content,
+        productAttrs: target.productAttrs ?? null,
+        templateKey: target.templateKey ?? null,
+      },
+    });
+    await writeBlockRevision(strapi, {
+      blockDocumentId: documentId,
+      version: next,
+      action: 'revert',
+      content: target.content,
+      productAttrs: target.productAttrs ?? null,
+      templateKey: target.templateKey ?? null,
+      summary: `回滚到第 ${target.version} 版`,
+      editorId: user.id,
+      editorName: user.username,
+      revertedFrom: target.version,
+    });
+    return { data: { documentId, revision: next } };
+  },
+
 
   /** 编辑 Block 描述：独立于正文，仅作者本人。空字符串等价清空描述。 */
   async updateDescription(ctx) {
@@ -232,17 +387,15 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       return ctx.badRequest('描述过长（上限 2000 字）。');
     }
 
-    const block = await strapi.documents('api::block.block').findOne({
-      documentId,
-      fields: ['documentId', 'locked'],
-      populate: { creator: { fields: ['id'] } },
+    const block: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS],
+      populate: { creator: { select: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (!canWriteBlock(ctx, block)) {
+    if (!(await blockPerms(strapi, user, block)).edit) {
       return ctx.forbidden(
-        (block as any).locked
-          ? '该内容已被 Wiki 锁定，仅管理员可编辑。'
-          : '只能编辑自己发布的 Block。'
+        block.locked ? '该内容由 Wiki 维护，只有管理员和该分类的维护者可以编辑。' : '只能编辑自己发布的 Block。'
       );
     }
 
@@ -260,18 +413,14 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     if (!user) return ctx.unauthorized();
 
     const documentId = ctx.params.id;
-    const block = await strapi.documents('api::block.block').findOne({
-      documentId,
-      fields: ['documentId', 'locked'],
-      populate: { creator: { fields: ['id'] } },
+    const block: any = await strapi.db.query(BLOCK_UID).findOne({
+      where: { documentId },
+      select: [...PERM_FIELDS],
+      populate: { creator: { select: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (!canWriteBlock(ctx, block)) {
-      return ctx.forbidden(
-        (block as any).locked
-          ? '该内容已被 Wiki 锁定，仅管理员可删除。'
-          : '只能删除自己发布的 Block。'
-      );
+    if (!(await blockPerms(strapi, user, block)).delete) {
+      return ctx.forbidden(block.locked ? '该内容由 Wiki 维护，仅管理员可删除。' : '只能删除自己发布的 Block。');
     }
 
     const connections = await strapi.documents('api::connection.connection').findMany({

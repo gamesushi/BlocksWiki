@@ -15,6 +15,7 @@ import {
 } from '../services/opinions';
 import { permsFor, canCreateUnder, canSeeDrafts, wouldCycle } from '../services/permissions';
 import { writeRevision, listRevisions, getRevision } from '../services/revisions';
+import { getTemplate } from '../../../utils/templates';
 
 const UID = 'api::wiki-page.wiki-page';
 
@@ -52,7 +53,7 @@ async function pageBySlug(strapi: any, ctx: any) {
   if (!slug) return null;
   const page: any = await strapi.db.query(UID).findOne({
     where: { slug },
-    select: ['documentId', 'slug', 'title', 'published', 'version', 'editPolicy'],
+    select: ['documentId', 'slug', 'title', 'published', 'version', 'editPolicy', 'templateKey', 'templateCategory'],
     populate: { maintainers: { select: ['username'] } },
   });
   if (!page) return null;
@@ -220,7 +221,7 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
     const user = ctx.state.user;
     const documentId = ctx.params.id;
     const body = ctx.request.body?.data ?? {};
-    const { title, slug, order, intro, items, published, parent, summary, baseVersion, editPolicy, maintainers } = body;
+    const { title, slug, order, intro, items, published, parent, summary, baseVersion, editPolicy, maintainers, templateKey, templateCategory } = body;
 
     const current: any = await strapi.db.query(UID).findOne({
       where: { documentId },
@@ -232,7 +233,8 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
     const can = await permsFor(strapi, user, documentId);
     const touchesContent = title !== undefined || intro !== undefined || items !== undefined;
     const touchesStructure = slug !== undefined || order !== undefined || published !== undefined || parent !== undefined;
-    const touchesAdmin = editPolicy !== undefined || maintainers !== undefined;
+    const touchesAdmin =
+      editPolicy !== undefined || maintainers !== undefined || templateKey !== undefined || templateCategory !== undefined;
     if (touchesContent && !can.edit) return ctx.forbidden('你没有编辑这个页面的权限。');
     if (touchesStructure && !can.maintain) return ctx.forbidden('只有维护者可以调整页面位置和发布状态。');
     if (touchesAdmin && !can.admin) return ctx.forbidden('只有管理员可以设置维护者和编辑策略。');
@@ -240,6 +242,9 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
     if (items !== undefined && !isValidItems(items)) return ctx.badRequest('items 结构非法。');
     if (editPolicy !== undefined && editPolicy !== 'open' && editPolicy !== 'maintainers') {
       return ctx.badRequest('editPolicy 只能是 open 或 maintainers。');
+    }
+    if (templateKey !== undefined && templateKey !== null && templateKey !== '' && !getTemplate(templateKey)) {
+      return ctx.badRequest('未知的模板。');
     }
 
     const newParent = parent === undefined ? undefined : parent || null;
@@ -276,6 +281,12 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
     if (published !== undefined) data.published = !!published;
     if (newParent !== undefined) data.parent = newParent;
     if (editPolicy !== undefined) data.editPolicy = editPolicy;
+    // 认领模板：本页（及祖先页）的维护者可编辑该模板（及分类）下的单品
+    if (templateKey !== undefined) data.templateKey = templateKey || null;
+    if (templateCategory !== undefined) {
+      const c = typeof templateCategory === 'string' ? templateCategory.split(/\s*[/›>]\s*/).filter(Boolean).join('/') : '';
+      data.templateCategory = c ? c.slice(0, 300) : null;
+    }
     if (Array.isArray(maintainers)) {
       const names = maintainers.filter((n: unknown) => typeof n === 'string' && n.trim()).map((n: string) => n.trim());
       const users = names.length
@@ -353,6 +364,8 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
           title: page.title,
           version: page.version,
           editPolicy: page.editPolicy,
+          templateKey: page.templateKey ?? null,
+          templateCategory: page.templateCategory ?? null,
           maintainers: ((page.maintainers ?? []) as any[]).map((m) => m.username),
         },
         viewerCan: await permsFor(strapi, ctx.state.user, page.documentId),

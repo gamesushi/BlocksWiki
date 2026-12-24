@@ -68,6 +68,16 @@
       "relation": "manyToMany",
       "target": "plugin::users-permissions.user",
       "inversedBy": "maintainedWikiPages"
+    },
+    "templateKey": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "认领的分类模板（如 beauty）。本页及祖先页的维护者可编辑该模板下的单品。"
+    },
+    "templateCategory": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "只认领该分类路径（如 基础保养）下的单品；为空表示整个模板。"
     }
   }
 }

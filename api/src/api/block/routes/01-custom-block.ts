@@ -15,5 +15,23 @@ export default {
       handler: 'block.setStance',
       config: { policies: [] },
     },
+    {
+      method: 'GET',
+      path: '/blocks/:id/revisions',
+      handler: 'block.revisions',
+      config: { policies: [] },
+    },
+    {
+      method: 'GET',
+      path: '/blocks/:id/revisions/:version',
+      handler: 'block.revisionDetail',
+      config: { policies: [] },
+    },
+    {
+      method: 'POST',
+      path: '/blocks/:id/revert',
+      handler: 'block.revert',
+      config: { policies: [] },
+    },
   ],
 };
