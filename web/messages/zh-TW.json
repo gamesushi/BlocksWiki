@@ -5,12 +5,12 @@
     "wiki": "Wiki",
     "explore": "探索",
     "search": "搜尋",
-    "publish": "釋出",
+    "publish": "發布",
     "messages": "訊息",
     "moderation": "稽核",
     "logout": "退出",
-    "login": "Log In",
-    "signup": "Sign Up",
+    "login": "登入",
+    "signup": "註冊",
     "settings": "設定",
     "beauty": "美妝"
   },
@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… 留空則按標題自動生成美術字題圖",
     "historyTitle": "修改歷史",
     "historyEmpty": "還沒有修改紀錄。",
-    "diffBody": "內文"
+    "diffBody": "內文",
+    "connectedToCount": "連結到 {count} 個頻道",
+    "linksToCount": "連到 {count} 個 Block",
+    "linkedFromCount": "被 {count} 個 Block 連結"
   },
   "Feed": {
     "title": "動態",
@@ -327,7 +330,7 @@
     "moreOpinions": "另有 {count} 則評價",
     "collapseOpinions": "收起",
     "objectiveNotice": "此內容由 Wiki 維護",
-    "lockedNotice": "由 Wiki 維護，管理員和該分類的維護者可以編輯",
+    "lockedNotice": "管理員和該分類的維護者可以編輯",
     "itemOpinions": "評價槽位",
     "addOpinions": "+ 評價槽位",
     "opinionsHeadingPlaceholder": "槽位標題（留空用預設）",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "切換風格",
     "system": "跟隨系統",
-    "blocks": "暖白·珊瑚",
-    "corporate": "商務·冷藍",
-    "cupcake": "甜美·粉彩",
-    "dracula": "暗夜·紫",
-    "mosaic": "藍綠·馬賽克"
+    "counter": "櫃檯",
+    "counter-dark": "櫃檯 · 深色",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "私信",
@@ -532,7 +533,7 @@
     "like_block": "有人讚我的 Block"
   },
   "Browse": {
-    "itemCount": "{count} 件",
+    "itemCount": "{count, number} 件",
     "sortScore": "評分最高",
     "sortNew": "最新",
     "category": "分類",
@@ -591,5 +592,14 @@
         "ingredients": "以逗號分隔，如：菸鹼醯胺, 玻尿酸"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "買之前，",
+    "heroTitleLine2": "先看看用過的人怎麼說",
+    "heroSubtitle": "{count, number} 件單品的評分、成分和真實心得，由社群一起維護。",
+    "browseCta": "逛美妝",
+    "joinCta": "加入一起寫",
+    "categories": "美妝分類",
+    "allBeauty": "全部美妝"
   }
 }

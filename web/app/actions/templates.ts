@@ -5,7 +5,7 @@
  * 模板定义的唯一来源在后端（api/src/utils/templates.ts），这里只读取。
  */
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
-import { BLOCK_GRID_FIELDS, blockGridFieldParams, includeAllStances, FEED_PAGE_SIZE } from '@/lib/blocks-query';
+import { blockGridFieldParams, includeAllStances, FEED_PAGE_SIZE } from '@/lib/blocks-query';
 import type { Block, TemplateDef, TemplateFacets } from '@/lib/types';
 
 export type BrowseFilters = { category?: string; brand?: string; region?: string };
@@ -71,10 +71,6 @@ export async function browseTemplate(
     qs.set('sort[1]', 'connectionCount:desc');
   }
   blockGridFieldParams(qs);
-  // 网格卡片上显示品牌和评分
-  // 字段下标必须连续（有空档 Strapi 会拒绝整个请求）
-  qs.set(`fields[${BLOCK_GRID_FIELDS.length}]`, 'facetBrand');
-  qs.set(`fields[${BLOCK_GRID_FIELDS.length + 1}]`, 'facetScore');
   includeAllStances(qs);
   try {
     const res = await strapiFetch<StrapiResponse<Block[]>>(`/blocks?${qs}`, { revalidate: 60 });

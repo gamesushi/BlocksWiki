@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… 비워 두면 표지가 자동 생성됩니다",
     "historyTitle": "편집 기록",
     "historyEmpty": "아직 편집 기록이 없습니다.",
-    "diffBody": "본문"
+    "diffBody": "본문",
+    "connectedToCount": "{count}개 채널에 연결됨",
+    "linksToCount": "{count}개 Block으로 연결",
+    "linkedFromCount": "{count}개 Block에서 연결됨"
   },
   "Feed": {
     "title": "피드",
@@ -327,7 +330,7 @@
     "moreOpinions": "다른 후기 {count}개",
     "collapseOpinions": "접기",
     "objectiveNotice": "Wiki에서 관리합니다",
-    "lockedNotice": "Wiki에서 관리. 관리자와 이 카테고리 관리자가 편집할 수 있습니다",
+    "lockedNotice": "관리자와 이 카테고리 관리자가 편집할 수 있습니다",
     "itemOpinions": "후기 슬롯",
     "addOpinions": "+ 후기 슬롯",
     "opinionsHeadingPlaceholder": "슬롯 제목 (비우면 기본값)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "테마 전환",
     "system": "시스템",
-    "blocks": "따뜻한 크림 · 코랄",
-    "corporate": "기업 · 쿨 블루",
-    "cupcake": "스위트 · 파스텔",
-    "dracula": "미드나잇 · 퍼플",
-    "mosaic": "모자이크 · 블루그린"
+    "counter": "카운터",
+    "counter-dark": "카운터 · 다크",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "메시지",
@@ -532,7 +533,7 @@
     "like_block": "내 Block을 좋아할 때"
   },
   "Browse": {
-    "itemCount": "{count}개",
+    "itemCount": "{count, number}개",
     "sortScore": "평점 높은 순",
     "sortNew": "최신순",
     "category": "카테고리",
@@ -591,5 +592,14 @@
         "ingredients": "쉼표로 구분 (예: 나이아신아마이드, 히알루론산)"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "사기 전에,",
+    "heroTitleLine2": "써 본 사람의 이야기부터",
+    "heroSubtitle": "{count, number}개 제품의 평점, 성분, 솔직한 후기를 커뮤니티가 함께 관리합니다.",
+    "browseCta": "뷰티 둘러보기",
+    "joinCta": "함께 쓰기",
+    "categories": "뷰티 카테고리",
+    "allBeauty": "전체 뷰티"
   }
 }

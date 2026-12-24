@@ -75,7 +75,7 @@ export function ConnectionCard({
           onClick={onLinkClick}
           className={`flex aspect-square flex-col justify-between rounded-lg border border-base-300 bg-base-300 p-4 text-base-content transition-opacity hover:opacity-90 ${selectedCls}`}
         >
-          <span className="text-[10px] uppercase tracking-widest text-base-content/50">Channel</span>
+          <span className="text-[10px] text-base-content/50">Channel</span>
           <span className="text-sm font-medium leading-snug">{ch.title}</span>
           <span className="text-[11px] bw-muted">{ch.connectionCount} blocks</span>
         </Link>

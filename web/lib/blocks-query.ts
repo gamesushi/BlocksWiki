@@ -7,6 +7,10 @@ export const BLOCK_GRID_FIELDS = [
   'commentCount',
   'creatorName',
   'sourceUrl',
+  // 模板单品（美妆）：卡片上显示品牌、评分、末级分类；普通 Block 这三列为空
+  'facetBrand',
+  'facetScore',
+  'facetCategory',
 ] as const;
 
 export const FEED_PAGE_SIZE = 24;

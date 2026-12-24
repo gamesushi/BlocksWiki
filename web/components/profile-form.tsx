@@ -154,7 +154,7 @@ export function ProfileForm({
       </section>
 
       <div className="flex items-center gap-3">
-        <button type="button" className="btn btn-primary btn-sm" disabled={isPending} onClick={save}>
+        <button type="button" className="bw-btn" disabled={isPending} onClick={save}>
           {isPending ? t('saving') : t('save')}
         </button>
         {saved && <span className="text-sm text-success">{t('saved')}</span>}

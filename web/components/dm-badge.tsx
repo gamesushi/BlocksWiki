@@ -24,11 +24,15 @@ export function DmBadge() {
   return (
     <Link
       href="/messages"
-      className="link link-hover relative text-base-content/70 hover:text-primary"
+      className="bw-nav-link relative px-2"
+      aria-label={t('title')}
+      title={t('title')}
     >
-      {t('title')}
+      <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <path d="M4 5h16v11H8l-4 4z" strokeLinejoin="round" />
+      </svg>
       {count > 0 && (
-        <span className="badge badge-primary badge-xs absolute -right-3 -top-2">
+        <span className="bw-round absolute right-0.5 top-0.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 text-primary-content">
           {count > 9 ? '9+' : count}
         </span>
       )}

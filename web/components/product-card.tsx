@@ -34,8 +34,8 @@ function CategoryBreadcrumb({ path }: { path: string[] }) {
             href={browseUrl({ category: path.slice(0, i + 1).join('/') })}
             className={
               i === path.length - 1
-                ? 'rounded-full bg-primary/10 px-2 py-0.5 font-medium text-primary transition-colors hover:bg-primary/20'
-                : 'rounded-full bg-base-200 px-2 py-0.5 text-base-content/60 transition-colors hover:bg-base-300 hover:text-base-content'
+                ? 'bw-tag font-medium'
+                : 'text-base-content/60 transition-colors hover:text-base-content'
             }
           >
             {seg}
@@ -66,7 +66,7 @@ function RatingBar({
         <span className="ml-0.5 text-[11px] font-normal text-base-content/40">/{bestRating}</span>
       </span>
       <div className="h-2 w-28 overflow-hidden rounded-full bg-base-300">
-        <div className="h-full rounded-full bg-gradient-to-r from-warning to-error" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-base-content/80" style={{ width: `${pct}%` }} />
       </div>
       {reviewCount != null && reviewsLabel && <span className="text-[11px] text-base-content/40">({reviewsLabel})</span>}
     </div>
@@ -125,16 +125,16 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
         : null;
 
   return (
-    <div className="mb-6 overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
+    <div className="bw-card mb-6 overflow-hidden border border-base-300 !p-0">
       {hasImage && (
-        <div className="flex items-center justify-center border-b border-base-300 bg-white p-6">
+        <div className="bw-plate-0 flex items-center justify-center p-8 sm:p-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={imageUrl!} alt={alt} className="max-h-64 w-auto rounded-lg object-contain shadow-sm" loading="lazy" />
+          <img src={imageUrl!} alt={alt} className="bw-product-img max-h-72 w-auto" loading="lazy" />
         </div>
       )}
 
       <div className="space-y-3.5 p-5">
-        <h2 className="text-lg leading-snug tracking-tight text-base-content">
+        <h2 className="bw-heading text-xl leading-snug text-base-content sm:text-2xl">
           {attrs.brand && (
             <Link
               href={browseUrl({ brand: attrs.brand })}
@@ -182,7 +182,7 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
           {attrs.region && (
             <Link
               href={browseUrl({ region: attrs.region })}
-              className="inline-flex items-center gap-1 rounded-full bg-secondary/10 px-2 py-0.5 font-medium transition-colors hover:bg-secondary/20 hover:text-secondary"
+              className="bw-tag"
             >
               {opt('region', attrs.region)}
             </Link>

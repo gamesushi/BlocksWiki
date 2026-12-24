@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… laissez vide pour générer automatiquement une couverture",
     "historyTitle": "Historique",
     "historyEmpty": "Aucune modification pour l’instant.",
-    "diffBody": "Texte"
+    "diffBody": "Texte",
+    "connectedToCount": "Relié à {count, plural, one {# chaîne} other {# chaînes}}",
+    "linksToCount": "Renvoie vers {count, plural, one {# Block} other {# Blocks}}",
+    "linkedFromCount": "Cité par {count, plural, one {# Block} other {# Blocks}}"
   },
   "Feed": {
     "title": "Fil",
@@ -327,7 +330,7 @@
     "moreOpinions": "{count} avis de plus",
     "collapseOpinions": "Réduire",
     "objectiveNotice": "Maintenu par le Wiki",
-    "lockedNotice": "Géré par le Wiki ; les admins et les responsables de cette catégorie peuvent modifier",
+    "lockedNotice": "Les admins et responsables de cette catégorie peuvent modifier",
     "itemOpinions": "Bloc d’avis",
     "addOpinions": "+ Bloc d’avis",
     "opinionsHeadingPlaceholder": "Titre du bloc (vide = défaut)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "Changer de thème",
     "system": "Système",
-    "blocks": "Crème chaude · Corail",
-    "corporate": "Corporate · Bleu froid",
-    "cupcake": "Doux · Pastel",
-    "dracula": "Minuit · Violet",
-    "mosaic": "Mosaïque · Bleu-vert"
+    "counter": "Comptoir",
+    "counter-dark": "Comptoir · Sombre",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "Messages",
@@ -591,5 +592,14 @@
         "ingredients": "Séparés par des virgules, ex. niacinamide, acide hyaluronique"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "Avant d’acheter,",
+    "heroTitleLine2": "écoutez ceux qui l’ont utilisé",
+    "heroSubtitle": "Notes, ingrédients et avis sincères sur {count, number} produits, tenus à jour par la communauté.",
+    "browseCta": "Parcourir la beauté",
+    "joinCta": "Participer",
+    "categories": "Catégories beauté",
+    "allBeauty": "Toute la beauté"
   }
 }

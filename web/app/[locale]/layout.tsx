@@ -86,7 +86,7 @@ export default async function LocaleLayout({
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var t=localStorage.getItem('theme');if(t&&t!=='system'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();",
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='counter'||t==='counter-dark'||t==='arena'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();",
           }}
         />
         <NextIntlClientProvider now={now}>

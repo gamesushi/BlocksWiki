@@ -122,7 +122,7 @@ export function DmInbox({ meUsername }: { meUsername: string }) {
                     <span className="block truncate text-[11px] bw-muted">{c.lastMessagePreview || ''}</span>
                   </span>
                   {c.unread ? (
-                    <span className="badge badge-primary badge-xs shrink-0">{c.unread > 9 ? '9+' : c.unread}</span>
+                    <span className="bw-round shrink-0 rounded-full bg-primary px-1.5 text-[10px] leading-4 text-primary-content">{c.unread > 9 ? '9+' : c.unread}</span>
                   ) : null}
                 </button>
               </li>

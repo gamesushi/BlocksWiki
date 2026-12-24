@@ -75,31 +75,25 @@ export function FeedCard({
 
       {/* 内容主体 */}
       {block ? (
-        <Link
-          href={`/block/${block.documentId}`}
-          className="card card-compact aspect-square overflow-hidden border border-base-300 bg-base-100 shadow-sm transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg"
-        >
-          <span className="block h-0.5 w-full bg-gradient-to-r from-primary/60 via-primary to-primary/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-          <BlockCover
-            block={block}
-            className="h-[calc(100%-3px)] w-full transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+        <Link href={`/block/${block.documentId}`} className="bw-card bw-card-hover block">
+          <div className="bw-thumb aspect-square">
+            <BlockCover block={block} className="h-full w-full" />
+          </div>
         </Link>
       ) : channel ? (
-        <Link
-          href={`/channel/${channel.slug}`}
-          className="card card-compact flex aspect-square flex-col justify-between overflow-hidden border border-base-300 bg-base-200/60 p-4 shadow-sm transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg"
-        >
-          <span className="bw-sep">Channel</span>
-          <span className="line-clamp-3 text-base font-medium leading-snug">{channel.title}</span>
-          <span className="text-[11px] text-base-content/45">
-            {channel.ownerName} · {channel.connectionCount ?? 0} blocks
-          </span>
+        <Link href={`/channel/${channel.slug}`} className="bw-card bw-card-hover block">
+          {/* 频道卡：Are.na 惯例用绿色描边区分频道与内容 */}
+          <div className="bw-thumb flex aspect-square flex-col items-center justify-center gap-1 border border-secondary/60 p-4 text-center text-secondary">
+            <span className="bw-title line-clamp-3 text-base leading-snug">{channel.title}</span>
+            <span className="bw-meta text-[11px] opacity-80">
+              {channel.ownerName} · {channel.connectionCount ?? 0} blocks
+            </span>
+          </div>
         </Link>
       ) : null}
 
       {/* 元信息 */}
-      <div className="mt-2 flex min-w-0 items-center gap-1.5 px-0.5 text-[11px] leading-relaxed text-base-content/45">
+      <div className="bw-meta mt-2 flex min-w-0 items-center gap-1.5 px-1.5 text-[11px] leading-relaxed text-base-content/45">
         {authorName && !actorName && (
           <Avatar username={authorName} avatarUrl={avatars[authorName]?.avatarUrl} size={16} />
         )}
@@ -138,12 +132,12 @@ export function FeedCard({
 
       {/* 标签 */}
       {block?.tags && block.tags.length > 0 && (
-        <div className="mt-1.5 flex flex-wrap gap-1 px-0.5">
+        <div className="mt-1.5 flex flex-wrap gap-1 px-1.5">
           {block.tags.slice(0, 3).map((tag) => (
             <Link
               key={tag.documentId}
               href={`/tag/${tag.slug}`}
-              className="rounded-full bg-base-200 px-1.5 py-0.5 text-[10px] text-base-content/55 transition-colors hover:bg-primary/15 hover:text-primary"
+              className="bw-tag transition-opacity hover:opacity-80"
             >
               #{tag.name}
             </Link>

@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… оставьте пустым для авто-генерации обложки",
     "historyTitle": "История правок",
     "historyEmpty": "Правок пока нет.",
-    "diffBody": "Текст"
+    "diffBody": "Текст",
+    "connectedToCount": "Связано с каналами: {count}",
+    "linksToCount": "Ссылается на Block: {count}",
+    "linkedFromCount": "Ссылаются Block: {count}"
   },
   "Feed": {
     "title": "Лента",
@@ -327,7 +330,7 @@
     "moreOpinions": "Ещё {count} мнений",
     "collapseOpinions": "Свернуть",
     "objectiveNotice": "Поддерживается Wiki",
-    "lockedNotice": "Ведётся в Wiki; редактировать могут админы и кураторы этой категории",
+    "lockedNotice": "Редактировать могут админы и кураторы этой категории",
     "itemOpinions": "Блок мнений",
     "addOpinions": "+ Блок мнений",
     "opinionsHeadingPlaceholder": "Заголовок блока (пусто = по умолчанию)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "Переключить тему",
     "system": "Системная",
-    "blocks": "Тёплый крем · Коралловый",
-    "corporate": "Корпоративная · Холодный синий",
-    "cupcake": "Сладкая · Пастель",
-    "dracula": "Полночь · Фиолетовый",
-    "mosaic": "Мозаика · Сине-зелёный"
+    "counter": "Прилавок",
+    "counter-dark": "Прилавок · Тёмная",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "Сообщения",
@@ -591,5 +592,14 @@
         "ingredients": "Через запятую, напр. ниацинамид, гиалуроновая кислота"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "Перед покупкой",
+    "heroTitleLine2": "узнайте, что говорят те, кто пользовался",
+    "heroSubtitle": "Оценки, состав и честные отзывы о {count, number} товарах — их ведёт сообщество.",
+    "browseCta": "Смотреть косметику",
+    "joinCta": "Присоединиться",
+    "categories": "Категории косметики",
+    "allBeauty": "Вся косметика"
   }
 }

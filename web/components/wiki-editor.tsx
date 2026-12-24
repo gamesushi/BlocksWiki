@@ -323,7 +323,7 @@ export function WikiEditor({
         {items.map((it, i) => (
           <li key={i} className="rounded-lg border border-base-300 bg-base-100 p-3">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-widest text-base-content/40">
+              <span className="text-[10px] text-base-content/40">
                 {it.type === 'text'
                   ? t('itemText')
                   : it.type === 'block'

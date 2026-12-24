@@ -12,20 +12,17 @@ export async function TrendingTags({ limit = 12 }: { limit?: number }) {
   const t = await getTranslations('Tag');
 
   return (
-    <section className="mb-8">
-      <h2 className="mb-3 bw-sep">{t('trending')}</h2>
-      <div className="flex flex-wrap gap-2">
+    <section className="min-w-0">
+      <h2 className="bw-sep mb-2">{t('trending')}</h2>
+      <div className="flex flex-wrap gap-1.5">
         {tags.map((tag) => (
           <Link
             key={tag.documentId}
             href={`/tag/${tag.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-base-300 px-3 py-1 text-xs text-base-content/70 transition-colors hover:border-primary/40 hover:text-primary"
+            className="bw-badge py-1 text-xs"
           >
-            {tag.color && (
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tag.color }} />
-            )}
             #{tag.name}
-            <span className="text-base-content/35 tabular-nums">{tag.blockCount}</span>
+            <span className="bw-count">{tag.blockCount.toLocaleString()}</span>
           </Link>
         ))}
       </div>

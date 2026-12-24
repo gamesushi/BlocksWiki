@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… leave blank to auto-generate a title cover",
     "historyTitle": "Edit history",
     "historyEmpty": "No edits yet.",
-    "diffBody": "Body"
+    "diffBody": "Body",
+    "connectedToCount": "Connected to {count, plural, one {# channel} other {# channels}}",
+    "linksToCount": "Links to {count, plural, one {# Block} other {# Blocks}}",
+    "linkedFromCount": "Linked from {count, plural, one {# Block} other {# Blocks}}"
   },
   "Feed": {
     "title": "Feed",
@@ -327,7 +330,7 @@
     "moreOpinions": "{count} more opinions",
     "collapseOpinions": "Collapse",
     "objectiveNotice": "Maintained by the Wiki",
-    "lockedNotice": "Maintained by the Wiki; admins and this category’s maintainers can edit",
+    "lockedNotice": "Admins and this category’s maintainers can edit",
     "itemOpinions": "Opinion slot",
     "addOpinions": "+ Opinion slot",
     "opinionsHeadingPlaceholder": "Slot heading (blank = default)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "Switch theme",
     "system": "System",
-    "blocks": "Warm cream · Coral",
-    "corporate": "Corporate · Cool blue",
-    "cupcake": "Sweet · Pastel",
-    "dracula": "Midnight · Purple",
-    "mosaic": "Mosaic · Blue-Green"
+    "counter": "Counter",
+    "counter-dark": "Counter · Dark",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "Messages",
@@ -591,5 +592,14 @@
         "ingredients": "Comma-separated, e.g. niacinamide, hyaluronic acid"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "Before you buy,",
+    "heroTitleLine2": "hear from people who used it",
+    "heroSubtitle": "Ratings, ingredients and honest notes for {count, number} products, kept up by the community.",
+    "browseCta": "Browse beauty",
+    "joinCta": "Join and write",
+    "categories": "Beauty categories",
+    "allBeauty": "All beauty"
   }
 }

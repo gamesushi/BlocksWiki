@@ -82,6 +82,7 @@ export type Block = StrapiDoc<{
   /** 派生筛选列（浏览页网格用来显示品牌和评分） */
   facetBrand?: string | null;
   facetScore?: number | null;
+  facetCategory?: string | null;
   /** 当前访问者对本 Block 的权限（详情接口返回） */
   viewerCan?: BlockPerms;
   /** 乐观锁版本号（共管内容保存时回传） */

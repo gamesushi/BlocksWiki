@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… lascia vuoto per generare automaticamente una copertina",
     "historyTitle": "Cronologia",
     "historyEmpty": "Nessuna modifica per ora.",
-    "diffBody": "Testo"
+    "diffBody": "Testo",
+    "connectedToCount": "Collegato a {count, plural, one {# canale} other {# canali}}",
+    "linksToCount": "Rimanda a {count, plural, one {# Block} other {# Block}}",
+    "linkedFromCount": "Citato da {count, plural, one {# Block} other {# Block}}"
   },
   "Feed": {
     "title": "Feed",
@@ -327,7 +330,7 @@
     "moreOpinions": "Altre {count} opinioni",
     "collapseOpinions": "Comprimi",
     "objectiveNotice": "Gestito dal Wiki",
-    "lockedNotice": "Gestito dalla Wiki; admin e responsabili di questa categoria possono modificare",
+    "lockedNotice": "Possono modificare admin e responsabili di questa categoria",
     "itemOpinions": "Blocco opinioni",
     "addOpinions": "+ Blocco opinioni",
     "opinionsHeadingPlaceholder": "Titolo blocco (vuoto = predefinito)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "Cambia tema",
     "system": "Sistema",
-    "blocks": "Crema calda · Corallo",
-    "corporate": "Corporate · Blu freddo",
-    "cupcake": "Dolce · Pastello",
-    "dracula": "Mezzanotte · Viola",
-    "mosaic": "Mosaico · Blu-verde"
+    "counter": "Banco",
+    "counter-dark": "Banco · Scuro",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "Messaggi",
@@ -591,5 +592,14 @@
         "ingredients": "Separati da virgole, es. niacinamide, acido ialuronico"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "Prima di comprare,",
+    "heroTitleLine2": "senti chi l’ha già usato",
+    "heroSubtitle": "Voti, ingredienti e note sincere su {count, number} prodotti, curati dalla community.",
+    "browseCta": "Scopri il beauty",
+    "joinCta": "Partecipa e scrivi",
+    "categories": "Categorie beauty",
+    "allBeauty": "Tutto il beauty"
   }
 }

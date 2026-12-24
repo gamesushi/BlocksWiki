@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… 空欄の場合は表紙を自動生成",
     "historyTitle": "編集履歴",
     "historyEmpty": "まだ編集はありません。",
-    "diffBody": "本文"
+    "diffBody": "本文",
+    "connectedToCount": "{count} 個のチャンネルに接続",
+    "linksToCount": "{count} 個の Block にリンク",
+    "linkedFromCount": "{count} 個の Block からリンク"
   },
   "Feed": {
     "title": "フィード",
@@ -327,7 +330,7 @@
     "moreOpinions": "他に {count} 件",
     "collapseOpinions": "折りたたむ",
     "objectiveNotice": "Wiki が管理しています",
-    "lockedNotice": "Wiki で管理。管理者とこのカテゴリのメンテナーが編集できます",
+    "lockedNotice": "管理者とこのカテゴリのメンテナーが編集できます",
     "itemOpinions": "感想スロット",
     "addOpinions": "+ 感想スロット",
     "opinionsHeadingPlaceholder": "スロット見出し（空欄で既定）",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "テーマを切り替え",
     "system": "システム",
-    "blocks": "温かいクリーム · コーラル",
-    "corporate": "コーポレート · クールブルー",
-    "cupcake": "スウィート · パステル",
-    "dracula": "ミッドナイト · パープル",
-    "mosaic": "モザイク · ブルーグリーン"
+    "counter": "カウンター",
+    "counter-dark": "カウンター · ダーク",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "メッセージ",
@@ -532,7 +533,7 @@
     "like_block": "自分の Block にいいねされたとき"
   },
   "Browse": {
-    "itemCount": "{count} 件",
+    "itemCount": "{count, number} 件",
     "sortScore": "評価が高い順",
     "sortNew": "新着順",
     "category": "カテゴリ",
@@ -591,5 +592,14 @@
         "ingredients": "カンマ区切り（例：ナイアシンアミド, ヒアルロン酸）"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "買う前に、",
+    "heroTitleLine2": "使った人の声を",
+    "heroSubtitle": "{count, number} 件の商品の評価・成分・クチコミを、みんなで更新しています。",
+    "browseCta": "コスメを見る",
+    "joinCta": "参加して書く",
+    "categories": "コスメのカテゴリ",
+    "allBeauty": "すべてのコスメ"
   }
 }

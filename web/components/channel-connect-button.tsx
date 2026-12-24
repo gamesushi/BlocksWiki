@@ -79,7 +79,7 @@ export function ChannelConnectButton({
             />
           </div>
           {!query.trim() && (
-            <p className="px-3 pb-1 text-[10px] uppercase tracking-widest text-base-content/30">{tc('myChannels')}</p>
+            <p className="px-3 pb-1 text-[10px] text-base-content/30">{tc('myChannels')}</p>
           )}
           <ul className="max-h-64 overflow-y-auto">
             {searching && <li className="px-3 py-2 text-xs bw-muted">{t('searching')}</li>}

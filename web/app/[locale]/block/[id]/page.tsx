@@ -203,10 +203,9 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
       {/* 题图 hero：有 coverImageUrl 显示真图，否则按标题自动生成美术字题图 */}
       {/* 单品已在产品卡里展示原图，不再重复一张放大模糊的横幅 */}
       {!block.productAttrs && (
-        <BlockCover
-          block={block}
-          className="mb-8 h-52 w-full rounded-xl shadow-sm"
-        />
+        <div className="bw-thumb mx-auto mb-8 h-52 max-w-screen-xl">
+          <BlockCover block={block} size="hero" className="h-full w-full" />
+        </div>
       )}
 
       {/* 双栏主体 */}
@@ -292,7 +291,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {/* 关联频道 */}
           <div>
             <h2 className="mb-3 bw-sep">
-              Connected to {connections.length} channel{connections.length !== 1 ? 's' : ''}
+              {t('connectedToCount', { count: connections.length })}
             </h2>
             <ul className="space-y-2">
               {connections.map((conn) =>
@@ -316,7 +315,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {/* block→block 出链 */}
           <div>
             <h2 className="mb-3 bw-sep">
-              Links to {outgoingLinks.length} block{outgoingLinks.length !== 1 ? 's' : ''}
+              {t('linksToCount', { count: outgoingLinks.length })}
             </h2>
             {outgoingLinks.length === 0 ? (
               <p className="text-xs text-base-content/30">—</p>
@@ -341,7 +340,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {/* block→block 反链 */}
           <div>
             <h2 className="mb-3 bw-sep">
-              Linked from {incomingLinks.length} block{incomingLinks.length !== 1 ? 's' : ''}
+              {t('linkedFromCount', { count: incomingLinks.length })}
             </h2>
             {incomingLinks.length === 0 ? (
               <p className="text-xs text-base-content/30">—</p>

@@ -93,7 +93,7 @@ export function ConnectButton({
 
           {!query.trim() && (
             <div className="-mt-1 px-4 pb-1 pt-0">
-              <span className="text-[10px] font-medium uppercase tracking-widest text-base-content/30">
+              <span className="text-[10px] font-medium text-base-content/30">
                 {tc('myChannels')}
               </span>
             </div>

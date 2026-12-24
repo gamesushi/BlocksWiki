@@ -58,7 +58,7 @@ export function BatchConnectPicker({
   return (
     <div className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-lg border border-base-300 bg-base-100 py-1 shadow-lg">
       <div className="flex items-center justify-between px-3 py-1.5">
-        <span className="text-[10px] uppercase tracking-widest text-base-content/30">{tc('connectTo')}</span>
+        <span className="text-[10px] text-base-content/30">{tc('connectTo')}</span>
         <button type="button" onClick={onClose} className="text-xs text-base-content/40 hover:text-base-content">✕</button>
       </div>
       <div className="px-2 pb-1.5">

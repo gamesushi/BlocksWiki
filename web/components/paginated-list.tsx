@@ -31,7 +31,7 @@ export function PaginatedList<T>({
   getKey,
   renderItem,
   leading,
-  gridClassName = 'grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4',
+  gridClassName = 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6',
   reorderable = false,
   onReorder,
   hiddenIds,

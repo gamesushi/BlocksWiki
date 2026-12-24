@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… deja vacío para generar una portada automática",
     "historyTitle": "Historial",
     "historyEmpty": "Aún no hay ediciones.",
-    "diffBody": "Texto"
+    "diffBody": "Texto",
+    "connectedToCount": "Conectado a {count, plural, one {# canal} other {# canales}}",
+    "linksToCount": "Enlaza a {count, plural, one {# Block} other {# Blocks}}",
+    "linkedFromCount": "Enlazado desde {count, plural, one {# Block} other {# Blocks}}"
   },
   "Feed": {
     "title": "Feed",
@@ -327,7 +330,7 @@
     "moreOpinions": "{count} opiniones más",
     "collapseOpinions": "Contraer",
     "objectiveNotice": "Mantenido por el Wiki",
-    "lockedNotice": "Mantenido por la Wiki; los admins y responsables de esta categoría pueden editar",
+    "lockedNotice": "Pueden editar los admins y responsables de esta categoría",
     "itemOpinions": "Bloque de opiniones",
     "addOpinions": "+ Bloque de opiniones",
     "opinionsHeadingPlaceholder": "Título del bloque (vacío = predeterminado)",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "Cambiar tema",
     "system": "Sistema",
-    "blocks": "Crema cálida · Coral",
-    "corporate": "Corporativo · Azul frío",
-    "cupcake": "Dulce · Pastel",
-    "dracula": "Medianoche · Púrpura",
-    "mosaic": "Mosaico · Azul-verde"
+    "counter": "Mostrador",
+    "counter-dark": "Mostrador · Oscuro",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "Mensajes",
@@ -591,5 +592,14 @@
         "ingredients": "Separados por comas, p. ej. niacinamida, ácido hialurónico"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "Antes de comprar,",
+    "heroTitleLine2": "escucha a quien ya lo usó",
+    "heroSubtitle": "Valoraciones, ingredientes y opiniones sinceras de {count, number} productos, mantenidas por la comunidad.",
+    "browseCta": "Ver belleza",
+    "joinCta": "Únete y escribe",
+    "categories": "Categorías de belleza",
+    "allBeauty": "Toda la belleza"
   }
 }

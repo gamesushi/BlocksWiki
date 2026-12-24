@@ -9,8 +9,8 @@
     "messages": "消息",
     "moderation": "审核",
     "logout": "退出",
-    "login": "Log In",
-    "signup": "Sign Up",
+    "login": "登录",
+    "signup": "注册",
     "settings": "设置",
     "beauty": "美妆"
   },
@@ -173,7 +173,10 @@
     "coverUrlPlaceholder": "https://… 留空则按标题自动生成美术字题图",
     "historyTitle": "修改历史",
     "historyEmpty": "还没有修改记录。",
-    "diffBody": "正文"
+    "diffBody": "正文",
+    "connectedToCount": "连结到 {count} 个频道",
+    "linksToCount": "链接到 {count} 个 Block",
+    "linkedFromCount": "被 {count} 个 Block 链接"
   },
   "Feed": {
     "title": "动态",
@@ -327,7 +330,7 @@
     "moreOpinions": "另有 {count} 条评价",
     "collapseOpinions": "收起",
     "objectiveNotice": "此内容由 Wiki 维护",
-    "lockedNotice": "由 Wiki 维护，管理员和该分类的维护者可以编辑",
+    "lockedNotice": "管理员和该分类的维护者可以编辑",
     "itemOpinions": "评价槽位",
     "addOpinions": "+ 评价槽位",
     "opinionsHeadingPlaceholder": "槽位标题（留空用默认）",
@@ -386,11 +389,9 @@
   "Theme": {
     "ariaLabel": "切换风格",
     "system": "跟随系统",
-    "blocks": "暖白·珊瑚",
-    "corporate": "商务·冷蓝",
-    "cupcake": "甜美·粉彩",
-    "dracula": "暗夜·紫",
-    "mosaic": "蓝绿·马赛克"
+    "counter": "柜台",
+    "counter-dark": "柜台 · 深色",
+    "arena": "Are.na"
   },
   "DM": {
     "title": "私信",
@@ -532,7 +533,7 @@
     "like_block": "有人赞我的 Block"
   },
   "Browse": {
-    "itemCount": "{count} 件",
+    "itemCount": "{count, number} 件",
     "sortScore": "评分最高",
     "sortNew": "最新",
     "category": "分类",
@@ -591,5 +592,14 @@
         "ingredients": "用逗号分隔，如：烟酰胺, 玻尿酸"
       }
     }
+  },
+  "Home": {
+    "heroTitleLine1": "买之前，",
+    "heroTitleLine2": "先看看用过的人怎么说",
+    "heroSubtitle": "{count, number} 件单品的评分、成分和真实心得，由社区一起维护。",
+    "browseCta": "逛美妆",
+    "joinCta": "加入一起写",
+    "categories": "美妆分类",
+    "allBeauty": "全部美妆"
   }
 }

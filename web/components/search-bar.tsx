@@ -65,7 +65,7 @@ export function SearchBar({
         onFocus={() => (focused.current = true)}
         onBlur={() => (focused.current = false)}
         placeholder={t('placeholder')}
-        className="input input-bordered w-full rounded-full bg-base-100 pl-11 pr-5 text-sm shadow-sm transition-all focus:border-primary/50 focus:shadow-md focus:outline-none"
+        className="bw-input h-11 pl-11 pr-5"
       />
       {instant && isPending && (
         <span className="absolute right-5 top-1/2 -translate-y-1/2">

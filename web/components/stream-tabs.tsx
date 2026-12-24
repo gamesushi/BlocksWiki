@@ -21,16 +21,17 @@ export async function StreamTabs({ active, loggedIn }: { active: StreamTab; logg
   ];
 
   return (
-    <div className="mb-6 flex gap-5 border-b border-base-300/60">
+    <div className="mb-6 flex gap-6 border-b border-base-300">
       {tabs.map((tab) => (
         <Link
           key={tab.key}
           href={tab.href}
           scroll={false}
-          className={`pb-2 text-sm font-medium transition-colors ${
+          aria-current={active === tab.key ? 'page' : undefined}
+          className={`-mb-px border-b-2 pb-2.5 text-[15px] transition-colors duration-150 ${
             active === tab.key
-              ? 'border-b-2 border-primary text-base-content'
-              : 'text-base-content/50 hover:text-base-content'
+              ? 'bw-title border-base-content text-base-content'
+              : 'border-transparent text-base-content/50 hover:text-base-content'
           }`}
         >
           {tab.label}

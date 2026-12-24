@@ -23,7 +23,7 @@ export async function RecommendedFollows({
 
       {users.length > 0 && (
         <div className="mb-6">
-          <h3 className="mb-2 text-xs font-medium uppercase tracking-widest text-base-content/40">
+          <h3 className="mb-2 text-xs font-medium text-base-content/40">
             {t('usersTitle')}
           </h3>
           <ul className="flex flex-col gap-2">
@@ -52,7 +52,7 @@ export async function RecommendedFollows({
 
       {channels.length > 0 && (
         <div>
-          <h3 className="mb-2 text-xs font-medium uppercase tracking-widest text-base-content/40">
+          <h3 className="mb-2 text-xs font-medium text-base-content/40">
             {t('channelsTitle')}
           </h3>
           <ul className="flex flex-col gap-2">
