@@ -9,7 +9,14 @@ BlocksWiki is a personal knowledge-management app built around the idea of **blo
 - **Blocks** — atomic content units (text / image / link). Create, edit, and delete your own blocks.
 - **Channels** — curated collections of blocks. Connect any block into a channel; reorder the channel's contents.
 - **Connections graph** — blocks and channels are linked through typed edges, forming a personal knowledge graph.
-- **Social layer** — follow users and channels, comment on blocks, receive notifications.
+- **Home feed** — three tabs on the home page (`?tab=`): **Latest** (site-wide newest blocks), **Following** (activity from people/channels you follow, chronological), and **For You** (ranked by graph affinity + recency + engagement). Infinite scroll with a manual fallback.
+- **Reactions** — like and save any block; your liked/saved lists live on your profile.
+- **Profiles** — avatar + bio, editable at `/settings`; avatars appear in the feed, header, comments, and profile pages.
+- **Topics** — flat tags on blocks and channels, a trending-topics bar, and a paginated stream per tag at `/tag/<slug>`.
+- **Wiki entries** — admin-curated pages that hold *objective* content. Blocks can be promoted to `objective`, which takes them out of every feed and locks editing to admins. See [`docs/wiki-canonical-plan.md`](./docs/wiki-canonical-plan.md).
+- **Opinion slots** — a Wiki page can embed a live, ranked slot of *subjective* opinions drawn from a tag or channel: the highest-ranked one is expanded, the rest collapse behind a click. Every opinion is labelled, attributed, and links back to its source block.
+- **Backlinks** — link to a Wiki entry from any block body (`📘 Wiki` in the editor toolbar) and the entry grows a "referenced by N" section.
+- **Social layer** — follow users and channels, comment on blocks, direct messages, reporting/moderation, receive notifications.
 - **Wiki pages** — admin-authored documentation pages (write access restricted to admins).
 - **Search & Explore** — full-text search across blocks and a public-channel discovery view.
 - **Auth** — email/username + password via Strapi users-permissions (JWT stored in an http-only cookie; the frontend never sees the token).
