@@ -15,13 +15,16 @@ import {
 } from '../services/opinions';
 import { permsFor, canCreateUnder, canSeeDrafts, wouldCycle } from '../services/permissions';
 import { writeRevision, listRevisions, getRevision } from '../services/revisions';
+import { materializeTextItems, expandOwned, snapshotToEditable } from '../services/text-blocks';
 import { getTemplate } from '../../../utils/templates';
 
 const UID = 'api::wiki-page.wiki-page';
 
 type WikiItem =
-  | { type: 'text'; content: unknown }
-  | { type: 'block'; blockId: string; note?: string }
+  // 文字段：写入时落地成 Block（见 services/text-blocks.ts）；blockId 表示修改本页已有的那段
+  | { type: 'text'; content: unknown; blockId?: string }
+  // own=true：本页自有的文字段（存成 Block）；否则是引用别处的 Block
+  | { type: 'block'; blockId: string; note?: string; own?: boolean }
   | { type: 'channel'; channelId: string; note?: string }
   | OpinionsItem;
 
@@ -29,8 +32,9 @@ function isValidItems(items: unknown): items is WikiItem[] {
   if (!Array.isArray(items)) return false;
   return items.every((it: any) => {
     if (!it || typeof it !== 'object') return false;
-    if (it.type === 'text') return it.content && typeof it.content === 'object';
-    if (it.type === 'block') return typeof it.blockId === 'string';
+    if (it.type === 'text')
+      return it.content && typeof it.content === 'object' && (it.blockId === undefined || typeof it.blockId === 'string');
+    if (it.type === 'block') return typeof it.blockId === 'string' && (it.own === undefined || typeof it.own === 'boolean');
     if (it.type === 'channel') return typeof it.channelId === 'string';
     if (it.type === 'opinions') return isOpinionsItem(it);
     return false;
@@ -187,7 +191,7 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
       slug: typeof slug === 'string' && slug ? slug : toSlug(title),
       order: typeof order === 'number' ? order : 0,
       intro: intro ?? null,
-      items: Array.isArray(items) ? items : [],
+      items: [] as any[],
       published: !!published,
       curatorName: user.username,
       version: 1,
@@ -197,13 +201,23 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
       data,
       populate: { parent: { fields: ['documentId', 'title', 'slug'] } },
     });
+    if (Array.isArray(items) && items.length) {
+      data.items = await materializeTextItems(strapi, {
+        pageDocumentId: created.documentId,
+        templateKey: null,
+        editor: user,
+        items,
+      });
+      await strapi.db.query(UID).update({ where: { documentId: created.documentId }, data: { items: data.items } });
+      created.items = data.items;
+    }
     await writeRevision(strapi, {
       pageDocumentId: created.documentId,
       version: 1,
       action: 'create',
       title: data.title,
       intro: data.intro,
-      items: data.items,
+      items: await expandOwned(strapi, data.items),
       summary,
       editorId: user.id,
       editorName: user.username,
@@ -225,7 +239,7 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
 
     const current: any = await strapi.db.query(UID).findOne({
       where: { documentId },
-      select: ['documentId', 'title', 'intro', 'items', 'version'],
+      select: ['documentId', 'title', 'intro', 'items', 'version', 'templateKey'],
       populate: { parent: { select: ['documentId'] } },
     });
     if (!current) return ctx.notFound();
@@ -277,7 +291,14 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
     if (typeof slug === 'string' && slug) data.slug = slug;
     if (typeof order === 'number') data.order = order;
     if (intro !== undefined) data.intro = intro;
-    if (items !== undefined) data.items = items;
+    if (items !== undefined) {
+      data.items = await materializeTextItems(strapi, {
+        pageDocumentId: documentId,
+        templateKey: current.templateKey,
+        editor: user,
+        items,
+      });
+    }
     if (published !== undefined) data.published = !!published;
     if (newParent !== undefined) data.parent = newParent;
     if (editPolicy !== undefined) data.editPolicy = editPolicy;
@@ -318,7 +339,7 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
       action: 'update',
       title: updated.title,
       intro: updated.intro,
-      items: updated.items,
+      items: await expandOwned(strapi, updated.items ?? []),
       summary,
       editorId: user.id,
       editorName: user.username,
@@ -416,9 +437,15 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
       return { error: { status: 409, name: 'ConflictError', message: '这个页面刚被别人修改过。', details: { currentVersion: page.version } } };
     }
     const t: any = target;
+    const restoredItems = await materializeTextItems(strapi, {
+      pageDocumentId: page.documentId,
+      templateKey: page.templateKey,
+      editor: user,
+      items: snapshotToEditable(t.items ?? []),
+    });
     await strapi.documents(UID).update({
       documentId: page.documentId,
-      data: { title: t.title, intro: t.intro, items: t.items ?? [] },
+      data: { title: t.title, intro: t.intro, items: restoredItems },
     });
     await writeRevision(strapi, {
       pageDocumentId: page.documentId,
@@ -426,7 +453,7 @@ export default factories.createCoreController('api::wiki-page.wiki-page', ({ str
       action: 'revert',
       title: t.title,
       intro: t.intro,
-      items: t.items,
+      items: await expandOwned(strapi, restoredItems),
       summary: `回滚到第 ${t.version} 版`,
       editorId: user.id,
       editorName: user.username,

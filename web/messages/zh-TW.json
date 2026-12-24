@@ -403,7 +403,8 @@
     "claimCategoryLabel": "只認領這個分類（選填）",
     "claimCategoryPlaceholder": "如：基礎保養，留空表示整個分類",
     "claimHint": "認領後，本頁和上層頁面的維護者可以編輯這個分類下的單品。",
-    "viewBlock": "查看這個 Block"
+    "viewBlock": "查看這個 Block",
+    "reuseText": "重複使用這段"
   },
   "Theme": {
     "ariaLabel": "切換風格",

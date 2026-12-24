@@ -403,7 +403,8 @@
     "claimCategoryLabel": "只认领这个分类（可选）",
     "claimCategoryPlaceholder": "如：基础保养，留空表示整个分类",
     "claimHint": "认领后，本页和上级页面的维护者可以编辑这个分类下的单品。",
-    "viewBlock": "查看这个 Block"
+    "viewBlock": "查看这个 Block",
+    "reuseText": "复用这段"
   },
   "Theme": {
     "ariaLabel": "切换风格",

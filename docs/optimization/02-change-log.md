@@ -221,3 +221,22 @@
 - 端到端 11 项通过：嵌入保存、建边、反链 +1、"用在哪里"列出 Wiki 与 Block、B 页和 Wiki 页显示 A 的内容；**只改 A 后，B 页和 Wiki 页都变成新内容**；A 删除后 B 显示"已移除"。
 - 浏览器实测：登录 → 发布页工具箱选「引用 Block」→ 搜索 → 选中 → 发布，新页面显示被引用内容和"引用自 … · 查看原 Block"。
 - `tsc`、ESLint（0 错误）、`next build` 通过；11 种语言 643 个键对齐。测试数据已删除，测试账号已封禁。
+
+## 第十轮：Wiki 文字段存成可复用的 Block
+**做法**：Wiki 页里的文字段不再把正文存在 `wiki_pages.items` 里，而是各自存成一个 Block（客观、锁定，`ownerWiki` = 所属页面）。items 里只放引用 `{type:'block', blockId, own:true}`。
+
+| # | 改动 | 文件 |
+|---|---|---|
+| 86 | blocks 加 `ownerWiki`：标记 Wiki 页自有的文字段 | block schema |
+| 87 | 写入时落地：`{type:'text'}` 新建 Block；带 `blockId` 且归本页 → 原地更新（内容没变不写） | `api/src/api/wiki-page/services/text-blocks.ts`、wiki-page controller |
+| 88 | 版本历史仍完整：快照里给自有文字段附上当时正文；回滚时写回同一个 Block | 同上（`expandOwned` / `snapshotToEditable`） |
+| 89 | 权限：能编辑该 Wiki 页的人（维护者、开放编辑时的登录用户）就能编辑它的文字段；删除仍只限管理员 | `api/src/utils/block-perms.ts` |
+| 90 | 启动时一次性迁移老数据（幂等）：唯一一段老文字（蜜粉页"常见成分…"）已转为 Block | `api/src/index.ts` |
+| 91 | 显示：自有文字段读起来就是正文；悬停出现"复用这段"，点进 Block 页可嵌入、连结 | `web/components/wiki-content.tsx` |
+| 92 | 编辑器：读出为可编辑文字；没改动的只传引用（不覆盖它在别处加上的格式），改了才写回同一个 Block | `wiki-editor.tsx`、wiki 编辑页 |
+| 93 | 11 种语言加"复用这段" | `web/messages/*.json` |
+
+### 验证
+- 新测试 18 项通过：迁移、建页落地、只存引用、归属与锁定、维护者有编辑权/普通用户没有、文字段被 Wiki 和另一 Block 同时使用、**在 Block 页改 → Wiki 页和嵌入处都更新**、在 Wiki 编辑器改 → 原地更新不新建、快照带正文、回滚写回同一 Block。
+- 回归：Wiki 22/22、引用 11/11、权限 21/21。浏览器：悬停显示"复用这段"，点进去显示"用在 1 个地方"，无报错。
+- 改动前备份：`api/.tmp/backup_pre_5.68/data_pre_wiki_text_blocks.db`。测试数据已清理。

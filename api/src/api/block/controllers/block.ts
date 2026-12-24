@@ -16,7 +16,7 @@ import {
 } from '../../../utils/block-perms';
 
 const BLOCK_UID = 'api::block.block';
-const PERM_FIELDS = ['documentId', 'locked', 'templateKey', 'facetCategory'];
+const PERM_FIELDS = ['documentId', 'locked', 'templateKey', 'facetCategory', 'ownerWiki'];
 
 /**
  * 乐观锁：把 revision 从 expected 原子地加 1。从未编辑过的行 revision 为空，视同 1。

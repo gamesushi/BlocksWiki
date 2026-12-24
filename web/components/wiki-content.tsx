@@ -145,6 +145,22 @@ export async function WikiContent({
           );
         }
 
+        if (item.type === 'block' && item.own) {
+          // 本页自有的文字段：读起来就是正文；悬停时露出"复用这段"，去它的 Block 页可以引用、连结
+          if (!item.content?.blocks?.length) return null;
+          return (
+            <div key={si} className="group relative">
+              <RenderBlocks content={item.content} />
+              <Link
+                href={`/block/${item.blockId}`}
+                className="absolute -right-1 -top-6 hidden rounded-md bg-base-100 px-2 py-0.5 text-[11px] text-base-content/50 shadow-sm ring-1 ring-base-300 hover:text-base-content group-hover:inline-block group-focus-within:inline-block focus:inline-block"
+              >
+                {t('reuseText')}
+              </Link>
+            </div>
+          );
+        }
+
         if (item.type === 'block') {
           if (!item.block) {
             return (

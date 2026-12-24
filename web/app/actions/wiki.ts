@@ -43,7 +43,7 @@ export async function getWikiPage(slug: string): Promise<WikiPage | null> {
 
 export type ResolvedItem =
   | { type: 'text'; content: EditorJsOutput }
-  | { type: 'block'; note?: string; blockId: string; block: Block | null; content?: EditorJsOutput | null }
+  | { type: 'block'; note?: string; blockId: string; block: Block | null; content?: EditorJsOutput | null; own?: boolean }
   | { type: 'channel'; note?: string; channel: Channel | null }
   | {
       type: 'opinions';
@@ -183,6 +183,7 @@ export async function resolveWikiItems(items: WikiItem[], slug?: string): Promis
         blockId: it.blockId,
         block: blockMap.get(it.blockId) ?? null,
         content: contentMap[it.blockId] ?? null,
+        own: !!it.own,
       };
     if (it.type === 'opinions') {
       const got = opinionBySlot.get(slot);

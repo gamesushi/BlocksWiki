@@ -403,7 +403,8 @@
     "claimCategoryLabel": "Only this category (optional)",
     "claimCategoryPlaceholder": "e.g. Skincare; leave empty for the whole category",
     "claimHint": "Maintainers of this page and its parents can then edit products in this category.",
-    "viewBlock": "Open this Block"
+    "viewBlock": "Open this Block",
+    "reuseText": "Reuse this"
   },
   "Theme": {
     "ariaLabel": "Switch theme",

@@ -28,6 +28,10 @@ export default async function EditWikiPage({ params }: { params: Promise<{ slug:
   const resolved = await resolveWikiItems(rawItems);
   const editorItems: EditorItem[] = resolved.map((it, i) => {
     if (it.type === 'text') return { type: 'text', text: contentToText(it.content) };
+    if (it.type === 'block' && it.own) {
+      const text = contentToText(it.content);
+      return { type: 'text', text, blockId: it.blockId, original: text };
+    }
     if (it.type === 'block')
       return {
         type: 'block',

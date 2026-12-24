@@ -3,6 +3,7 @@ import { deriveBlockFields } from './utils/derive-block-fields';
 import { reconcileBlockLinks } from './utils/reconcile-block-links';
 import { recomputeAllRankScores } from './utils/rank-score';
 import { backfillBaselines } from './api/wiki-page/services/revisions';
+import { migrateWikiTextItems } from './api/wiki-page/services/text-blocks';
 
 /**
  * 启动时幂等种子化 users-permissions 角色权限，免去在管理后台手动勾选。
@@ -339,6 +340,14 @@ export default {
       }
     } catch (err: any) {
       strapi.log.warn(`[bootstrap] 重置密码落地址设置跳过 — ${err?.message}`);
+    }
+
+    // Wiki 文字段存成可复用的 Block（只处理 items 里还有 type:'text' 的页，幂等）
+    try {
+      const n = await migrateWikiTextItems(strapi);
+      if (n > 0) strapi.log.info(`[bootstrap] Wiki 文字段转为 Block：${n} 页`);
+    } catch (err: any) {
+      strapi.log.warn(`[bootstrap] Wiki 文字段迁移跳过 — ${err?.message}`);
     }
 
     // Wiki 旧页面补基线版本（只处理 version=0 的页，幂等）

@@ -403,7 +403,8 @@
     "claimCategoryLabel": "이 카테고리만 (선택)",
     "claimCategoryPlaceholder": "예: 기초 스킨케어. 비우면 카테고리 전체",
     "claimHint": "설정하면 이 페이지와 상위 페이지의 관리자가 이 카테고리의 제품을 편집할 수 있습니다.",
-    "viewBlock": "이 Block 보기"
+    "viewBlock": "이 Block 보기",
+    "reuseText": "이 단락 재사용"
   },
   "Theme": {
     "ariaLabel": "테마 전환",

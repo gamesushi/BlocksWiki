@@ -403,7 +403,8 @@
     "claimCategoryLabel": "Seulement cette catégorie (facultatif)",
     "claimCategoryPlaceholder": "ex. Soin ; vide = toute la catégorie",
     "claimHint": "Les responsables de cette page et de ses parents pourront modifier les produits de cette catégorie.",
-    "viewBlock": "Ouvrir ce Block"
+    "viewBlock": "Ouvrir ce Block",
+    "reuseText": "Réutiliser"
   },
   "Theme": {
     "ariaLabel": "Changer de thème",

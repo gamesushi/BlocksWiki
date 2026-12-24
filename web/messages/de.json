@@ -403,7 +403,8 @@
     "claimCategoryLabel": "Nur diese Kategorie (optional)",
     "claimCategoryPlaceholder": "z. B. Pflege; leer = ganze Kategorie",
     "claimHint": "Betreuer dieser Seite und ihrer Elternseiten können dann Produkte dieser Kategorie bearbeiten.",
-    "viewBlock": "Diesen Block öffnen"
+    "viewBlock": "Diesen Block öffnen",
+    "reuseText": "Wiederverwenden"
   },
   "Theme": {
     "ariaLabel": "Theme wechseln",

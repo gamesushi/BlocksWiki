@@ -162,8 +162,10 @@ export type OpinionSource =
 
 /** Wiki item：管理员编排的有序内容单元 */
 export type WikiItem =
-  | { type: 'text'; content: EditorJsOutput }
-  | { type: 'block'; blockId: string; note?: string }
+  /** 文字段（只在写入时出现）：后端会把它存成 Block；带 blockId 表示修改本页已有的那段 */
+  | { type: 'text'; content: EditorJsOutput; blockId?: string }
+  /** own=true：本页自有的文字段（已存成可复用的 Block）；否则是引用别处的 Block */
+  | { type: 'block'; blockId: string; note?: string; own?: boolean }
   | { type: 'channel'; channelId: string; note?: string }
   /**
    * 主观评价槽位。存的是查询描述而不是内容 —— 编排一次，之后排名自己会变，

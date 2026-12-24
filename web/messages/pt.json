@@ -403,7 +403,8 @@
     "claimCategoryLabel": "Só esta categoria (opcional)",
     "claimCategoryPlaceholder": "ex.: Cuidados; vazio = categoria inteira",
     "claimHint": "Os responsáveis por esta página e pelas superiores poderão editar os produtos desta categoria.",
-    "viewBlock": "Abrir este Block"
+    "viewBlock": "Abrir este Block",
+    "reuseText": "Reutilizar"
   },
   "Theme": {
     "ariaLabel": "Trocar tema",

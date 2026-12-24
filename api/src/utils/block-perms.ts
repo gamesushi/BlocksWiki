@@ -5,6 +5,7 @@
  *   管理员                —— 一切。
  *   未锁定的 Block        —— 作者本人可编辑、删除。
  *   锁定的 Block（客观词条）—— 可由"认领了它所属模板/分类的 Wiki 页"的维护者编辑；删除仍只限管理员。
+ *   Wiki 页自有的文字段（ownerWiki）—— 能编辑该 Wiki 页的人都能编辑。
  *     认领规则：wiki 页 templateKey = Block.templateKey，且 templateCategory 为空或是 Block 分类路径的前缀。
  *     维护者沿用 Wiki 的规则（本页或祖先页的 maintainers）。
  * 全部按用户 id 判断。
@@ -19,6 +20,7 @@ export type BlockPerms = { edit: boolean; delete: boolean; admin: boolean };
 
 type User = { id: number; isAdmin?: boolean; blocked?: boolean } | null | undefined;
 type BlockLike = {
+  ownerWiki?: string | null;
   locked?: boolean | null;
   creator?: { id: number } | null;
   templateKey?: string | null;
@@ -56,6 +58,11 @@ export async function blockPerms(strapi: Core.Strapi, user: User, block: BlockLi
   if (!block.locked) {
     const own = block.creator?.id === user.id;
     return { edit: own, delete: own, admin: false };
+  }
+  // Wiki 页自有的文字段：能编辑那个 Wiki 页的人（维护者、开放编辑时的登录用户）就能编辑
+  if (block.ownerWiki) {
+    const p = await permsFor(strapi, user, block.ownerWiki);
+    if (p.edit) return { edit: true, delete: false, admin: false };
   }
   const m = await maintainsTemplate(strapi, user, block.templateKey, block.facetCategory);
   return { edit: m, delete: false, admin: false };

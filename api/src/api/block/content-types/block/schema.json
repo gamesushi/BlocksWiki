@@ -171,6 +171,11 @@
       "type": "string",
       "maxLength": 20,
       "description": "板块（beauty / food / travel）。带模板的内容由模板决定，普通心得发布时选择。见 src/utils/sections.ts。"
+    },
+    "ownerWiki": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Wiki 页自有的文字段：所属 Wiki 页 documentId。编辑权跟随该页（见 utils/block-perms.ts）。"
     }
   }
 }

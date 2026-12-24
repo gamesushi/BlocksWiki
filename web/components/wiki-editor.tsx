@@ -18,7 +18,8 @@ import { textToContent } from '@/lib/editorjs-text';
 import type { WikiItem, WikiPerms, WikiTreeNode } from '@/lib/types';
 
 export type EditorItem =
-  | { type: 'text'; text: string }
+  /** blockId/original：本页已有的文字段（存成 Block 的那段）及加载时的文字，用来判断有没有改动 */
+  | { type: 'text'; text: string; blockId?: string; original?: string }
   | { type: 'block'; blockId: string; label: string; note: string }
   | { type: 'channel'; channelId: string; label: string; note: string }
   /**
@@ -143,8 +144,11 @@ export function WikiEditor({
     items
       .map((it): WikiItem | null => {
         if (it.type === 'text') {
+          // 没改动的已有文字段：只传引用，不重写那个 Block（它可能在别处被改得更丰富，纯文本会丢格式）
+          if (it.blockId && it.text === it.original) return { type: 'block', blockId: it.blockId, own: true };
           const content = textToContent(it.text);
-          return content.blocks.length ? { type: 'text', content } : null;
+          if (!content.blocks.length) return null;
+          return it.blockId ? { type: 'text', content, blockId: it.blockId } : { type: 'text', content };
         }
         if (it.type === 'block') return { type: 'block', blockId: it.blockId, note: it.note || undefined };
         if (it.type === 'opinions') {

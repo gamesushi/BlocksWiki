@@ -403,7 +403,8 @@
     "claimCategoryLabel": "Solo questa categoria (facoltativo)",
     "claimCategoryPlaceholder": "es. Cura della pelle; vuoto = intera categoria",
     "claimHint": "I responsabili di questa pagina e delle superiori potranno modificare i prodotti di questa categoria.",
-    "viewBlock": "Apri questo Block"
+    "viewBlock": "Apri questo Block",
+    "reuseText": "Riutilizza"
   },
   "Theme": {
     "ariaLabel": "Cambia tema",

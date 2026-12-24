@@ -403,7 +403,8 @@
     "claimCategoryLabel": "このカテゴリのみ（任意）",
     "claimCategoryPlaceholder": "例：基礎スキンケア。空欄ならカテゴリ全体",
     "claimHint": "設定すると、このページと上位ページのメンテナーがこのカテゴリの商品を編集できます。",
-    "viewBlock": "この Block を見る"
+    "viewBlock": "この Block を見る",
+    "reuseText": "この段落を再利用"
   },
   "Theme": {
     "ariaLabel": "テーマを切り替え",
