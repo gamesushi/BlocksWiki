@@ -6,6 +6,7 @@
  * 另：block→block 内链协调（reconcileBlockLinks）也在此挂接 —— 任何写入都触发，
  * 保证正文里的 /block/<id> 超链接与 Connection 边、反链计数始终一致（避免手搓 HTML 的同步漂移）。
  */
+import { deriveFacets, getTemplate } from '../../../../utils/templates';
 import { deriveBlockFields } from '../../../../utils/derive-block-fields';
 import { reconcileBlockLinks, cleanupBlockConnections } from '../../../../utils/reconcile-block-links';
 import { scheduleTagCountRefresh } from '../../../../utils/tag-counts';
@@ -25,6 +26,7 @@ function productAttrsSearchText(productAttrs: any): string {
   }
   if (Array.isArray(productAttrs.categoryPath)) parts.push(productAttrs.categoryPath.join(' '));
   if (Array.isArray(productAttrs.tags)) parts.push(productAttrs.tags.join(' '));
+  if (Array.isArray(productAttrs.ingredients)) parts.push(productAttrs.ingredients.join(' '));
   if (Array.isArray(productAttrs.categoryTagIds)) parts.push(productAttrs.categoryTagIds.join(' '));
   return parts.filter(Boolean).join(' ');
 }
@@ -52,6 +54,20 @@ async function refreshTagSearchText(strapi: any, documentId: string) {
  * 放在 lifecycle 而不是控制器里，是为了不依赖任何调用方"记得"一起传 locked ——
  * 后台管理面板、脚本、未来的新接口改 stance 时都会自动带上正确的 locked。
  */
+/**
+ * 模板属性变化时重算筛选列（facetCategory / facetBrand / facetRegion / facetScore）。
+ * 没带 templateKey 的旧调用（导入脚本）默认按美妆处理。
+ */
+function syncFacets(data: any) {
+  if (!data || !('productAttrs' in data)) return;
+  if (!data.productAttrs) {
+    Object.assign(data, { facetCategory: null, facetBrand: null, facetRegion: null, facetScore: null });
+    return;
+  }
+  if (!data.templateKey) data.templateKey = 'beauty';
+  Object.assign(data, deriveFacets(getTemplate(data.templateKey), data.productAttrs));
+}
+
 function syncLockedWithStance(data: any) {
   if (!data || !('stance' in data)) return;
   if (data.stance === 'objective') data.locked = true;
@@ -62,13 +78,17 @@ export default {
   beforeCreate(event: any) {
     const { data } = event.params;
     if (data?.content) {
-      Object.assign(data, deriveBlockFields(data.content));
+      const derived: any = deriveBlockFields(data.content);
+      if (typeof data.coverImageUrl === 'string' && data.coverImageUrl) delete derived.coverImageUrl;
+      Object.assign(data, derived);
     }
     syncLockedWithStance(data);
+    syncFacets(data);
   },
   beforeUpdate(event: any) {
     const { data } = event.params;
     syncLockedWithStance(data);
+    syncFacets(data);
     if (data?.content) {
       const derived = deriveBlockFields(data.content);
       // 保留 productAttrs 在搜索语料中（产品型 block 编辑正文时不丢结构化检索）
@@ -76,6 +96,8 @@ export default {
         const pt = productAttrsSearchText(data.productAttrs);
         if (pt) derived.searchText = [derived.searchText, pt].filter(Boolean).join(' ').slice(0, 5000);
       }
+      // 用户显式填了题图 URL 时以用户的为准，不被正文首图覆盖
+      if (typeof data.coverImageUrl === 'string' && data.coverImageUrl) delete (derived as any).coverImageUrl;
       Object.assign(data, derived);
     }
   },

@@ -17,7 +17,12 @@
     },
     "blockType": {
       "type": "enumeration",
-      "enum": ["text", "image", "link", "file"],
+      "enum": [
+        "text",
+        "image",
+        "link",
+        "file"
+      ],
       "default": "text",
       "required": true
     },
@@ -105,7 +110,10 @@
     },
     "stance": {
       "type": "enumeration",
-      "enum": ["subjective", "objective"],
+      "enum": [
+        "subjective",
+        "objective"
+      ],
       "default": "subjective",
       "description": "内容立场。subjective=个人看法（进信息流）；objective=词条事实（由 Wiki 维护，不进信息流）。普通用户发布的一律是 subjective，objective 只能由管理员提升。"
     },
@@ -122,13 +130,37 @@
     },
     "productAttrs": {
       "type": "json",
-      "description": "结构化单品属性（美妆数据库用）：brand/line/series/categoryPath/categoryTagIds/tags/rating/reviewCount/bestRating/region/price/reviews 等。"
+      "description": "模板属性（历史上只用于美妆，故名 productAttrs）。结构由 templateKey 指定的模板决定，见 src/utils/templates.ts。"
     },
     "tags": {
       "type": "relation",
       "relation": "manyToMany",
       "target": "api::tag.tag",
       "inversedBy": "blocks"
+    },
+    "templateKey": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "分类模板 key（beauty / recipe / travel）。为空表示普通 Block。"
+    },
+    "facetCategory": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "派生筛选列：分类路径，段间用 / 连接。由 lifecycle 从模板属性生成，勿手写。"
+    },
+    "facetBrand": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "派生筛选列：品牌（或模板指定的同类字段）。"
+    },
+    "facetRegion": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "派生筛选列：地区（或模板指定的同类字段）。"
+    },
+    "facetScore": {
+      "type": "float",
+      "description": "派生排序列：0–1 归一化评分。"
     }
   }
 }

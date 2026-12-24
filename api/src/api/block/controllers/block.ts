@@ -4,6 +4,7 @@
  * content 必须是 Editor.js OutputData 形状的 JSON。
  */
 import { factories } from '@strapi/strapi';
+import { getTemplate, sanitizeAttrs } from '../../../utils/templates';
 
 type EditorJsBlock = { id?: string; type: string; data: Record<string, any> };
 type EditorJsOutput = { time?: number; version?: string; blocks: EditorJsBlock[] };
@@ -34,6 +35,57 @@ function sanitizeSourceUrl(value: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+/** 题图 URL：只收 http(s)；空串表示清空（回落到正文首图或自动题图）。undefined 表示不改。 */
+function sanitizeCoverUrl(value: unknown): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === '' || value === null) return '';
+  return sanitizeSourceUrl(value);
+}
+
+/**
+ * 标签：前端传 tag 的 documentId（字符串），导入脚本传数字 id，两种都接受，统一解析成数字 id。
+ * 只挂接已存在的 tag，不在这里新建。
+ */
+async function resolveTagIds(strapi: any, tags: unknown): Promise<number[] | undefined> {
+  if (!Array.isArray(tags)) return undefined;
+  const nums = tags.filter((t): t is number => typeof t === 'number' && Number.isFinite(t));
+  const docIds = tags.filter((t): t is string => typeof t === 'string' && !!t).slice(0, 50);
+  if (docIds.length) {
+    const rows = await strapi.db.query('api::tag.tag').findMany({
+      where: { documentId: { $in: docIds } },
+      select: ['id'],
+    });
+    nums.push(...(rows as any[]).map((r) => r.id));
+  }
+  return [...new Set(nums)].slice(0, 50);
+}
+
+/**
+ * 模板属性：有 templateKey 时按模板严格校验；
+ * 旧调用（导入脚本，只传 productAttrs）仅管理员可用，原样写入并按美妆处理。
+ */
+function prepareTemplateAttrs(
+  ctx: any,
+  templateKey: unknown,
+  productAttrs: unknown,
+  existing?: Record<string, unknown> | null
+): { ok: true; data: Record<string, unknown> } | { ok: false; error: string } {
+  if (templateKey === undefined && productAttrs === undefined) return { ok: true, data: {} };
+  if (templateKey === null) return { ok: true, data: { templateKey: null, productAttrs: null } };
+  if (templateKey === undefined) {
+    if (!ctx.state.user?.isAdmin) return { ok: false, error: '缺少 templateKey。' };
+    if (!productAttrs || typeof productAttrs !== 'object' || Array.isArray(productAttrs)) {
+      return { ok: false, error: 'productAttrs 必须是对象。' };
+    }
+    return { ok: true, data: { templateKey: 'beauty', productAttrs } };
+  }
+  const tpl = getTemplate(templateKey);
+  if (!tpl || !tpl.enabled) return { ok: false, error: '未知或未启用的模板。' };
+  const r = sanitizeAttrs(tpl, productAttrs, existing);
+  if (!r.ok) return { ok: false, error: r.error };
+  return { ok: true, data: { templateKey: tpl.key, productAttrs: r.attrs } };
 }
 
 /**
@@ -83,7 +135,8 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     const user = ctx.state.user;
     if (!user) return ctx.unauthorized('登录后才能发布 Block。');
 
-    const { content, blockType, sourceUrl, productAttrs, tags } = ctx.request.body?.data ?? {};
+    const { content, blockType, sourceUrl, productAttrs, templateKey, tags, coverImageUrl } =
+      ctx.request.body?.data ?? {};
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -93,17 +146,10 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     // 来源溯源：仅接受 http(s) 的 sourceUrl，非法则丢弃（不报错，保持创建成功）
     const safeSourceUrl = sanitizeSourceUrl(sourceUrl);
 
-    // 结构化单品属性（美妆数据库）：仅接受对象，避免脏数据
-    let safeProductAttrs: Record<string, any> | undefined;
-    if (productAttrs && typeof productAttrs === 'object' && !Array.isArray(productAttrs)) {
-      safeProductAttrs = productAttrs;
-    }
-
-    // tags：接受 tag 文档 id 数组（已存在的 tag 才挂接，不在此处新建）
-    let safeTags: number[] | undefined;
-    if (Array.isArray(tags)) {
-      safeTags = tags.filter((t: unknown) => typeof t === 'number' && Number.isFinite(t));
-    }
+    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs);
+    if (!tplData.ok) return ctx.badRequest(tplData.error);
+    const safeTags = await resolveTagIds(strapi, tags);
+    const safeCover = sanitizeCoverUrl(coverImageUrl);
 
     const created = await strapi.documents('api::block.block').create({
       data: {
@@ -113,7 +159,8 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
         // 反规范化：匿名访客读详情页时 user 关系会被 sanitize 掉
         creatorName: user.username,
         ...(safeSourceUrl ? { sourceUrl: safeSourceUrl } : {}),
-        ...(safeProductAttrs ? { productAttrs: safeProductAttrs } : {}),
+        ...tplData.data,
+        ...(safeCover ? { coverImageUrl: safeCover } : {}),
         ...(safeTags && safeTags.length ? { tags: safeTags } : {}),
       },
       populate: { creator: { fields: ['id', 'username'] } },
@@ -123,14 +170,14 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     return { data: created };
   },
 
-  /** 编辑 Block：仅作者本人，只允许改 content（creator/creatorName 不可变）。
-   *  excerpt / coverImageUrl / searchText 由 beforeUpdate lifecycle 重算。 */
+  /** 编辑 Block：仅作者本人（锁定的仅管理员）。可改 content、题图、标签、模板属性；
+   *  creator/creatorName 不可变。excerpt / searchText / 筛选列由 beforeUpdate lifecycle 重算。 */
   async update(ctx) {
     const user = ctx.state.user;
     if (!user) return ctx.unauthorized('登录后才能编辑 Block。');
 
     const documentId = ctx.params.id;
-    const { content, blockType } = ctx.request.body?.data ?? {};
+    const { content, blockType, tags, coverImageUrl, templateKey, productAttrs } = ctx.request.body?.data ?? {};
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -140,7 +187,7 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
 
     const block = await strapi.documents('api::block.block').findOne({
       documentId,
-      fields: ['documentId', 'locked'],
+      fields: ['documentId', 'locked', 'productAttrs'],
       populate: { creator: { fields: ['id'] } },
     });
     if (!block) return ctx.notFound();
@@ -152,9 +199,20 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       );
     }
 
+    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs, (block as any).productAttrs);
+    if (!tplData.ok) return ctx.badRequest(tplData.error);
+    const safeTags = await resolveTagIds(strapi, tags);
+    const safeCover = sanitizeCoverUrl(coverImageUrl);
+
     const updated = await strapi.documents('api::block.block').update({
       documentId,
-      data: { content, ...(blockType ? { blockType } : {}) },
+      data: {
+        content,
+        ...(blockType ? { blockType } : {}),
+        ...tplData.data,
+        ...(safeCover !== undefined && safeCover !== null ? { coverImageUrl: safeCover } : {}),
+        ...(safeTags !== undefined ? { tags: safeTags } : {}),
+      },
       populate: { creator: { fields: ['id', 'username'] } },
     });
     return { data: updated };
