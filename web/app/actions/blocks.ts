@@ -107,7 +107,9 @@ export async function createBlock(
   sourceUrl?: string,
   coverImageUrl?: string,
   tags?: string[],
-  template?: TemplatePayload
+  template?: TemplatePayload,
+  /** 普通心得所属板块；带模板时由后端按模板决定 */
+  section?: string
 ): Promise<CreateBlockResult> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -126,6 +128,7 @@ export async function createBlock(
           ...(coverImageUrl ? { coverImageUrl } : {}),
           ...(tags && tags.length ? { tags } : {}),
           ...(template ? { templateKey: template.key, productAttrs: template.attrs } : {}),
+          ...(section ? { section } : {}),
         },
       },
     });

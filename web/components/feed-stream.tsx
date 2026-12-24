@@ -36,7 +36,10 @@ export function FeedStream({
   myChannels,
   canConnect,
   canReact,
+  section,
 }: {
+  /** 只看某个板块（仅对「最新」生效） */
+  section?: string;
   tab: StreamTab;
   initial: StreamPage;
   myChannels: MyChannel[];
@@ -71,7 +74,7 @@ export function FeedStream({
     loadingRef.current = true;
     startTransition(async () => {
       try {
-        const next = await LOADERS[tab](page + 1);
+        const next = tab === 'latest' && section ? await loadLatestStream(page + 1, section) : await LOADERS[tab](page + 1);
         setItems((prev) => {
           const seen = new Set(prev.map((i) => i.key));
           return [...prev, ...next.items.filter((i) => !seen.has(i.key))];
@@ -85,7 +88,7 @@ export function FeedStream({
         loadingRef.current = false;
       }
     });
-  }, [tab, page, hasMore]);
+  }, [tab, page, hasMore, section]);
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -128,7 +131,7 @@ export function FeedStream({
             type="button"
             onClick={loadMore}
             disabled={isPending}
-            className="btn btn-outline btn-sm rounded-full disabled:opacity-40"
+            className="bw-btn-ghost px-4 py-2 text-sm disabled:opacity-40"
           >
             {isPending ? t('loading') : t('loadMore')}
           </button>

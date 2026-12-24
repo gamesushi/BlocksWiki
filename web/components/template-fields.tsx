@@ -109,15 +109,29 @@ export function TemplateFields({
             case 'tags':
             case 'path': {
               const isPath = f.type === 'path';
+              const hints = isPath ? template.categoryHints ?? [] : [];
               control = (
                 <input
                   id={id}
+                  list={hints.length ? `${id}-hints` : undefined}
                   defaultValue={listToText(v, isPath)}
                   onBlur={(e) => set(f.key, textToList(e.target.value, isPath))}
                   placeholder={t.has(`hints.${f.key}`) ? t(`hints.${f.key}`) : undefined}
                   className={inputCls}
                 />
               );
+              if (hints.length) {
+                control = (
+                  <>
+                    {control}
+                    <datalist id={`${id}-hints`}>
+                      {hints.map((h) => (
+                        <option key={h} value={h} />
+                      ))}
+                    </datalist>
+                  </>
+                );
+              }
               break;
             }
             default:

@@ -31,6 +31,7 @@ export default {
       data: TEMPLATES.filter((t) => t.enabled).map((t) => ({
         key: t.key,
         titleFields: t.titleFields,
+        categoryHints: t.categoryHints ?? [],
         fields: t.fields,
       })),
     };

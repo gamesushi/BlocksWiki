@@ -12,7 +12,9 @@
     "login": "Iniciar sesión",
     "signup": "Registrarse",
     "settings": "Ajustes",
-    "beauty": "Belleza"
+    "beauty": "Belleza",
+    "food": "Comida",
+    "travel": "Viajes"
   },
   "Common": {
     "public": "Público",
@@ -546,7 +548,8 @@
     "templateLabel": "Tipo",
     "templateNone": "Ninguno (Block normal)",
     "requiredMissing": "Completa los campos obligatorios marcados con *.",
-    "filters": "Filtros"
+    "filters": "Filtros",
+    "allItems": "Todo"
   },
   "Template": {
     "beauty": {
@@ -593,7 +596,78 @@
         "tags": "Separados por comas",
         "ingredients": "Separados por comas, p. ej. niacinamida, ácido hialurónico"
       },
-      "scaleHint": "sobre 7 (según cosme)"
+      "scaleHint": "sobre 7 (según cosme)",
+      "openLink": "Abrir enlace"
+    },
+    "recipe": {
+      "name": "Receta",
+      "title": "Comida",
+      "openLink": "Abrir enlace",
+      "fields": {
+        "dishName": "Plato",
+        "categoryPath": "Categoría",
+        "cuisine": "Cocina",
+        "servings": "Raciones",
+        "prepMinutes": "Preparación (min)",
+        "cookMinutes": "Cocción (min)",
+        "difficulty": "Dificultad",
+        "photoTips": "Consejos",
+        "ingredients": "Ingredientes",
+        "tools": "Utensilios",
+        "tags": "Etiquetas"
+      },
+      "options": {
+        "cuisine": {
+          "chinese": "China",
+          "japanese": "Japonesa",
+          "korean": "Coreana",
+          "western": "Occidental",
+          "southeast_asian": "Sudeste asiático",
+          "other": "Otra"
+        },
+        "difficulty": {
+          "easy": "Fácil",
+          "medium": "Media",
+          "hard": "Difícil"
+        }
+      },
+      "hints": {
+        "categoryPath": "p. ej. Casera / Rápida",
+        "ingredients": "Uno por elemento, p. ej. 3 huevos; separados por comas",
+        "tools": "Separados por comas, p. ej. sartén, olla arrocera",
+        "tags": "Separados por comas"
+      }
+    },
+    "travel": {
+      "name": "Lugar",
+      "title": "Viajes",
+      "openLink": "Abrir enlace",
+      "fields": {
+        "placeName": "Lugar",
+        "categoryPath": "Zona",
+        "placeType": "Tipo",
+        "address": "Dirección",
+        "openingHours": "Horario",
+        "ticketPrice": "Entradas",
+        "transport": "Cómo llegar",
+        "bestSeason": "Mejor época",
+        "mapUrl": "Enlace al mapa",
+        "tags": "Etiquetas"
+      },
+      "options": {
+        "placeType": {
+          "sight": "Atracción",
+          "food": "Comida",
+          "hotel": "Alojamiento",
+          "shop": "Compras",
+          "transport": "Transporte",
+          "other": "Otro"
+        }
+      },
+      "hints": {
+        "categoryPath": "p. ej. Japón / Kioto / Higashiyama",
+        "tags": "Separados por comas"
+      }
     }
   },
   "Home": {
@@ -603,6 +677,58 @@
     "browseCta": "Ver belleza",
     "joinCta": "Únete y escribe",
     "categories": "Categorías de belleza",
-    "allBeauty": "Toda la belleza"
+    "allBeauty": "Toda la belleza",
+    "portalTitle": "Pregunta a quien ya lo probó",
+    "portalSubtitle": "Belleza, comida y viajes: productos, platos y lugares probados y contados por gente como tú.",
+    "boards": "Secciones"
+  },
+  "Section": {
+    "pick": "Sección",
+    "categories": "Categorías",
+    "all": "Todo",
+    "seeAll": "Ver los {count, number}",
+    "count": "{count, number} entradas",
+    "beauty": {
+      "name": "Belleza",
+      "tagline": "Valoraciones, ingredientes y opiniones",
+      "heroLine1": "Antes de comprar,",
+      "heroLine2": "escucha a quien ya lo usó",
+      "subtitle": "Valoraciones, ingredientes y opiniones sinceras de {count, number} productos, mantenidas por la comunidad.",
+      "browseCta": "Ver belleza",
+      "writeCta": "Añadir un producto",
+      "writeNoteCta": "Escribir sobre belleza",
+      "featured": "Mejor valorados",
+      "notes": "Opiniones de la comunidad",
+      "emptyFeatured": "Aún no hay productos.",
+      "emptyNotes": "Aún no hay opiniones de belleza. Escribe la primera."
+    },
+    "food": {
+      "name": "Comida",
+      "tagline": "Recetas, cómo se hace y dónde comer",
+      "heroLine1": "¿Qué comemos hoy?",
+      "heroLine2": "Mira cómo lo cocinan otros, y dónde",
+      "subtitle": "{count, number} recetas con ingredientes, cantidades y pasos que cualquiera puede mejorar.",
+      "browseCta": "Ver recetas",
+      "writeCta": "Escribir una receta",
+      "writeNoteCta": "Escribir sobre comida",
+      "featured": "Recetas nuevas",
+      "notes": "Opiniones de la comunidad",
+      "emptyFeatured": "Aún no hay recetas. Comparte tu mejor plato con ingredientes y pasos.",
+      "emptyNotes": "Aún no hay opiniones de comida. Escribe la primera."
+    },
+    "travel": {
+      "name": "Viajes",
+      "tagline": "Lugares, alojamientos y rutas",
+      "heroLine1": "Antes de salir,",
+      "heroLine2": "escucha a quien ya fue",
+      "subtitle": "{count, number} lugares con horarios, entradas y cómo llegar en un solo sitio, actualizados por visitantes.",
+      "browseCta": "Ver lugares",
+      "writeCta": "Añadir un lugar",
+      "writeNoteCta": "Escribir sobre un viaje",
+      "featured": "Lugares nuevos",
+      "notes": "Opiniones de la comunidad",
+      "emptyFeatured": "Aún no hay lugares. Añade uno que hayas visitado, con horarios, entradas y cómo llegar.",
+      "emptyNotes": "Aún no hay opiniones de viajes. Escribe la primera."
+    }
   }
 }

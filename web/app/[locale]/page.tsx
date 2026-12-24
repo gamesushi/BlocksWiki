@@ -1,14 +1,15 @@
 /**
- * 首页。
- * 未登录：首屏横幅（一句话说清这是什么 + 三件高分单品）→ 美妆分类入口 → 热门话题 → 最新心得。
- * 已登录：省掉横幅，直接是分类入口、我的频道和三档信息流（最新 / 关注 / 推荐，?tab= 驱动）。
+ * 首页 = 三个板块的总入口。
+ * 未登录：一句话说明 → 美妆 / 美食 / 旅游三张板块卡 → 搜索与热门话题 → 全站最新心得。
+ * 已登录：省掉说明，其余相同，另有我的频道和三档信息流（最新 / 关注 / 推荐，?tab= 驱动）。
  * 主导航都在顶栏，这里不再重复一排链接。
  */
 import Link from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getSession } from '@/app/actions/auth';
 import { loadStream, type StreamTab } from '@/app/actions/stream';
-import { browseTemplate, getFacets } from '@/app/actions/templates';
+import { browseTemplate } from '@/app/actions/templates';
+import { SECTIONS } from '@/lib/sections';
 import { FeedStream } from '@/components/feed-stream';
 import { NewChannelForm } from '@/components/new-channel-form';
 import { SearchBar } from '@/components/search-bar';
@@ -35,67 +36,70 @@ export default async function HomePage({
   const myChannels = session?.channels ?? [];
   const tab = resolveTab(rawTab, !!me);
 
-  const [stream, facets, top] = await Promise.all([
+  const [stream, ...tops] = await Promise.all([
     loadStream(tab, 1),
-    getFacets('beauty', {}),
-    me ? Promise.resolve(null) : browseTemplate('beauty', {}, 'score', 1),
+    ...SECTIONS.map((sec) => browseTemplate(sec.template, {}, sec.key === 'beauty' ? 'score' : 'new', 1)),
   ]);
+  const boards = SECTIONS.map((sec, i) => ({
+    key: sec.key,
+    href: sec.href,
+    total: tops[i].total,
+    images: tops[i].blocks.filter((b) => b.coverImageUrl).slice(0, 3).map((b) => b.coverImageUrl),
+  }));
 
   const th = await getTranslations('Home');
+  const ts = await getTranslations('Section');
   const tc = await getTranslations('Channel');
   const tf = await getTranslations('Feed');
 
   const followsNothing =
     !!session && session.following.length === 0 && session.followedChannelIds.length === 0;
-  const shelf = (top?.blocks ?? []).filter((b) => b.coverImageUrl).slice(0, 3);
 
   return (
     <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
       {!me && (
-        <section className={`bw-hero mb-8 grid items-center gap-8 overflow-hidden rounded-2xl px-6 py-10 sm:px-10 lg:grid-cols-[1.1fr_1fr] bw-plate-0`}>
-          <div>
-            <h1 className="bw-heading text-3xl leading-tight sm:text-[40px]">
-              {th('heroTitleLine1')}
-              <br />
-              {th('heroTitleLine2')}
-            </h1>
-            <p className="bw-on-plate-muted mt-3 max-w-[30em]">{th('heroSubtitle', { count: facets?.total ?? 0 })}</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link href="/browse/beauty" className="bw-btn">
-                {th('browseCta')}
-              </Link>
-              <Link href="/login?mode=register" className="bw-btn-ghost px-4 py-2 text-sm">
-                {th('joinCta')}
-              </Link>
-            </div>
-          </div>
-          {shelf.length > 0 && (
-            <div className="hidden items-end justify-end gap-6 lg:flex">
-              {shelf.map((b) => (
-                <Link key={b.documentId} href={`/block/${b.documentId}`} className="block h-40 w-36 transition-transform duration-200 ease-out hover:-translate-y-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- 外链商品图 */}
-                  <img src={b.coverImageUrl} alt={b.excerpt} className="bw-product-img h-full w-full" />
-                </Link>
-              ))}
-            </div>
-          )}
+        <section className="mb-6 pt-2">
+          <h1 className="bw-heading text-3xl leading-tight text-base-content sm:text-[40px]">{th('portalTitle')}</h1>
+          <p className="mt-2 max-w-[36em] text-base-content/65">{th('portalSubtitle')}</p>
         </section>
       )}
 
-      {/* 美妆分类入口 */}
-      {facets && facets.children.length > 0 && (
-        <nav className="-mx-1 mb-6 flex gap-2 overflow-x-auto px-1 pb-1" aria-label={th('categories')}>
-          <Link href="/browse/beauty" className="bw-badge">
-            {th('allBeauty')}
+      {/* 三个板块入口：各自的配色（data-section）、一句话、数量、几张代表图 */}
+      <nav className="mb-10 grid gap-4 md:grid-cols-3" aria-label={th('boards')}>
+        {boards.map((bd) => (
+          <Link
+            key={bd.key}
+            href={bd.href}
+            data-section={bd.key}
+            className="bw-hero bw-plate-0 group flex min-h-48 flex-col justify-between overflow-hidden rounded-2xl p-6 transition-transform duration-200 ease-out hover:-translate-y-0.5"
+          >
+            <div>
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className="bw-heading text-2xl">{ts(`${bd.key}.name`)}</h2>
+                {bd.total > 0 && <span className="bw-on-plate-muted bw-meta text-xs">{ts('count', { count: bd.total })}</span>}
+              </div>
+              <p className="bw-on-plate-muted mt-1.5 text-sm">{ts(`${bd.key}.tagline`)}</p>
+            </div>
+            <div className="mt-5 flex h-20 items-end gap-3">
+              {bd.images.length > 0 ? (
+                bd.images.map((src, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element -- 外链图片
+                  <img
+                    key={i}
+                    src={src}
+                    alt=""
+                    className={bd.key === 'beauty' ? 'bw-product-img h-20 w-16' : 'h-20 w-24 rounded-lg object-cover'}
+                  />
+                ))
+              ) : (
+                <span className="bw-on-plate-muted text-sm underline decoration-current/30 underline-offset-4 group-hover:decoration-current">
+                  {ts(`${bd.key}.writeCta`)} →
+                </span>
+              )}
+            </div>
           </Link>
-          {facets.children.slice(0, 9).map((c) => (
-            <Link key={c.path} href={`/browse/beauty?category=${encodeURIComponent(c.path)}`} className="bw-badge">
-              {c.name}
-              <span className="bw-count">{c.count.toLocaleString()}</span>
-            </Link>
-          ))}
-        </nav>
-      )}
+        ))}
+      </nav>
 
       <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-start">
         <SearchBar />

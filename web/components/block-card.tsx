@@ -52,7 +52,17 @@ export function BlockCard({
 }) {
   const srcHost = block.sourceUrl ? sourceHost(block.sourceUrl) : null;
   const t = useTranslations('Common');
-  const isProduct = !!block.facetBrand;
+  const tt = useTranslations('Template');
+  const isProduct = !!block.templateKey || !!block.facetBrand;
+  const isBeauty = block.templateKey === 'beauty' || (!block.templateKey && !!block.facetBrand);
+  // 卡片小字：美妆是品牌；地点是类型（景点/美食…）；菜谱是末级分类
+  const kicker = isBeauty
+    ? block.facetBrand
+    : block.templateKey === 'travel' && block.facetBrand
+      ? tt.has(`travel.options.placeType.${block.facetBrand}`)
+        ? tt(`travel.options.placeType.${block.facetBrand}`)
+        : block.facetBrand
+      : block.facetCategory?.split('/').pop();
 
   return (
     <li className="flex flex-col">
@@ -62,11 +72,11 @@ export function BlockCard({
         </div>
         {isProduct && (
           <div className="px-1.5 pb-1 pt-3">
-            <div className="bw-meta truncate text-xs text-base-content/50">{block.facetBrand}</div>
+            {kicker && <div className="bw-meta truncate text-xs text-base-content/50">{kicker}</div>}
             <div className="bw-title mt-0.5 line-clamp-2 text-[15px] leading-snug text-base-content">
-              {productName(block)}
+              {isBeauty ? productName(block) : block.excerpt}
             </div>
-            <ProductLine block={block} />
+            {isBeauty && <ProductLine block={block} />}
           </div>
         )}
       </Link>

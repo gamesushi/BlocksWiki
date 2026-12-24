@@ -6,12 +6,12 @@
  */
 import Link, { usePathname } from '@/i18n/navigation';
 
-export function NavLinks({ items }: { items: { href: string; label: string }[] }) {
+export function NavLinks({ items }: { items: { href: string; label: string; also?: string[] }[] }) {
   const pathname = usePathname();
   return (
     <>
       {items.map((it) => {
-        const active = pathname === it.href || pathname.startsWith(it.href + '/');
+        const active = [it.href, ...(it.also ?? [])].some((h) => pathname === h || pathname.startsWith(h + '/'));
         return (
           <Link key={it.href} href={it.href} className="bw-nav-link" aria-current={active ? 'page' : undefined}>
             {it.label}

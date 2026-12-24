@@ -7,8 +7,8 @@ import { PublishForm } from '@/components/publish-form';
 export default async function PublishPage({
   searchParams,
 }: {
-  searchParams: Promise<{ template?: string }>;
+  searchParams: Promise<{ template?: string; section?: string }>;
 }) {
-  const [{ template }, templates] = await Promise.all([searchParams, getTemplates()]);
-  return <PublishForm templates={templates} initialTemplate={template} />;
+  const [{ template, section }, templates] = await Promise.all([searchParams, getTemplates()]);
+  return <PublishForm templates={templates} initialTemplate={template} initialSection={section} />;
 }

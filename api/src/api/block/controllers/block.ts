@@ -5,6 +5,7 @@
  */
 import { factories } from '@strapi/strapi';
 import { getTemplate, sanitizeAttrs } from '../../../utils/templates';
+import { isSection } from '../../../utils/sections';
 import {
   blockPerms,
   isCoManaged,
@@ -171,8 +172,9 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     const user = ctx.state.user;
     if (!user) return ctx.unauthorized('登录后才能发布 Block。');
 
-    const { content, blockType, sourceUrl, productAttrs, templateKey, tags, coverImageUrl } =
+    const { content, blockType, sourceUrl, productAttrs, templateKey, tags, coverImageUrl, section } =
       ctx.request.body?.data ?? {};
+    if (section !== undefined && section !== null && !isSection(section)) return ctx.badRequest('未知的板块。');
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -195,6 +197,8 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
         // 反规范化：匿名访客读详情页时 user 关系会被 sanitize 掉
         creatorName: user.username,
         ...(safeSourceUrl ? { sourceUrl: safeSourceUrl } : {}),
+        // 板块：带模板时由 lifecycle 按模板覆盖；普通心得用发布时选的
+        ...(isSection(section) ? { section } : {}),
         ...tplData.data,
         ...(safeCover ? { coverImageUrl: safeCover } : {}),
         ...(safeTags && safeTags.length ? { tags: safeTags } : {}),
@@ -213,8 +217,9 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     if (!user) return ctx.unauthorized('登录后才能编辑 Block。');
 
     const documentId = ctx.params.id;
-    const { content, blockType, tags, coverImageUrl, templateKey, productAttrs, baseRevision, summary } =
+    const { content, blockType, tags, coverImageUrl, templateKey, productAttrs, baseRevision, summary, section } =
       ctx.request.body?.data ?? {};
+    if (section !== undefined && section !== null && !isSection(section)) return ctx.badRequest('未知的板块。');
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -261,6 +266,7 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       data: {
         content,
         ...(blockType ? { blockType } : {}),
+        ...(section !== undefined && !block.templateKey ? { section: section || null } : {}),
         ...tplData.data,
         ...(safeCover !== undefined && safeCover !== null ? { coverImageUrl: safeCover } : {}),
         ...(safeTags !== undefined ? { tags: safeTags } : {}),

@@ -12,7 +12,9 @@
     "login": "로그인",
     "signup": "가입",
     "settings": "설정",
-    "beauty": "뷰티"
+    "beauty": "뷰티",
+    "food": "푸드",
+    "travel": "여행"
   },
   "Common": {
     "public": "공개",
@@ -546,7 +548,8 @@
     "templateLabel": "유형",
     "templateNone": "없음 (일반 Block)",
     "requiredMissing": "* 표시된 필수 항목을 입력하세요.",
-    "filters": "필터"
+    "filters": "필터",
+    "allItems": "전체"
   },
   "Template": {
     "beauty": {
@@ -593,7 +596,78 @@
         "tags": "쉼표로 구분",
         "ingredients": "쉼표로 구분 (예: 나이아신아마이드, 히알루론산)"
       },
-      "scaleHint": "7점 만점 (cosme 기준)"
+      "scaleHint": "7점 만점 (cosme 기준)",
+      "openLink": "링크 열기"
+    },
+    "recipe": {
+      "name": "레시피",
+      "title": "푸드",
+      "openLink": "링크 열기",
+      "fields": {
+        "dishName": "요리 이름",
+        "categoryPath": "카테고리",
+        "cuisine": "요리 종류",
+        "servings": "인분",
+        "prepMinutes": "준비(분)",
+        "cookMinutes": "조리(분)",
+        "difficulty": "난이도",
+        "photoTips": "팁",
+        "ingredients": "재료와 분량",
+        "tools": "조리 도구",
+        "tags": "태그"
+      },
+      "options": {
+        "cuisine": {
+          "chinese": "중식",
+          "japanese": "일식",
+          "korean": "한식",
+          "western": "양식",
+          "southeast_asian": "동남아",
+          "other": "기타"
+        },
+        "difficulty": {
+          "easy": "쉬움",
+          "medium": "보통",
+          "hard": "어려움"
+        }
+      },
+      "hints": {
+        "categoryPath": "예: 집밥 / 밥도둑",
+        "ingredients": "항목마다, 예: 달걀 3개 (쉼표로 구분)",
+        "tools": "쉼표로 구분, 예: 프라이팬, 밥솥",
+        "tags": "쉼표로 구분"
+      }
+    },
+    "travel": {
+      "name": "장소",
+      "title": "여행",
+      "openLink": "링크 열기",
+      "fields": {
+        "placeName": "장소 이름",
+        "categoryPath": "지역",
+        "placeType": "유형",
+        "address": "주소",
+        "openingHours": "운영 시간",
+        "ticketPrice": "입장료",
+        "transport": "가는 법",
+        "bestSeason": "추천 시기",
+        "mapUrl": "지도 링크",
+        "tags": "태그"
+      },
+      "options": {
+        "placeType": {
+          "sight": "명소",
+          "food": "맛집",
+          "hotel": "숙소",
+          "shop": "쇼핑",
+          "transport": "교통",
+          "other": "기타"
+        }
+      },
+      "hints": {
+        "categoryPath": "예: 일본 / 교토 / 히가시야마",
+        "tags": "쉼표로 구분"
+      }
     }
   },
   "Home": {
@@ -603,6 +677,58 @@
     "browseCta": "뷰티 둘러보기",
     "joinCta": "함께 쓰기",
     "categories": "뷰티 카테고리",
-    "allBeauty": "전체 뷰티"
+    "allBeauty": "전체 뷰티",
+    "portalTitle": "생활의 모든 것, 써 본 사람에게 먼저",
+    "portalSubtitle": "뷰티, 푸드, 여행. 물건도 요리도 장소도 누군가 먼저 해 보고 적어 두었습니다.",
+    "boards": "보드"
+  },
+  "Section": {
+    "pick": "보드",
+    "categories": "카테고리",
+    "all": "전체",
+    "seeAll": "{count, number}개 모두 보기",
+    "count": "{count, number}개",
+    "beauty": {
+      "name": "뷰티",
+      "tagline": "평점, 성분, 솔직한 후기",
+      "heroLine1": "사기 전에,",
+      "heroLine2": "써 본 사람의 이야기부터",
+      "subtitle": "{count, number}개 제품의 평점, 성분, 솔직한 후기를 커뮤니티가 함께 관리합니다.",
+      "browseCta": "뷰티 둘러보기",
+      "writeCta": "제품 추가",
+      "writeNoteCta": "뷰티 후기 쓰기",
+      "featured": "평점 높은 순",
+      "notes": "모두의 후기",
+      "emptyFeatured": "아직 제품이 없습니다.",
+      "emptyNotes": "아직 뷰티 후기가 없습니다. 첫 후기를 써 보세요."
+    },
+    "food": {
+      "name": "푸드",
+      "tagline": "레시피, 만드는 법, 맛집",
+      "heroLine1": "오늘 뭐 먹지,",
+      "heroLine2": "다들 어떻게 만들고 어디서 먹는지",
+      "subtitle": "재료, 분량, 순서가 담긴 레시피 {count, number}개. 누구나 보완할 수 있습니다.",
+      "browseCta": "레시피 보기",
+      "writeCta": "레시피 쓰기",
+      "writeNoteCta": "푸드 후기 쓰기",
+      "featured": "새 레시피",
+      "notes": "모두의 후기",
+      "emptyFeatured": "아직 레시피가 없습니다. 가장 자신 있는 요리를 재료와 순서와 함께 적어 보세요.",
+      "emptyNotes": "아직 푸드 후기가 없습니다. 첫 후기를 써 보세요."
+    },
+    "travel": {
+      "name": "여행",
+      "tagline": "명소, 숙소, 코스",
+      "heroLine1": "떠나기 전에,",
+      "heroLine2": "다녀온 사람의 이야기부터",
+      "subtitle": "운영 시간, 입장료, 가는 법을 한곳에 모은 장소 {count, number}곳. 다녀온 사람이 계속 업데이트합니다.",
+      "browseCta": "장소 보기",
+      "writeCta": "장소 추가",
+      "writeNoteCta": "여행 후기 쓰기",
+      "featured": "새 장소",
+      "notes": "모두의 후기",
+      "emptyFeatured": "아직 장소가 없습니다. 다녀온 곳을 운영 시간, 입장료, 가는 법과 함께 추가해 보세요.",
+      "emptyNotes": "아직 여행 후기가 없습니다. 첫 후기를 써 보세요."
+    }
   }
 }

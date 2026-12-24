@@ -188,6 +188,51 @@
   --bw-heading-tracking: -.01em;
 }
 
+/* ═══════════════════════ 板块配色（柜台主题） ═══════════════════════
+ * 美妆用主题默认（玫瑰 + 裸粉衬板）；美食偏暖（陶土 + 杏、黄油、番茄、罗勒）；旅游偏冷（深青 + 天、海、沙、薄荷）。
+ * 只换主色、选中底色和衬板，其余（圆角、字体、按钮）保持一致，三个板块仍是一个站。 */
+[data-section=food] {
+  --color-primary: oklch(52% .13 45);
+  --bw-tint: oklch(94.5% .028 60);
+  --bw-plate-0: oklch(93.5% .032 65);
+  --bw-plate-1: oklch(94.5% .04 95);
+  --bw-plate-2: oklch(93% .028 30);
+  --bw-plate-3: oklch(93.5% .028 130);
+}
+[data-section=travel] {
+  --color-primary: oklch(47% .08 220);
+  --bw-tint: oklch(94.5% .02 220);
+  --bw-plate-0: oklch(93.5% .022 230);
+  --bw-plate-1: oklch(93% .024 195);
+  --bw-plate-2: oklch(94% .022 85);
+  --bw-plate-3: oklch(93.5% .022 160);
+}
+[data-theme=counter-dark] [data-section=food] {
+  --color-primary: oklch(77% .1 55);
+  --bw-tint: oklch(30% .03 55);
+  --bw-plate-0: oklch(86% .03 65);
+  --bw-plate-1: oklch(87% .035 95);
+  --bw-plate-2: oklch(85.5% .026 30);
+  --bw-plate-3: oklch(86% .026 130);
+}
+[data-theme=counter-dark] [data-section=travel] {
+  --color-primary: oklch(77% .08 215);
+  --bw-tint: oklch(30% .03 215);
+  --bw-plate-0: oklch(86% .02 230);
+  --bw-plate-1: oklch(85.5% .022 195);
+  --bw-plate-2: oklch(86.5% .02 85);
+  --bw-plate-3: oklch(86% .02 160);
+}
+/* Are.na 不分板块配色 */
+[data-theme=arena] [data-section] {
+  --color-primary: oklch(48% .2 268);
+  --bw-tint: oklch(96.5% 0 0);
+  --bw-plate-0: oklch(100% 0 0);
+  --bw-plate-1: oklch(100% 0 0);
+  --bw-plate-2: oklch(100% 0 0);
+  --bw-plate-3: oklch(100% 0 0);
+}
+
 /* Are.na 是直角、无阴影的：把写死在组件里的圆角和阴影一并抹平 */
 [data-theme=arena] .rounded-full:not(.bw-round),
 [data-theme=arena] .rounded,
@@ -375,7 +420,7 @@ body > main { width: 100%; }
   font-weight: 500;
 }
 
-.bw-hero .bw-btn { background: var(--bw-plate-ink); color: oklch(99% 0 0); }
+.bw-hero .bw-btn, .bw-on-plate .bw-btn { background: var(--bw-plate-ink); color: oklch(99% 0 0); }
 .bw-hero .bw-btn-ghost { background: oklch(100% 0 0 / .7); color: var(--bw-plate-ink); border-color: color-mix(in oklch, var(--bw-plate-ink) 20%, transparent); }
 
 /* Are.na 主题：品牌不着色；首页横幅去掉底色块，变成一段大字 */

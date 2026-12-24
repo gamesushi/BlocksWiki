@@ -11,6 +11,8 @@ export const BLOCK_GRID_FIELDS = [
   'facetBrand',
   'facetScore',
   'facetCategory',
+  'templateKey',
+  'section',
 ] as const;
 
 export const FEED_PAGE_SIZE = 24;

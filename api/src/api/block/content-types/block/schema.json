@@ -166,6 +166,11 @@
       "type": "integer",
       "min": 1,
       "description": "乐观锁版本号。空等同于 1（从未被编辑过的导入数据）。"
+    },
+    "section": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "板块（beauty / food / travel）。带模板的内容由模板决定，普通心得发布时选择。见 src/utils/sections.ts。"
     }
   }
 }

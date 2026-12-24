@@ -20,7 +20,9 @@ export async function SiteHeader() {
   const unread = me ? await getUnreadCount() : 0;
 
   const nav = [
-    { href: '/browse/beauty', label: t('beauty') },
+    { href: '/beauty', label: t('beauty'), also: ['/browse/beauty'] },
+    { href: '/food', label: t('food'), also: ['/browse/recipe'] },
+    { href: '/travel', label: t('travel'), also: ['/browse/travel'] },
     { href: '/wiki', label: t('wiki') },
     { href: '/explore', label: t('explore') },
   ];

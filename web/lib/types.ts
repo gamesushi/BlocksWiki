@@ -35,7 +35,7 @@ export type TemplateField = {
   readonly?: boolean;
   facet?: 'category' | 'brand' | 'region';
 };
-export type TemplateDef = { key: string; titleFields: string[]; fields: TemplateField[] };
+export type TemplateDef = { key: string; titleFields: string[]; fields: TemplateField[]; categoryHints?: string[] };
 
 export type TemplateFacets = {
   category: string | null;
@@ -79,6 +79,8 @@ export type Block = StrapiDoc<{
   productAttrs?: ProductAttrs | null;
   /** 分类模板 key（beauty 等）；为空是普通 Block */
   templateKey?: string | null;
+  /** 板块：beauty / food / travel */
+  section?: string | null;
   /** 派生筛选列（浏览页网格用来显示品牌和评分） */
   facetBrand?: string | null;
   facetScore?: number | null;

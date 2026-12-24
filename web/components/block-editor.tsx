@@ -46,6 +46,8 @@ interface BlockEditorProps {
   template?: TemplatePayload;
   /** 提交前的额外校验（如模板必填项），返回错误文案则中止 */
   validate?: () => string | null;
+  /** 创建模式下的板块（美妆 / 美食 / 旅游） */
+  section?: string;
 }
 
 /**
@@ -55,7 +57,7 @@ interface BlockEditorProps {
  */
 export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
   function BlockEditor(
-    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl, tags, template, validate },
+    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl, tags, template, validate, section },
     ref,
   ) {
     const editorRef = useRef<EditorJS | null>(null);
@@ -98,6 +100,7 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
           coverUrl.trim() || undefined,
           tags,
           template,
+          section,
         );
         if (result.ok) {
           await editor.clear();

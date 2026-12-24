@@ -178,6 +178,8 @@ const INDEX_STATEMENTS = [
   // 共管内容版本：按 block 取列表、按版本取快照；按模板找认领它的 Wiki 页
   'CREATE UNIQUE INDEX IF NOT EXISTS idx_block_rev_ver ON block_revisions (block_document_id, version)',
   'CREATE INDEX IF NOT EXISTS idx_wiki_tpl ON wiki_pages (template_key)',
+  // 板块信息流：按板块取最新
+  'CREATE INDEX IF NOT EXISTS idx_block_section_created ON blocks (section, created_at DESC)',
   'CREATE INDEX IF NOT EXISTS idx_block_tpl_score ON blocks (template_key, facet_score DESC)',
   // 更新查询规划器的统计信息（只分析需要的表，开销很小），否则多个索引并存时可能选错
   'PRAGMA optimize',
@@ -188,6 +190,10 @@ const INDEX_STATEMENTS = [
  * 新写入由 block lifecycle 维护。分类路径段间用 '/'，段内的 '/' 换成全角，和 deriveFacets 一致。
  */
 const FACET_BACKFILL = [
+  // 板块随模板：老数据补上（只补空的）
+  `UPDATE blocks SET section = 'beauty' WHERE template_key = 'beauty' AND section IS NULL`,
+  `UPDATE blocks SET section = 'food' WHERE template_key = 'recipe' AND section IS NULL`,
+  `UPDATE blocks SET section = 'travel' WHERE template_key = 'travel' AND section IS NULL`,
   `UPDATE blocks SET
      template_key = 'beauty',
      facet_brand = NULLIF(TRIM(json_extract(product_attrs, '$.brand')), ''),

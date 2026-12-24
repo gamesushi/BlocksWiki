@@ -12,7 +12,9 @@
     "login": "登入",
     "signup": "註冊",
     "settings": "設定",
-    "beauty": "美妝"
+    "beauty": "美妝",
+    "food": "美食",
+    "travel": "旅遊"
   },
   "Common": {
     "public": "公開",
@@ -546,7 +548,8 @@
     "templateLabel": "類型",
     "templateNone": "無（一般 Block）",
     "requiredMissing": "請先填好標 * 的必填項目。",
-    "filters": "篩選"
+    "filters": "篩選",
+    "allItems": "全部"
   },
   "Template": {
     "beauty": {
@@ -593,7 +596,78 @@
         "tags": "以逗號分隔",
         "ingredients": "以逗號分隔，如：菸鹼醯胺, 玻尿酸"
       },
-      "scaleHint": "滿分 7 分（來自 cosme）"
+      "scaleHint": "滿分 7 分（來自 cosme）",
+      "openLink": "查看連結"
+    },
+    "recipe": {
+      "name": "食譜",
+      "title": "美食",
+      "openLink": "查看連結",
+      "fields": {
+        "dishName": "菜名",
+        "categoryPath": "分類",
+        "cuisine": "菜系",
+        "servings": "份量（人）",
+        "prepMinutes": "準備（分鐘）",
+        "cookMinutes": "烹調（分鐘）",
+        "difficulty": "難度",
+        "photoTips": "小提醒",
+        "ingredients": "食材與用量",
+        "tools": "廚具",
+        "tags": "標籤"
+      },
+      "options": {
+        "cuisine": {
+          "chinese": "中式",
+          "japanese": "日式",
+          "korean": "韓式",
+          "western": "西式",
+          "southeast_asian": "東南亞",
+          "other": "其他"
+        },
+        "difficulty": {
+          "easy": "簡單",
+          "medium": "中等",
+          "hard": "較難"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：家常菜 / 下飯菜",
+        "ingredients": "每樣一項，如：雞蛋 3 顆，以逗號分隔",
+        "tools": "以逗號分隔，如：平底鍋, 電鍋",
+        "tags": "以逗號分隔"
+      }
+    },
+    "travel": {
+      "name": "地點",
+      "title": "旅遊",
+      "openLink": "查看連結",
+      "fields": {
+        "placeName": "地點名稱",
+        "categoryPath": "地區",
+        "placeType": "類型",
+        "address": "地址",
+        "openingHours": "開放時間",
+        "ticketPrice": "門票",
+        "transport": "交通",
+        "bestSeason": "最佳季節",
+        "mapUrl": "地圖連結",
+        "tags": "標籤"
+      },
+      "options": {
+        "placeType": {
+          "sight": "景點",
+          "food": "美食",
+          "hotel": "住宿",
+          "shop": "購物",
+          "transport": "交通",
+          "other": "其他"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：日本 / 京都 / 東山",
+        "tags": "以逗號分隔"
+      }
     }
   },
   "Home": {
@@ -603,6 +677,58 @@
     "browseCta": "逛美妝",
     "joinCta": "加入一起寫",
     "categories": "美妝分類",
-    "allBeauty": "全部美妝"
+    "allBeauty": "全部美妝",
+    "portalTitle": "生活裡的事，先問用過的人",
+    "portalSubtitle": "美妝、美食、旅遊：每一件東西、每一道菜、每一個地方，都有人替你試過、寫下來。",
+    "boards": "板塊"
+  },
+  "Section": {
+    "pick": "板塊",
+    "categories": "分類",
+    "all": "全部",
+    "seeAll": "查看全部 {count, number} 件",
+    "count": "{count, number} 則",
+    "beauty": {
+      "name": "美妝",
+      "tagline": "單品評分、成分和真實心得",
+      "heroLine1": "買之前，",
+      "heroLine2": "先看看用過的人怎麼說",
+      "subtitle": "{count, number} 件單品的評分、成分和真實心得，由社群一起維護。",
+      "browseCta": "逛美妝",
+      "writeCta": "補充一件單品",
+      "writeNoteCta": "寫美妝心得",
+      "featured": "評分最高",
+      "notes": "大家的心得",
+      "emptyFeatured": "還沒有單品。",
+      "emptyNotes": "還沒有人分享美妝心得，來寫第一篇吧。"
+    },
+    "food": {
+      "name": "美食",
+      "tagline": "食譜、做法和吃過的店",
+      "heroLine1": "今天吃什麼，",
+      "heroLine2": "看看大家怎麼做、在哪吃",
+      "subtitle": "{count, number} 份食譜，寫清食材、用量和步驟，人人都能補充修訂。",
+      "browseCta": "看食譜",
+      "writeCta": "寫一份食譜",
+      "writeNoteCta": "寫美食心得",
+      "featured": "最新食譜",
+      "notes": "大家的心得",
+      "emptyFeatured": "還沒有食譜。寫下你最拿手的一道菜，告訴大家食材和步驟。",
+      "emptyNotes": "還沒有人分享美食心得，來寫第一篇吧。"
+    },
+    "travel": {
+      "name": "旅遊",
+      "tagline": "景點、住宿和路線",
+      "heroLine1": "出發之前，",
+      "heroLine2": "先聽去過的人怎麼說",
+      "subtitle": "{count, number} 個地點，開放時間、門票、交通寫在一起，去過的人隨時更新。",
+      "browseCta": "看地點",
+      "writeCta": "新增一個地點",
+      "writeNoteCta": "寫旅行心得",
+      "featured": "最新地點",
+      "notes": "大家的心得",
+      "emptyFeatured": "還沒有地點。新增一個你去過的地方，寫下開放時間、門票和怎麼去。",
+      "emptyNotes": "還沒有人分享旅行心得，來寫第一篇吧。"
+    }
   }
 }

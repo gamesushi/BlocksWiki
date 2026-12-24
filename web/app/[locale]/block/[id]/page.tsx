@@ -26,6 +26,8 @@ import { StanceToggle } from '@/components/stance-toggle';
 import { ReportButton } from '@/components/report-button';
 import { TagChips } from '@/components/tag-chips';
 import { ProductCard } from '@/components/product-card';
+import { TemplateCard } from '@/components/template-card';
+import { getTemplate } from '@/app/actions/templates';
 import type { Block, Connection } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -148,6 +150,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const connections = connectionsRes.data;
   const outgoingLinks = outgoingRes.data;
   const incomingLinks = incomingRes.data;
+  const tpl = block.templateKey && block.templateKey !== 'beauty' ? await getTemplate(block.templateKey) : null;
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
   const isAuthor = me?.username === block.creatorName;
@@ -159,7 +162,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
 
   return (
-    <main className="px-6 py-10">
+    <main data-section={block.section ?? undefined} className="px-6 py-10">
       {/* 顶栏 */}
       <div className="mx-auto mb-8 flex max-w-screen-xl items-center justify-between">
         <Link href="/" className="text-sm bw-muted hover:text-base-content">{tc('backHome')}</Link>
@@ -202,7 +205,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
 
       {/* 题图 hero：有 coverImageUrl 显示真图，否则按标题自动生成美术字题图 */}
       {/* 单品已在产品卡里展示原图，不再重复一张放大模糊的横幅 */}
-      {!block.productAttrs && (
+      {!block.templateKey && !block.productAttrs && (
         <div className="bw-thumb mx-auto mb-8 h-52 max-w-screen-xl">
           <BlockCover block={block} size="hero" className="h-full w-full" />
         </div>
@@ -213,13 +216,22 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
         {/* ── 左：内容区 ── */}
         <article className="min-w-0">
           {/* 产品卡片：有结构化属性时优先展示 */}
-          {block.productAttrs && (
+          {block.templateKey && block.templateKey !== 'beauty' && tpl && block.productAttrs && (
+            <TemplateCard
+              template={tpl}
+              attrs={block.productAttrs as unknown as Record<string, unknown>}
+              imageUrl={block.coverImageUrl}
+            />
+          )}
+          {block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') && (
             <ProductCard
               attrs={block.productAttrs}
               imageUrl={extractProductImage(block.content)}
             />
           )}
-          <RenderBlocks content={block.productAttrs ? stripProductEcho(block.content) : block.content} />
+          <RenderBlocks
+            content={block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') ? stripProductEcho(block.content) : block.content}
+          />
         </article>
 
         {/* ── 右：信息侧栏 ── */}

@@ -91,8 +91,10 @@ async function decorate(items: FeedItem[], page: number, hasMore: boolean, logge
   return { items, hasMore, page, liked: reactions.liked, saved: reactions.saved, avatars };
 }
 
-/** 「最新」：全站最新 Block。hidden 过滤由后端 block.find 覆盖强制注入。 */
-export async function loadLatestStream(page: number): Promise<StreamPage> {
+/**
+ * 「最新」：全站最新 Block；传 section 时只取该板块的。hidden 过滤由后端 block.find 覆盖强制注入。
+ */
+export async function loadLatestStream(page: number, section?: string): Promise<StreamPage> {
   const session = await getSession();
   const qs = new URLSearchParams({
     'sort[0]': 'createdAt:desc',
@@ -102,6 +104,7 @@ export async function loadLatestStream(page: number): Promise<StreamPage> {
     'populate[tags][fields][1]': 'slug',
     'populate[tags][fields][2]': 'color',
   });
+  if (section) qs.set('filters[section][$eq]', section);
   streamBlockFields(qs);
 
   try {

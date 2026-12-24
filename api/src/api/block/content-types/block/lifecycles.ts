@@ -6,7 +6,8 @@
  * 另：block→block 内链协调（reconcileBlockLinks）也在此挂接 —— 任何写入都触发，
  * 保证正文里的 /block/<id> 超链接与 Connection 边、反链计数始终一致（避免手搓 HTML 的同步漂移）。
  */
-import { deriveFacets, getTemplate } from '../../../../utils/templates';
+import { deriveFacets, getTemplate, templateTitle } from '../../../../utils/templates';
+import { sectionForTemplate } from '../../../../utils/sections';
 import { deriveBlockFields } from '../../../../utils/derive-block-fields';
 import { reconcileBlockLinks, cleanupBlockConnections } from '../../../../utils/reconcile-block-links';
 import { scheduleTagCountRefresh } from '../../../../utils/tag-counts';
@@ -65,7 +66,14 @@ function syncFacets(data: any) {
     return;
   }
   if (!data.templateKey) data.templateKey = 'beauty';
-  Object.assign(data, deriveFacets(getTemplate(data.templateKey), data.productAttrs));
+  const tpl = getTemplate(data.templateKey);
+  Object.assign(data, deriveFacets(tpl, data.productAttrs));
+  // 板块由模板决定（美妆单品 → beauty，菜谱 → food，地点 → travel）
+  const section = sectionForTemplate(data.templateKey);
+  if (section) data.section = section;
+  // 摘要用模板标题（菜名、地名……），否则卡片会显示正文第一行
+  const title = templateTitle(tpl, data.productAttrs);
+  if (title) data.excerpt = title;
 }
 
 function syncLockedWithStance(data: any) {
@@ -83,12 +91,11 @@ export default {
       Object.assign(data, derived);
     }
     syncLockedWithStance(data);
-    syncFacets(data);
+    syncFacets(data); // 放在正文派生之后：模板标题优先于正文第一行
   },
   beforeUpdate(event: any) {
     const { data } = event.params;
     syncLockedWithStance(data);
-    syncFacets(data);
     if (data?.content) {
       const derived = deriveBlockFields(data.content);
       // 保留 productAttrs 在搜索语料中（产品型 block 编辑正文时不丢结构化检索）
@@ -100,6 +107,7 @@ export default {
       if (typeof data.coverImageUrl === 'string' && data.coverImageUrl) delete (derived as any).coverImageUrl;
       Object.assign(data, derived);
     }
+    syncFacets(data); // 放在正文派生之后：模板标题优先于正文第一行
   },
   /**
    * 新建后协调 block→block 内链：扫描正文 /block/<id>，upsert targetBlock 边 + 反链计数。

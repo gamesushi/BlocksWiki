@@ -21,7 +21,10 @@ export function BlockCover({
   className = '',
   size = 'card',
 }: {
-  block: Pick<Block, 'coverImageUrl' | 'content' | 'excerpt' | 'blockType'> & { facetBrand?: string | null };
+  block: Pick<Block, 'coverImageUrl' | 'content' | 'excerpt' | 'blockType'> & {
+    facetBrand?: string | null;
+    templateKey?: string | null;
+  };
   className?: string;
   /** card = 网格卡片；hero = 详情页大图 */
   size?: 'card' | 'hero';
@@ -30,7 +33,8 @@ export function BlockCover({
   const plate = plateClass(title || block.excerpt || '');
 
   if (block.coverImageUrl) {
-    if (block.facetBrand) {
+    // 美妆单品图是白底商品照：放衬板上；菜谱、地点照片直接铺满
+    if (block.facetBrand && (!block.templateKey || block.templateKey === 'beauty')) {
       return (
         <div className={`flex items-center justify-center ${plate} ${size === 'hero' ? 'p-10' : 'p-[12%]'} ${className}`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- 外链商品图，尺寸不定 */}

@@ -10,6 +10,7 @@ import { getTranslations } from 'next-intl/server';
 import { getSession } from '@/app/actions/auth';
 import { browseTemplate, getFacets, getTemplate, type BrowseFilters, type BrowseSort } from '@/app/actions/templates';
 import { PaginatedBlocks } from '@/components/paginated-blocks';
+import { sectionForTemplate, sectionOf } from '@/lib/sections';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,7 @@ export default async function BrowseTemplatePage({
   // 区域字段的展示文案：存库值是中文（导入数据），展示走词典；词典没有的原样显示
   const regionLabel = (v: string) => (tt.has(`options.region.${v}`) ? tt(`options.region.${v}`) : v);
   const crumbs = filters.category ? filters.category.split('/') : [];
-  const title = crumbs.length ? crumbs[crumbs.length - 1] : tt('title');
+  const title = crumbs.length ? crumbs[crumbs.length - 1] : key === 'beauty' ? tt('title') : tt('name');
   const parent = crumbs.length > 1 ? crumbs.slice(0, -1).join('/') : undefined;
 
   const filtersPanel = (
@@ -110,12 +111,24 @@ export default async function BrowseTemplatePage({
     </>
   );
 
+  const section = sectionForTemplate(key);
+  const sectionHref = sectionOf(section)?.href;
+  const tsec = await getTranslations('Section');
+
   return (
-    <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
+    <main data-section={section ?? undefined} className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
       {/* 面包屑 */}
       <nav className="bw-meta mb-2 flex flex-wrap items-center gap-1 text-xs text-base-content/55" aria-label={t('category')}>
+        {sectionHref && (
+          <>
+            <Link href={sectionHref} className="hover:text-base-content">
+              {tsec(`${section}.name`)}
+            </Link>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
         <Link href={hrefWith(key, cur, { category: undefined })} className="hover:text-base-content">
-          {tt('title')}
+          {t('allItems')}
         </Link>
         {crumbs.slice(0, -1).map((seg, i) => (
           <span key={seg + i} className="inline-flex items-center gap-1">

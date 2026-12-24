@@ -8,6 +8,7 @@
  * 现在它是"模板属性"的通用存放处，templateKey 说明用的是哪个模板。
  *
  * enabled=false 的模板字段已定义好，但前端不展示、后端不接受写入，等要做这个分类时打开即可。
+ * 现在三个模板都已启用，分别对应 美妆 / 美食 / 旅游 三个板块（src/utils/sections.ts）。
  */
 
 export type FieldType = 'text' | 'longtext' | 'number' | 'enum' | 'multi' | 'tags' | 'path' | 'url';
@@ -30,6 +31,8 @@ export type FieldDef = {
 export type TemplateDef = {
   key: string;
   enabled: boolean;
+  /** 发布表单的分类建议（存库值；最顶层分类），用户也可以自己写 */
+  categoryHints?: string[];
   /** 详情卡与卡片标题由哪些字段拼成 */
   titleFields: string[];
   fields: FieldDef[];
@@ -68,7 +71,8 @@ export const TEMPLATES: TemplateDef[] = [
   },
   {
     key: 'recipe',
-    enabled: false,
+    enabled: true,
+    categoryHints: ['家常菜', '烘焙甜点', '汤羹', '早餐', '面食', '饮品', '素食', '便当'],
     titleFields: ['dishName'],
     fields: [
       { key: 'dishName', type: 'text', required: true, max: 120 },
@@ -78,6 +82,7 @@ export const TEMPLATES: TemplateDef[] = [
       { key: 'prepMinutes', type: 'number', min: 0, max: 1440 },
       { key: 'cookMinutes', type: 'number', min: 0, max: 1440 },
       { key: 'difficulty', type: 'enum', options: ['easy', 'medium', 'hard'] },
+      { key: 'photoTips', type: 'longtext', max: 500 },
       // 每条一行"食材 用量"，如"鸡蛋 3 个"
       { key: 'ingredients', type: 'tags', max: 60 },
       { key: 'tools', type: 'tags', max: 20 },
@@ -86,7 +91,8 @@ export const TEMPLATES: TemplateDef[] = [
   },
   {
     key: 'travel',
-    enabled: false,
+    enabled: true,
+    categoryHints: ['日本', '韩国', '台湾', '东南亚', '欧洲', '美洲', '国内'],
     titleFields: ['placeName'],
     fields: [
       { key: 'placeName', type: 'text', required: true, max: 160 },
@@ -233,4 +239,11 @@ export function deriveFacets(tpl: TemplateDef | undefined, attrs: Record<string,
     facetRegion: region ? region.slice(0, 40) : null,
     facetScore: Number.isFinite(rating) && Number.isFinite(best) && best > 0 ? Math.min(1, Math.max(0, rating / best)) : null,
   };
+}
+
+/** 模板内容的标题（如 品牌 + 名称、菜名、地名）。没有任何标题字段时返回 null */
+export function templateTitle(tpl: TemplateDef | undefined, attrs: Record<string, any> | null | undefined): string | null {
+  if (!tpl || !attrs) return null;
+  const parts = tpl.titleFields.map((k) => attrs[k]).filter((v) => typeof v === 'string' && v.trim());
+  return parts.length ? parts.join(' ').slice(0, 300) : null;
 }

@@ -176,3 +176,30 @@
 修正后：欧美 33,284、日系 22,359、台系 9,390、韩系 8,828、其他 228、仍为空 39,193（不在对照表里的小品牌）。
 "日系"筛选的前 15 个品牌全部是日本品牌（佳丽宝、资生堂、高丝、植村秀、DHC……）。
 执行前备份：`api/.tmp/backup_pre_5.68/data_pre_region_fix.db`。还原：`python3 scripts/fix-brand-regions.py --undo scripts/data/region-fix-20261224-124928.csv`。
+
+## 第八轮：分板块（美妆 / 美食 / 旅游），后端共用
+**结构**：后端仍是一套 Block / Channel / Wiki / 版本历史 / 权限。Block 上多一个 `section`（板块）标签：
+带模板的内容由模板决定板块（美妆单品 → beauty，菜谱 → food，地点 → travel）；普通心得发布时自己选。
+
+| # | 改动 | 文件 |
+|---|---|---|
+| 65 | 板块注册表（前后端各一份，内容一致） | `api/src/utils/sections.ts`、`web/lib/sections.ts` |
+| 66 | blocks 加 `section` 列与索引；老数据按模板补齐；8 条美妆心得归入美妆 | block schema、`api/src/index.ts` |
+| 67 | 启用菜谱、地点模板，加分类建议（家常菜、烘焙甜点… / 日本、韩国…）；菜谱加"小贴士"字段 | `api/src/utils/templates.ts` |
+| 68 | 模板内容的摘要改用标题字段（菜名、地名），卡片不再显示正文第一行；板块随模板，客户端传错也会被纠正 | block lifecycles |
+| 69 | 发布接口接受 `section`，未知板块返回 400 | block controller |
+| 70 | 三个板块入口页 `/beauty`、`/food`、`/travel`：横幅、分类入口（无数据时用建议分类）、精选、本板块心得流、空状态引导 | `web/components/section-home.tsx`、`app/[locale]/{beauty,food,travel}` |
+| 71 | 板块配色：美妆玫瑰 + 裸粉；美食陶土 + 杏/黄油/番茄/罗勒；旅游深青 + 天/海/沙/薄荷；深色主题各有一套；Are.na 主题不分色 | `globals.css`（`[data-section]` 令牌） |
+| 72 | 首页改为三个板块的总入口（板块卡 + 数量 + 代表图），下面是全站最新 | `app/[locale]/page.tsx` |
+| 73 | 顶栏：美妆 / 美食 / 旅游 / Wiki / 探索，浏览页也高亮所属板块 | `site-header.tsx`、`nav-links.tsx` |
+| 74 | 通用模板详情卡（菜谱、地点）：分类路径、字段表、食材等列表、小贴士、标签 | `web/components/template-card.tsx` |
+| 75 | 卡片按模板显示：美妆＝品牌 + 评分；菜谱＝分类 + 菜名；地点＝类型 + 地名；菜谱/地点照片铺满 | `block-card.tsx`、`block-cover.tsx` |
+| 76 | 发布页：先选板块，再选"结构化信息"类型；选了菜谱/地点则板块固定；分类输入框给出建议 | `publish-form.tsx`、`template-fields.tsx` |
+| 77 | 浏览页面包屑回到板块，并带板块配色 | `browse/[template]/page.tsx` |
+| 78 | 11 种语言补齐（板块文案、菜谱/地点字段和选项），共 628 个键 | `web/scripts/add-sections-i18n.py` |
+
+### 验证
+- 新接口测试 12 项通过：三个模板启用、分类建议、菜谱/地点创建、板块由模板决定（传错也纠正）、摘要用标题、筛选列、心得选板块、未知板块拒绝、按板块取心得、菜谱/旅游分面。
+- 之前的 wiki 22 项、模板 17 项（按"三个模板都已启用"更新了 3 条断言）、权限 21 项全部通过。
+- 截图核对：首页、三个板块页、菜谱详情、地点详情、旅游浏览、英文美食页；Are.na 主题；手机 390px 无横向溢出；浏览器无报错、无 5xx。
+- 测试内容（菜谱、地点、心得，以及旧测试在菜谱启用后误建的 3 条）已删除，测试账号已封禁。改动前备份：`api/.tmp/backup_pre_5.68/data_pre_sections.db`。
