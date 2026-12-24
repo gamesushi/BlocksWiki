@@ -4,7 +4,17 @@ import { revalidatePath, updateTag } from 'next/cache';
 import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
 import { includeAllStances } from '@/lib/blocks-query';
-import type { Block, Channel, EditorJsOutput, WikiItem, WikiPage, WikiTreeNode } from '@/lib/types';
+import type {
+  Block,
+  Channel,
+  EditorJsOutput,
+  WikiItem,
+  WikiPage,
+  WikiPerms,
+  WikiRevision,
+  WikiRevisionMeta,
+  WikiTreeNode,
+} from '@/lib/types';
 
 export async function getWikiTree(): Promise<WikiTreeNode[]> {
   try {
@@ -183,7 +193,8 @@ export type WikiWriteResult = { ok: true; slug: string } | { ok: false; error: s
 
 function mapWriteError(err: unknown, t: Awaited<ReturnType<typeof getTranslations>>): WikiWriteResult {
   if (err instanceof StrapiError) {
-    if (err.status === 403) return { ok: false, error: t('wikiAdminOnly') };
+    if (err.status === 403) return { ok: false, error: t('wikiNoPermission') };
+    if (err.status === 409) return { ok: false, error: t('wikiConflict') };
     if (err.status === 400) return { ok: false, error: t('wikiInvalidStructure') };
   }
   return { ok: false, error: t('saveFailed') };
@@ -221,6 +232,11 @@ export async function updateWikiPage(
     published?: boolean;
     parent?: string | null;
     order?: number;
+    /** 编辑开始时的版本号；与服务端不一致会返回冲突 */
+    baseVersion: number;
+    summary?: string;
+    editPolicy?: 'maintainers' | 'open';
+    maintainers?: string[];
   }
 ): Promise<WikiWriteResult> {
   const t = await getTranslations('Errors');
@@ -274,5 +290,76 @@ export async function getWikiBacklinks(
     return { items: res.data, total: res.meta?.pagination?.total ?? res.data.length };
   } catch {
     return { items: [], total: 0 };
+  }
+}
+
+export type WikiHistory = {
+  revisions: WikiRevisionMeta[];
+  page: { documentId: string; slug: string; title: string; version: number; editPolicy: string; maintainers: string[] };
+  viewerCan: WikiPerms;
+  total: number;
+  pageNo: number;
+  pageSize: number;
+};
+
+/** 某页的修改历史（不含正文，按版本倒序） */
+export async function getWikiHistory(slug: string, pageNo = 1): Promise<WikiHistory | null> {
+  try {
+    const res = await strapiFetch<{
+      data: WikiRevisionMeta[];
+      meta: {
+        pagination: { page: number; pageSize: number; total: number };
+        page: WikiHistory['page'];
+        viewerCan: WikiPerms;
+      };
+    }>(`/wiki-pages/${encodeURIComponent(slug)}/revisions?page=${pageNo}`, { revalidate: 0 });
+    return {
+      revisions: res.data,
+      page: res.meta.page,
+      viewerCan: res.meta.viewerCan,
+      total: res.meta.pagination.total,
+      pageNo: res.meta.pagination.page,
+      pageSize: res.meta.pagination.pageSize,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** 某一版快照 + 上一版（对比用） */
+export async function getWikiRevision(
+  slug: string,
+  version: number
+): Promise<{
+  current: WikiRevision;
+  previous: WikiRevision | null;
+  page: { documentId: string; slug: string; title: string; version: number };
+  viewerCan: WikiPerms;
+} | null> {
+  try {
+    const res = await strapiFetch<{
+      data: { current: WikiRevision; previous: WikiRevision | null };
+      meta: { page: { documentId: string; slug: string; title: string; version: number }; viewerCan: WikiPerms };
+    }>(`/wiki-pages/${encodeURIComponent(slug)}/revisions/${version}`, { revalidate: 0 });
+    return { ...res.data, page: res.meta.page, viewerCan: res.meta.viewerCan };
+  } catch {
+    return null;
+  }
+}
+
+/** 回滚：把某版快照写回为一个新版本 */
+export async function revertWikiPage(slug: string, version: number, baseVersion: number): Promise<WikiWriteResult> {
+  const t = await getTranslations('Errors');
+  try {
+    await strapiFetch(`/wiki-pages/${encodeURIComponent(slug)}/revert`, {
+      method: 'POST',
+      body: { version, baseVersion },
+    });
+    updateTag('wiki');
+    updateTag(`wiki:${slug}`);
+    revalidatePath('/wiki');
+    return { ok: true, slug };
+  } catch (err) {
+    return mapWriteError(err, t);
   }
 }

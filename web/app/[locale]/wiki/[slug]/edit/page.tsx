@@ -1,7 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getSession } from '@/app/actions/auth';
-import { getWikiTree, getWikiPage, resolveWikiItems } from '@/app/actions/wiki';
+import { getWikiTree, getWikiPage, getWikiHistory, resolveWikiItems } from '@/app/actions/wiki';
 import { WikiEditor, type EditorItem } from '@/components/wiki-editor';
 import { contentToText } from '@/lib/editorjs-text';
 import type { WikiItem } from '@/lib/types';
@@ -12,8 +12,10 @@ export default async function EditWikiPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const t = await getTranslations('Wiki');
   const [session, page, nodes] = await Promise.all([getSession(), getWikiPage(slug), getWikiTree()]);
-  if (!session?.me.isAdmin) redirect('/wiki');
   if (!page) notFound();
+  if (!session || !page.viewerCan?.edit) redirect(`/wiki/${slug}`);
+  // 管理员要看到现有的维护者名单，从历史接口的元信息里取（那里带用户名）
+  const history = page.viewerCan.admin ? await getWikiHistory(slug) : null;
 
   // 把持久化的 items 还原为编辑器友好形态（带展示 label）。
   // 评价槽位不走 resolved —— resolved 是「渲染用」形态（topN 条内容 + 总数），
@@ -58,6 +60,12 @@ export default async function EditWikiPage({ params }: { params: Promise<{ slug:
       documentId={page.documentId}
       slug={page.slug}
       nodes={nodes}
+      baseVersion={page.version ?? 0}
+      can={page.viewerCan}
+      settings={{
+        editPolicy: page.editPolicy ?? 'maintainers',
+        maintainers: history?.page.maintainers ?? [],
+      }}
       initial={{
         title: page.title,
         introText: contentToText(page.intro),

@@ -7,7 +7,6 @@ import Link, { getPathname } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { getSession } from '@/app/actions/auth';
 import { getWikiTree, getWikiPage, resolveWikiItems } from '@/app/actions/wiki';
 import { getAvatarMap } from '@/app/actions/profile';
 import { WikiNav } from '@/components/wiki-nav';
@@ -37,10 +36,10 @@ export default async function WikiPageView({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const t = await getTranslations('Wiki');
   const tn = await getTranslations('Nav');
-  const [page, nodes, session] = await Promise.all([getWikiPage(slug), getWikiTree(), getSession()]);
+  const [page, nodes] = await Promise.all([getWikiPage(slug), getWikiTree()]);
   if (!page) notFound();
 
-  const isAdmin = !!session?.me.isAdmin;
+  const can = page.viewerCan;
   const resolved = await resolveWikiItems(page.items ?? [], slug);
 
   // 评价槽位首屏作者的头像，一次批量取（每张卡各自去查就是 N+1）
@@ -53,14 +52,22 @@ export default async function WikiPageView({ params }: { params: Promise<{ slug:
     <main className="px-6 py-10">
       <header className="mb-8 flex items-center gap-4">
         <Link href="/wiki" className="bw-sep hover:text-base-content">← {tn('wiki')}</Link>
-        {isAdmin && (
-          <Link
-            href={`/wiki/${slug}/edit`}
-            className="ml-auto bw-btn-ghost text-xs"
-          >
-            {t('edit')}
+        <div className="ml-auto flex items-center gap-2">
+          {page.editPolicy === 'open' && <span className="text-xs bw-muted">{t('openEditBadge')}</span>}
+          <Link href={`/wiki/${slug}/history`} className="bw-btn-ghost text-xs">
+            {t('history')}
           </Link>
-        )}
+          {can?.maintain && (
+            <Link href={`/wiki/new?parent=${encodeURIComponent(slug)}`} className="bw-btn-ghost text-xs">
+              {t('newChildPage')}
+            </Link>
+          )}
+          {can?.edit && (
+            <Link href={`/wiki/${slug}/edit`} className="bw-btn-ghost text-xs">
+              {t('edit')}
+            </Link>
+          )}
+        </div>
       </header>
 
       <div className="grid gap-10 md:grid-cols-[220px_1fr]">

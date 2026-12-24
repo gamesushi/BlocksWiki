@@ -1,7 +1,11 @@
 'use client';
 
 /**
- * 管理员 Wiki 页编排器。
+ * Wiki 页编排器。按权限显示字段：
+ *   内容（标题、导语、items）—— 有编辑权的人；
+ *   位置与发布 —— 维护者；
+ *   编辑策略、维护者名单、删除 —— 管理员。
+ * 编辑模式保存时带 baseVersion，别人先保存过会提示冲突。
  * items 支持三种：文本（纯文本→editorjs 段落）、Block 引用、Channel 引用；可增删、上下排序。
  * Block/Channel 通过搜索现有内容挑选（复用 searchBlocks/searchChannels）。
  */
@@ -11,7 +15,7 @@ import { useTranslations } from 'next-intl';
 import { searchBlocks, searchChannels } from '@/app/actions/search';
 import { createWikiPage, updateWikiPage, deleteWikiPage } from '@/app/actions/wiki';
 import { textToContent } from '@/lib/editorjs-text';
-import type { WikiItem, WikiTreeNode } from '@/lib/types';
+import type { WikiItem, WikiPerms, WikiTreeNode } from '@/lib/types';
 
 export type EditorItem =
   | { type: 'text'; text: string }
@@ -37,11 +41,17 @@ export function WikiEditor({
   slug,
   nodes,
   initial,
+  baseVersion = 0,
+  can = { edit: true, maintain: true, admin: false },
+  settings,
 }: {
   mode: 'new' | 'edit';
   documentId?: string;
   slug?: string;
   nodes: WikiTreeNode[];
+  baseVersion?: number;
+  can?: WikiPerms;
+  settings?: { editPolicy: 'maintainers' | 'open'; maintainers: string[] };
   initial: {
     title: string;
     introText: string;
@@ -61,6 +71,9 @@ export function WikiEditor({
   const [parent, setParent] = useState<string>(initial.parent ?? '');
   const [order, setOrder] = useState(initial.order);
   const [items, setItems] = useState<EditorItem[]>(initial.items);
+  const [summary, setSummary] = useState('');
+  const [editPolicy, setEditPolicy] = useState<'maintainers' | 'open'>(settings?.editPolicy ?? 'maintainers');
+  const [maintainersText, setMaintainersText] = useState((settings?.maintainers ?? []).join(', '));
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -148,18 +161,29 @@ export function WikiEditor({
       return;
     }
     startTransition(async () => {
-      const payload = {
+      const content = {
         title: title.trim(),
         intro: introText.trim() ? textToContent(introText) : null,
         items: toWikiItems(),
-        published,
-        parent: parent || null,
-        order,
       };
+      // 只发送自己有权改的字段，避免整次保存因越权字段被拒
+      const structure = can.maintain ? { published, parent: parent || null, order } : {};
+      const admin = can.admin
+        ? {
+            editPolicy,
+            maintainers: maintainersText.split(/[,，\s]+/).map((n) => n.trim()).filter(Boolean),
+          }
+        : {};
       const result =
         mode === 'new'
-          ? await createWikiPage(payload)
-          : await updateWikiPage(documentId!, slug!, payload);
+          ? await createWikiPage({ ...content, published, parent: parent || null, order })
+          : await updateWikiPage(documentId!, slug!, {
+              ...content,
+              ...structure,
+              ...admin,
+              baseVersion,
+              summary: summary.trim() || undefined,
+            });
       if (result.ok) router.push(`/wiki/${result.slug}`);
       else setError(result.error);
     });
@@ -193,6 +217,7 @@ export function WikiEditor({
           className={`${inputCls} resize-none`}
         />
 
+        {can.maintain && (
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <label className="flex items-center gap-2 text-base-content/70">
             {t('parentLabel')}
@@ -221,6 +246,33 @@ export function WikiEditor({
             {t('publishLabel')}
           </label>
         </div>
+        )}
+
+        {mode === 'edit' && can.admin && (
+          <fieldset className="space-y-3 rounded-lg border border-base-300 p-4 text-sm">
+            <legend className="px-1 text-xs text-base-content/60">{t('adminSettings')}</legend>
+            <label className="flex items-center gap-2 text-base-content/70">
+              {t('editPolicyLabel')}
+              <select
+                value={editPolicy}
+                onChange={(e) => setEditPolicy(e.target.value as 'maintainers' | 'open')}
+                className="rounded-lg border border-base-300 px-2 py-1.5 text-sm text-base-content"
+              >
+                <option value="maintainers">{t('editPolicyMaintainers')}</option>
+                <option value="open">{t('editPolicyOpen')}</option>
+              </select>
+            </label>
+            <label className="block text-base-content/70">
+              {t('maintainersLabel')}
+              <input
+                value={maintainersText}
+                onChange={(e) => setMaintainersText(e.target.value)}
+                placeholder={t('maintainersPlaceholder')}
+                className={`${inputCls} mt-1`}
+              />
+            </label>
+          </fieldset>
+        )}
       </div>
 
       <h2 className="bw-sep mb-3 mt-10">{t('contentArrange')}</h2>
@@ -355,6 +407,19 @@ export function WikiEditor({
         </div>
       )}
 
+      {mode === 'edit' && (
+        <label className="mt-8 block text-sm text-base-content/70">
+          {t('summaryLabel')}
+          <input
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            maxLength={200}
+            placeholder={t('summaryPlaceholder')}
+            className={`${inputCls} mt-1`}
+          />
+        </label>
+      )}
+
       {error && <p className="mt-4 text-sm text-error">{error}</p>}
       <div className="mt-8 flex items-center gap-3">
         <button
@@ -365,7 +430,7 @@ export function WikiEditor({
         >
           {isPending ? tc('saving') : tc('save')}
         </button>
-        {mode === 'edit' && (
+        {mode === 'edit' && can.admin && (
           <button
             type="button"
             onClick={onDelete}

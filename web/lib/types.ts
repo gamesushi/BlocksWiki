@@ -146,7 +146,29 @@ export type WikiPage = StrapiDoc<{
   published: boolean;
   curatorName?: string;
   parent?: { documentId: string; title: string; slug: string } | null;
+  /** 乐观锁版本号，保存时作为 baseVersion 回传 */
+  version?: number;
+  editPolicy?: 'maintainers' | 'open';
+  /** 当前访问者对本页的权限（后端按 id 计算） */
+  viewerCan?: WikiPerms;
 }>;
+
+export type WikiPerms = { edit: boolean; maintain: boolean; admin: boolean };
+
+export type WikiRevisionMeta = {
+  version: number;
+  action: 'create' | 'update' | 'revert' | 'baseline';
+  title: string;
+  summary: string | null;
+  editorName: string | null;
+  revertedFrom: number | null;
+  createdAt: string;
+};
+
+export type WikiRevision = WikiRevisionMeta & {
+  intro: EditorJsOutput | null;
+  items: WikiItem[] | null;
+};
 
 export type WikiTreeNode = {
   documentId: string;
