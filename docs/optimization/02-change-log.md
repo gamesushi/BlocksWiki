@@ -152,3 +152,27 @@
 - `tsc`、ESLint（0 错误）、`next build` 通过；11 种语言 526 个键对齐。
 - 截图检查：柜台 / Are.na / 柜台深色三套主题下的首页、浏览页、单品页、Wiki 页，以及手机 390px 宽度；浏览器无报错，手机端横向溢出 0px。
 - 减少动态效果：悬停时 `transform=none`；正常模式上移 2px。
+
+## 第七轮：按品牌修正地区标签
+**原因**：导入脚本 `scripts/ingest/parse-cosme.mjs` 从标签、描述里找"日系 / 韩国"等关键词推断地区，不看品牌。所以韩国品牌 etude 的商品只要带"日系彩妆"标签就被标成日系；另有 79,910 件（70%）没有地区。
+
+| # | 改动 | 文件 |
+|---|---|---|
+| 62 | 品牌 → 产地对照表：覆盖商品数最多的 314 个品牌（约占全部单品的 61%）。只收产地明确的品牌，拿不准的不收（如 maxfactor、love more） | `scripts/data/brand-regions.json` |
+| 63 | 修正脚本：表里的品牌以对照表为准，其余不动；同时更新 `productAttrs.region`、筛选列 `facet_region` 和搜索文本；支持 `--dry-run` 和 `--undo <csv>` | `scripts/fix-brand-regions.py` |
+| 64 | 导入脚本优先查对照表，以后重新导入不会再标错 | `scripts/ingest/ingest.mjs` |
+
+**执行结果**（改动 42,273 件，明细在 `scripts/data/region-fix-20261224-124928.csv`）：
+| 变化 | 件数 |
+|---|---|
+| 空 → 欧美 | 32,210 |
+| 空 → 台系 | 5,077 |
+| 空 → 韩系 | 1,936 |
+| 日系 → 韩系（etude） | 1,462 |
+| 空 → 日系 | 1,266 |
+| 空 → 其他 | 228 |
+| 日系 → 欧美（becca、the body shop、diptyque、maybelline） | 94 |
+
+修正后：欧美 33,284、日系 22,359、台系 9,390、韩系 8,828、其他 228、仍为空 39,193（不在对照表里的小品牌）。
+"日系"筛选的前 15 个品牌全部是日本品牌（佳丽宝、资生堂、高丝、植村秀、DHC……）。
+执行前备份：`api/.tmp/backup_pre_5.68/data_pre_region_fix.db`。还原：`python3 scripts/fix-brand-regions.py --undo scripts/data/region-fix-20261224-124928.csv`。

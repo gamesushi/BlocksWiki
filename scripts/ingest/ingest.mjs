@@ -26,6 +26,25 @@
 
 import { readFile, readdir } from 'node:fs/promises';
 
+/**
+ * 品牌 → 产地对照表（scripts/data/brand-regions.json）。导入时优先用它定地区：
+ * 关键词推断会把带"日系彩妆"标签的韩国品牌标成日系。表里没有的品牌才退回推断值。
+ */
+const BRAND_REGION = await (async () => {
+  try {
+    const raw = JSON.parse(await readFile(new URL('../data/brand-regions.json', import.meta.url), 'utf8'));
+    const map = new Map();
+    for (const [region, brands] of Object.entries(raw)) {
+      if (region.startsWith('_')) continue;
+      for (const b of brands) map.set(b.trim().toLowerCase(), region);
+    }
+    return map;
+  } catch {
+    return new Map();
+  }
+})();
+const regionForBrand = (brand) => (brand ? BRAND_REGION.get(String(brand).trim().toLowerCase()) : undefined);
+
 // ---- 参数 -----------------------------------------------------------------
 
 function getArgs() {
@@ -206,7 +225,7 @@ async function createBlock(token, b) {
       rating: typeof b.rating === 'number' ? b.rating : null,
       reviewCount: typeof b.reviewCount === 'number' ? b.reviewCount : null,
       bestRating: typeof b.bestRating === 'number' ? b.bestRating : 7,
-      region: b.region ?? null,
+      region: regionForBrand(b.brand) ?? b.region ?? null,
       price: b.price ?? null,
       sourceSite: b.sourceSite ?? 'cosme',
       productUrl: b.sourceUrl ?? null,
