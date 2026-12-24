@@ -145,7 +145,8 @@
     "changePasswordFailed": "Modifica non riuscita — controlla la password attuale.",
     "wikiConflict": "Qualcuno ha appena modificato questa pagina. Copia le tue modifiche, ricarica e salva di nuovo.",
     "wikiNoPermission": "Non hai il permesso di fare questa modifica.",
-    "templateInvalid": "I dati del prodotto non sono validi. Controlla i campi obbligatori e il formato."
+    "templateInvalid": "I dati del prodotto non sono validi. Controlla i campi obbligatori e il formato.",
+    "blockConflict": "Qualcuno ha appena modificato questo contenuto. Copia le tue modifiche, ricarica e salva di nuovo."
   },
   "Block": {
     "edit": "Modifica",
@@ -169,7 +170,10 @@
     "editOnly": "Solo modifica",
     "by": "da",
     "coverUrlLabel": "URL immagine di copertina (opzionale)",
-    "coverUrlPlaceholder": "https://… lascia vuoto per generare automaticamente una copertina"
+    "coverUrlPlaceholder": "https://… lascia vuoto per generare automaticamente una copertina",
+    "historyTitle": "Cronologia",
+    "historyEmpty": "Nessuna modifica per ora.",
+    "diffBody": "Testo"
   },
   "Feed": {
     "title": "Feed",
@@ -323,7 +327,7 @@
     "moreOpinions": "Altre {count} opinioni",
     "collapseOpinions": "Comprimi",
     "objectiveNotice": "Gestito dal Wiki",
-    "lockedNotice": "Bloccato — solo amministratori",
+    "lockedNotice": "Gestito dalla Wiki; admin e responsabili di questa categoria possono modificare",
     "itemOpinions": "Blocco opinioni",
     "addOpinions": "+ Blocco opinioni",
     "opinionsHeadingPlaceholder": "Titolo blocco (vuoto = predefinito)",
@@ -372,7 +376,12 @@
     "diffTitle": "Titolo",
     "diffIntro": "Introduzione",
     "newerVersions": "← Versioni più recenti",
-    "olderVersions": "Versioni precedenti →"
+    "olderVersions": "Versioni precedenti →",
+    "claimTemplateLabel": "Categoria gestita",
+    "claimTemplateNone": "Nessuna",
+    "claimCategoryLabel": "Solo questa categoria (facoltativo)",
+    "claimCategoryPlaceholder": "es. Cura della pelle; vuoto = intera categoria",
+    "claimHint": "I responsabili di questa pagina e delle superiori potranno modificare i prodotti di questa categoria."
   },
   "Theme": {
     "ariaLabel": "Cambia tema",

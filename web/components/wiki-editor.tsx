@@ -44,6 +44,7 @@ export function WikiEditor({
   baseVersion = 0,
   can = { edit: true, maintain: true, admin: false },
   settings,
+  templates = [],
 }: {
   mode: 'new' | 'edit';
   documentId?: string;
@@ -51,7 +52,14 @@ export function WikiEditor({
   nodes: WikiTreeNode[];
   baseVersion?: number;
   can?: WikiPerms;
-  settings?: { editPolicy: 'maintainers' | 'open'; maintainers: string[] };
+  settings?: {
+    editPolicy: 'maintainers' | 'open';
+    maintainers: string[];
+    templateKey?: string | null;
+    templateCategory?: string | null;
+  };
+  /** 可认领的分类模板（管理员设置用） */
+  templates?: { key: string; name: string }[];
   initial: {
     title: string;
     introText: string;
@@ -74,6 +82,8 @@ export function WikiEditor({
   const [summary, setSummary] = useState('');
   const [editPolicy, setEditPolicy] = useState<'maintainers' | 'open'>(settings?.editPolicy ?? 'maintainers');
   const [maintainersText, setMaintainersText] = useState((settings?.maintainers ?? []).join(', '));
+  const [claimKey, setClaimKey] = useState(settings?.templateKey ?? '');
+  const [claimCategory, setClaimCategory] = useState(settings?.templateCategory ?? '');
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -172,6 +182,8 @@ export function WikiEditor({
         ? {
             editPolicy,
             maintainers: maintainersText.split(/[,，\s]+/).map((n) => n.trim()).filter(Boolean),
+            templateKey: claimKey || null,
+            templateCategory: claimKey ? claimCategory.trim() || null : null,
           }
         : {};
       const result =
@@ -271,6 +283,37 @@ export function WikiEditor({
                 className={`${inputCls} mt-1`}
               />
             </label>
+            {templates.length > 0 && (
+              <div className="space-y-2 border-t border-base-300 pt-3">
+                <label className="flex items-center gap-2 text-base-content/70">
+                  {t('claimTemplateLabel')}
+                  <select
+                    value={claimKey}
+                    onChange={(e) => setClaimKey(e.target.value)}
+                    className="rounded-lg border border-base-300 px-2 py-1.5 text-sm text-base-content"
+                  >
+                    <option value="">{t('claimTemplateNone')}</option>
+                    {templates.map((x) => (
+                      <option key={x.key} value={x.key}>
+                        {x.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {claimKey && (
+                  <label className="block text-base-content/70">
+                    {t('claimCategoryLabel')}
+                    <input
+                      value={claimCategory}
+                      onChange={(e) => setClaimCategory(e.target.value)}
+                      placeholder={t('claimCategoryPlaceholder')}
+                      className={`${inputCls} mt-1`}
+                    />
+                  </label>
+                )}
+                <p className="text-xs text-base-content/50">{t('claimHint')}</p>
+              </div>
+            )}
           </fieldset>
         )}
       </div>

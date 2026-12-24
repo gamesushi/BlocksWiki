@@ -237,6 +237,8 @@ export async function updateWikiPage(
     summary?: string;
     editPolicy?: 'maintainers' | 'open';
     maintainers?: string[];
+    templateKey?: string | null;
+    templateCategory?: string | null;
   }
 ): Promise<WikiWriteResult> {
   const t = await getTranslations('Errors');
@@ -295,7 +297,16 @@ export async function getWikiBacklinks(
 
 export type WikiHistory = {
   revisions: WikiRevisionMeta[];
-  page: { documentId: string; slug: string; title: string; version: number; editPolicy: string; maintainers: string[] };
+  page: {
+    documentId: string;
+    slug: string;
+    title: string;
+    version: number;
+    editPolicy: string;
+    maintainers: string[];
+    templateKey?: string | null;
+    templateCategory?: string | null;
+  };
   viewerCan: WikiPerms;
   total: number;
   pageNo: number;

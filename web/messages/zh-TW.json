@@ -145,7 +145,8 @@
     "changePasswordFailed": "修改失敗，請檢查目前密碼是否正確。",
     "wikiConflict": "這個頁面剛被別人改過。請先複製你的修改，重新整理後再儲存。",
     "wikiNoPermission": "你沒有權限做這個修改。",
-    "templateInvalid": "單品資訊有誤，請檢查必填項目與格式。"
+    "templateInvalid": "單品資訊有誤，請檢查必填項目與格式。",
+    "blockConflict": "這則內容剛被別人改過。請先複製你的修改，重新整理後再儲存。"
   },
   "Block": {
     "edit": "編輯",
@@ -169,7 +170,10 @@
     "editOnly": "✎ 僅編輯",
     "by": "由",
     "coverUrlLabel": "題圖 URL（可選）",
-    "coverUrlPlaceholder": "https://… 留空則按標題自動生成美術字題圖"
+    "coverUrlPlaceholder": "https://… 留空則按標題自動生成美術字題圖",
+    "historyTitle": "修改歷史",
+    "historyEmpty": "還沒有修改紀錄。",
+    "diffBody": "內文"
   },
   "Feed": {
     "title": "動態",
@@ -323,7 +327,7 @@
     "moreOpinions": "另有 {count} 則評價",
     "collapseOpinions": "收起",
     "objectiveNotice": "此內容由 Wiki 維護",
-    "lockedNotice": "已鎖定，僅管理員可編輯",
+    "lockedNotice": "由 Wiki 維護，管理員和該分類的維護者可以編輯",
     "itemOpinions": "評價槽位",
     "addOpinions": "+ 評價槽位",
     "opinionsHeadingPlaceholder": "槽位標題（留空用預設）",
@@ -372,7 +376,12 @@
     "diffTitle": "標題",
     "diffIntro": "引言",
     "newerVersions": "← 較新的版本",
-    "olderVersions": "較早的版本 →"
+    "olderVersions": "較早的版本 →",
+    "claimTemplateLabel": "認領分類",
+    "claimTemplateNone": "不認領",
+    "claimCategoryLabel": "只認領這個分類（選填）",
+    "claimCategoryPlaceholder": "如：基礎保養，留空表示整個分類",
+    "claimHint": "認領後，本頁和上層頁面的維護者可以編輯這個分類下的單品。"
   },
   "Theme": {
     "ariaLabel": "切換風格",

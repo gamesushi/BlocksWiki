@@ -7,7 +7,7 @@
 import { updateTag } from 'next/cache';
 import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
-import type { Block, EditorJsOutput } from '@/lib/types';
+import type { Block, BlockPerms, BlockRevision, BlockRevisionMeta, EditorJsOutput } from '@/lib/types';
 
 /** 结构化模板属性（如美妆单品）。字段由后端按模板校验。 */
 export type TemplatePayload = { key: string; attrs: Record<string, unknown> };
@@ -21,7 +21,9 @@ export async function updateBlock(
   content: EditorJsOutput,
   coverImageUrl?: string,
   tags?: string[],
-  template?: TemplatePayload
+  template?: TemplatePayload,
+  /** 共管内容：编辑开始时的版本号与修改说明 */
+  revision?: { baseRevision: number; summary?: string }
 ): Promise<{ ok: boolean; error?: string; documentId?: string }> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -40,6 +42,7 @@ export async function updateBlock(
           // tags 始终透传（含空数组 = 清空），由编辑表单负责当前选择
           ...(tags !== undefined ? { tags } : {}),
           ...(template ? { templateKey: template.key, productAttrs: template.attrs } : {}),
+          ...(revision ? { baseRevision: revision.baseRevision, summary: revision.summary || undefined } : {}),
         },
       },
     });
@@ -50,6 +53,7 @@ export async function updateBlock(
     if (err instanceof StrapiError) {
       if (err.status === 401) return { ok: false, error: t('loginRequired') };
       if (err.status === 403) return { ok: false, error: t('onlyOwnBlockEdit') };
+      if (err.status === 409) return { ok: false, error: t('blockConflict') };
       if (err.status === 400 && template) return { ok: false, error: t('templateInvalid') };
     }
     return { ok: false, error: t('saveFailed') };
@@ -170,5 +174,59 @@ export async function setBlockStance(
       if (err.status === 403) return { ok: false, error: t('wikiAdminOnly') };
     }
     return { ok: false, error: t('actionFailed') };
+  }
+}
+
+/** 共管内容的版本历史（不含正文） */
+export async function getBlockHistory(documentId: string, page = 1) {
+  try {
+    const res = await strapiFetch<{
+      data: BlockRevisionMeta[];
+      meta: {
+        pagination: { page: number; pageSize: number; total: number };
+        block: { documentId: string; excerpt: string; revision: number };
+        viewerCan: BlockPerms;
+      };
+    }>(`/blocks/${encodeURIComponent(documentId)}/revisions?page=${page}`, { revalidate: 0 });
+    return { revisions: res.data, ...res.meta };
+  } catch {
+    return null;
+  }
+}
+
+/** 某一版快照 + 上一版 */
+export async function getBlockRevision(documentId: string, version: number) {
+  try {
+    const res = await strapiFetch<{
+      data: { current: BlockRevision; previous: BlockRevision | null };
+      meta: { block: { documentId: string; excerpt: string; revision: number }; viewerCan: BlockPerms };
+    }>(`/blocks/${encodeURIComponent(documentId)}/revisions/${version}`, { revalidate: 0 });
+    return { ...res.data, ...res.meta };
+  } catch {
+    return null;
+  }
+}
+
+/** 回滚：把某一版写回为新的一版 */
+export async function revertBlock(
+  documentId: string,
+  version: number,
+  baseRevision: number
+): Promise<{ ok: boolean; error?: string }> {
+  const t = await getTranslations('Errors');
+  try {
+    await strapiFetch(`/blocks/${encodeURIComponent(documentId)}/revert`, {
+      method: 'POST',
+      body: { version, baseRevision },
+    });
+    updateTag('feed');
+    updateTag(`block:${documentId}`);
+    return { ok: true };
+  } catch (err) {
+    if (err instanceof StrapiError) {
+      if (err.status === 409) return { ok: false, error: t('blockConflict') };
+      if (err.status === 403) return { ok: false, error: t('wikiNoPermission') };
+    }
+    return { ok: false, error: t('saveFailed') };
   }
 }

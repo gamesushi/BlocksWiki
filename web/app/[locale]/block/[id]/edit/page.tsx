@@ -27,7 +27,9 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
   }
 
   const [session, templates] = await Promise.all([getSession(), getTemplates()]);
-  if (!session || session.me.username !== block.creatorName) {
+  // 后端算好的权限（作者本人，或锁定单品的管理员/分类维护者）
+  const canEdit = block.viewerCan ? block.viewerCan.edit : session?.me.username === block.creatorName;
+  if (!session || !canEdit) {
     redirect(`/block/${id}`);
   }
 
@@ -41,6 +43,8 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
       templates={templates}
       initialTemplateKey={block.templateKey ?? null}
       initialAttrs={(block.productAttrs as Record<string, unknown> | null) ?? null}
+      revision={block.coManaged ? block.revision ?? 1 : undefined}
+      canChangeTemplate={!!block.viewerCan?.admin || !block.templateKey}
     />
   );
 }

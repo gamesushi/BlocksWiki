@@ -145,7 +145,8 @@
     "changePasswordFailed": "Couldn’t change password — check your current one.",
     "wikiConflict": "Someone else just edited this page. Copy your changes, reload, then save again.",
     "wikiNoPermission": "You don’t have permission to make this change.",
-    "templateInvalid": "Product details are invalid. Check the required fields and formats."
+    "templateInvalid": "Product details are invalid. Check the required fields and formats.",
+    "blockConflict": "Someone else just edited this. Copy your changes, reload, then save again."
   },
   "Block": {
     "edit": "Edit",
@@ -169,7 +170,10 @@
     "editOnly": "Edit only",
     "by": "by",
     "coverUrlLabel": "Cover image URL (optional)",
-    "coverUrlPlaceholder": "https://… leave blank to auto-generate a title cover"
+    "coverUrlPlaceholder": "https://… leave blank to auto-generate a title cover",
+    "historyTitle": "Edit history",
+    "historyEmpty": "No edits yet.",
+    "diffBody": "Body"
   },
   "Feed": {
     "title": "Feed",
@@ -323,7 +327,7 @@
     "moreOpinions": "{count} more opinions",
     "collapseOpinions": "Collapse",
     "objectiveNotice": "Maintained by the Wiki",
-    "lockedNotice": "Locked — admins only",
+    "lockedNotice": "Maintained by the Wiki; admins and this category’s maintainers can edit",
     "itemOpinions": "Opinion slot",
     "addOpinions": "+ Opinion slot",
     "opinionsHeadingPlaceholder": "Slot heading (blank = default)",
@@ -372,7 +376,12 @@
     "diffTitle": "Title",
     "diffIntro": "Intro",
     "newerVersions": "← Newer versions",
-    "olderVersions": "Older versions →"
+    "olderVersions": "Older versions →",
+    "claimTemplateLabel": "Claim category",
+    "claimTemplateNone": "None",
+    "claimCategoryLabel": "Only this category (optional)",
+    "claimCategoryPlaceholder": "e.g. Skincare; leave empty for the whole category",
+    "claimHint": "Maintainers of this page and its parents can then edit products in this category."
   },
   "Theme": {
     "ariaLabel": "Switch theme",

@@ -20,6 +20,8 @@ export function EditBlockForm({
   templates = [],
   initialTemplateKey = null,
   initialAttrs = null,
+  revision,
+  canChangeTemplate = true,
 }: {
   documentId: string;
   initialData: EditorJsOutput;
@@ -29,6 +31,9 @@ export function EditBlockForm({
   templates?: TemplateDef[];
   initialTemplateKey?: string | null;
   initialAttrs?: Record<string, unknown> | null;
+  /** 共管内容的当前版本号；有值时保存带上它，并显示"修改说明" */
+  revision?: number;
+  canChangeTemplate?: boolean;
 }) {
   const router = useRouter();
   const editorRef = useRef<BlockEditorHandle>(null);
@@ -36,6 +41,8 @@ export function EditBlockForm({
   const [tags, setTags] = useState<string[]>(initialTags.map((t) => t.documentId));
   const [tpl, setTpl] = useState<TemplateState>({ key: initialTemplateKey, attrs: initialAttrs ?? {} });
   const validate = useTemplateValidator(templates, tpl);
+  const [summary, setSummary] = useState('');
+  const tw = useTranslations('Wiki');
   const t = useTranslations('Form');
   const tBlock = useTranslations('Block');
   const tTag = useTranslations('Tag');
@@ -82,7 +89,19 @@ export function EditBlockForm({
             </label>
             <TagInput value={tags} onChange={setTags} initialTags={initialTags} />
           </div>
-          <TemplateSection templates={templates} value={tpl} onChange={setTpl} locked={!!initialTemplateKey} />
+          <TemplateSection templates={templates} value={tpl} onChange={setTpl} locked={!!initialTemplateKey || !canChangeTemplate} />
+          {revision !== undefined && (
+            <div>
+              <label className="mb-1 block text-xs font-medium text-base-content/60">{tw('summaryLabel')}</label>
+              <input
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                maxLength={200}
+                placeholder={tw('summaryPlaceholder')}
+                className="bw-input w-full"
+              />
+            </div>
+          )}
         </div>
 
         {/* Editor.js 编辑器主体 */}
@@ -100,7 +119,8 @@ export function EditBlockForm({
                 output,
                 coverUrl.trim(),
                 tags,
-                tpl.key ? { key: tpl.key, attrs: tpl.attrs } : undefined
+                tpl.key ? { key: tpl.key, attrs: tpl.attrs } : undefined,
+                revision !== undefined ? { baseRevision: revision, summary: summary.trim() } : undefined
               )
             }
             onPublished={() => router.push(`/block/${documentId}`)}

@@ -145,7 +145,8 @@
     "changePasswordFailed": "No se pudo cambiar: revisa tu contraseña actual.",
     "wikiConflict": "Alguien acaba de editar esta página. Copia tus cambios, recarga y vuelve a guardar.",
     "wikiNoPermission": "No tienes permiso para hacer este cambio.",
-    "templateInvalid": "Los datos del producto no son válidos. Revisa los campos obligatorios y el formato."
+    "templateInvalid": "Los datos del producto no son válidos. Revisa los campos obligatorios y el formato.",
+    "blockConflict": "Alguien acaba de editar esto. Copia tus cambios, recarga y vuelve a guardar."
   },
   "Block": {
     "edit": "Editar",
@@ -169,7 +170,10 @@
     "editOnly": "Solo edición",
     "by": "por",
     "coverUrlLabel": "URL de la imagen de portada (opcional)",
-    "coverUrlPlaceholder": "https://… deja vacío para generar una portada automática"
+    "coverUrlPlaceholder": "https://… deja vacío para generar una portada automática",
+    "historyTitle": "Historial",
+    "historyEmpty": "Aún no hay ediciones.",
+    "diffBody": "Texto"
   },
   "Feed": {
     "title": "Feed",
@@ -323,7 +327,7 @@
     "moreOpinions": "{count} opiniones más",
     "collapseOpinions": "Contraer",
     "objectiveNotice": "Mantenido por el Wiki",
-    "lockedNotice": "Bloqueado — solo administradores",
+    "lockedNotice": "Mantenido por la Wiki; los admins y responsables de esta categoría pueden editar",
     "itemOpinions": "Bloque de opiniones",
     "addOpinions": "+ Bloque de opiniones",
     "opinionsHeadingPlaceholder": "Título del bloque (vacío = predeterminado)",
@@ -372,7 +376,12 @@
     "diffTitle": "Título",
     "diffIntro": "Introducción",
     "newerVersions": "← Versiones más recientes",
-    "olderVersions": "Versiones anteriores →"
+    "olderVersions": "Versiones anteriores →",
+    "claimTemplateLabel": "Categoría a cargo",
+    "claimTemplateNone": "Ninguna",
+    "claimCategoryLabel": "Solo esta categoría (opcional)",
+    "claimCategoryPlaceholder": "p. ej. Cuidado; vacío = toda la categoría",
+    "claimHint": "Los responsables de esta página y sus superiores podrán editar los productos de esta categoría."
   },
   "Theme": {
     "ariaLabel": "Cambiar tema",

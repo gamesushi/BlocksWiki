@@ -152,8 +152,9 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const myChannels = session?.channels ?? [];
   const isAuthor = me?.username === block.creatorName;
   const isLocked = !!block.locked;
-  // 与后端 canWriteBlock 同一套规则：锁定后只有管理员，未锁定则作者本人
-  const canEdit = isLocked ? !!me?.isAdmin : isAuthor;
+  // 权限以后端算好的 viewerCan 为准（含分类维护者）；接口没返回时退回旧规则
+  const canEdit = block.viewerCan ? block.viewerCan.edit : isLocked ? !!me?.isAdmin : isAuthor;
+  const canDelete = block.viewerCan ? block.viewerCan.delete : canEdit;
   // 评论区头像：评论量小，等评论取回后再补一次批量查询，不拖慢上面的并发
   const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
 
@@ -173,15 +174,22 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               >
                 {t('edit')}
               </Link>
-              <DeleteButton
-                label={t('delete')}
-                confirmLabel={t('confirmDelete')}
-                action={deleteBlock.bind(null, block.documentId)}
-                redirectTo="/"
-              />
+              {canDelete && (
+                <DeleteButton
+                  label={t('delete')}
+                  confirmLabel={t('confirmDelete')}
+                  action={deleteBlock.bind(null, block.documentId)}
+                  redirectTo="/"
+                />
+              )}
             </>
           ) : (
             !isAuthor && <ReportButton type="block" id={block.documentId} />
+          )}
+          {block.coManaged && (
+            <Link href={`/block/${block.documentId}/history`} className="bw-btn-ghost text-xs">
+              {tw('history')}
+            </Link>
           )}
           {me?.isAdmin && (
             <StanceToggle

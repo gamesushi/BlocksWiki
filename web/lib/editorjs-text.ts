@@ -1,7 +1,16 @@
 import type { EditorJsOutput } from './types';
 
+/** 去标签并还原常见实体。Editor.js 保存时会把 > < & 转成实体，不还原的话对比时同一行会被误判为改动。 */
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .trim();
 }
 
 /** 纯文本 → Editor.js OutputData（双换行分段）。Wiki 编辑性文字与快速采集共用此契约。 */

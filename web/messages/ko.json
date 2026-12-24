@@ -145,7 +145,8 @@
     "changePasswordFailed": "변경하지 못했습니다. 현재 비밀번호를 확인하세요.",
     "wikiConflict": "다른 사람이 방금 이 페이지를 수정했습니다. 변경 내용을 복사하고 새로고침한 뒤 다시 저장하세요.",
     "wikiNoPermission": "이 변경을 할 권한이 없습니다.",
-    "templateInvalid": "제품 정보가 올바르지 않습니다. 필수 항목과 형식을 확인하세요."
+    "templateInvalid": "제품 정보가 올바르지 않습니다. 필수 항목과 형식을 확인하세요.",
+    "blockConflict": "다른 사람이 방금 수정했습니다. 변경 내용을 복사하고 새로고침한 뒤 다시 저장하세요."
   },
   "Block": {
     "edit": "편집",
@@ -169,7 +170,10 @@
     "editOnly": "편집만",
     "by": "작성자",
     "coverUrlLabel": "표지 이미지 URL(선택)",
-    "coverUrlPlaceholder": "https://… 비워 두면 표지가 자동 생성됩니다"
+    "coverUrlPlaceholder": "https://… 비워 두면 표지가 자동 생성됩니다",
+    "historyTitle": "편집 기록",
+    "historyEmpty": "아직 편집 기록이 없습니다.",
+    "diffBody": "본문"
   },
   "Feed": {
     "title": "피드",
@@ -323,7 +327,7 @@
     "moreOpinions": "다른 후기 {count}개",
     "collapseOpinions": "접기",
     "objectiveNotice": "Wiki에서 관리합니다",
-    "lockedNotice": "잠김 — 관리자만 편집 가능",
+    "lockedNotice": "Wiki에서 관리. 관리자와 이 카테고리 관리자가 편집할 수 있습니다",
     "itemOpinions": "후기 슬롯",
     "addOpinions": "+ 후기 슬롯",
     "opinionsHeadingPlaceholder": "슬롯 제목 (비우면 기본값)",
@@ -372,7 +376,12 @@
     "diffTitle": "제목",
     "diffIntro": "소개",
     "newerVersions": "← 최신 버전",
-    "olderVersions": "이전 버전 →"
+    "olderVersions": "이전 버전 →",
+    "claimTemplateLabel": "담당 카테고리",
+    "claimTemplateNone": "담당 안 함",
+    "claimCategoryLabel": "이 카테고리만 (선택)",
+    "claimCategoryPlaceholder": "예: 기초 스킨케어. 비우면 카테고리 전체",
+    "claimHint": "설정하면 이 페이지와 상위 페이지의 관리자가 이 카테고리의 제품을 편집할 수 있습니다."
   },
   "Theme": {
     "ariaLabel": "테마 전환",

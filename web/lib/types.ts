@@ -82,6 +82,12 @@ export type Block = StrapiDoc<{
   /** 派生筛选列（浏览页网格用来显示品牌和评分） */
   facetBrand?: string | null;
   facetScore?: number | null;
+  /** 当前访问者对本 Block 的权限（详情接口返回） */
+  viewerCan?: BlockPerms;
+  /** 乐观锁版本号（共管内容保存时回传） */
+  revision?: number;
+  /** 共管内容（单品、锁定词条）：编辑留版本，可看历史、可回滚 */
+  coManaged?: boolean;
   connectionCount: number;
   commentCount: number;
   /** 点赞数 / 收藏数（由 /reactions/toggle 维护，bootstrap 以 reaction 行为准回填） */
@@ -185,6 +191,23 @@ export type WikiPage = StrapiDoc<{
 }>;
 
 export type WikiPerms = { edit: boolean; maintain: boolean; admin: boolean };
+
+export type BlockPerms = { edit: boolean; delete: boolean; admin: boolean };
+
+export type BlockRevisionMeta = {
+  version: number;
+  action: 'baseline' | 'update' | 'revert';
+  summary: string | null;
+  editorName: string | null;
+  revertedFrom: number | null;
+  createdAt: string;
+};
+
+export type BlockRevision = BlockRevisionMeta & {
+  content: EditorJsOutput | null;
+  productAttrs: Record<string, unknown> | null;
+  templateKey: string | null;
+};
 
 export type WikiRevisionMeta = {
   version: number;

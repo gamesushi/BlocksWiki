@@ -145,7 +145,8 @@
     "changePasswordFailed": "修改失败，请检查当前密码是否正确。",
     "wikiConflict": "这个页面刚被别人改过。请先复制你的修改，刷新页面后再保存。",
     "wikiNoPermission": "你没有权限做这个修改。",
-    "templateInvalid": "单品信息有误，请检查必填项和格式。"
+    "templateInvalid": "单品信息有误，请检查必填项和格式。",
+    "blockConflict": "这条内容刚被别人改过。请先复制你的修改，刷新页面后再保存。"
   },
   "Block": {
     "edit": "编辑",
@@ -169,7 +170,10 @@
     "editOnly": "✎ 仅编辑",
     "by": "由",
     "coverUrlLabel": "题图 URL（可选）",
-    "coverUrlPlaceholder": "https://… 留空则按标题自动生成美术字题图"
+    "coverUrlPlaceholder": "https://… 留空则按标题自动生成美术字题图",
+    "historyTitle": "修改历史",
+    "historyEmpty": "还没有修改记录。",
+    "diffBody": "正文"
   },
   "Feed": {
     "title": "动态",
@@ -323,7 +327,7 @@
     "moreOpinions": "另有 {count} 条评价",
     "collapseOpinions": "收起",
     "objectiveNotice": "此内容由 Wiki 维护",
-    "lockedNotice": "已锁定，仅管理员可编辑",
+    "lockedNotice": "由 Wiki 维护，管理员和该分类的维护者可以编辑",
     "itemOpinions": "评价槽位",
     "addOpinions": "+ 评价槽位",
     "opinionsHeadingPlaceholder": "槽位标题（留空用默认）",
@@ -372,7 +376,12 @@
     "diffTitle": "标题",
     "diffIntro": "引言",
     "newerVersions": "← 更新的版本",
-    "olderVersions": "更早的版本 →"
+    "olderVersions": "更早的版本 →",
+    "claimTemplateLabel": "认领分类",
+    "claimTemplateNone": "不认领",
+    "claimCategoryLabel": "只认领这个分类（可选）",
+    "claimCategoryPlaceholder": "如：基础保养，留空表示整个分类",
+    "claimHint": "认领后，本页和上级页面的维护者可以编辑这个分类下的单品。"
   },
   "Theme": {
     "ariaLabel": "切换风格",

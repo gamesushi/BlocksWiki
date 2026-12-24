@@ -145,7 +145,8 @@
     "changePasswordFailed": "変更できませんでした。現在のパスワードをご確認ください。",
     "wikiConflict": "このページは他の人が先に編集しました。変更内容をコピーし、再読み込みしてから保存してください。",
     "wikiNoPermission": "この変更を行う権限がありません。",
-    "templateInvalid": "商品情報に誤りがあります。必須項目と形式を確認してください。"
+    "templateInvalid": "商品情報に誤りがあります。必須項目と形式を確認してください。",
+    "blockConflict": "他の人が先に編集しました。変更内容をコピーし、再読み込みしてから保存してください。"
   },
   "Block": {
     "edit": "編集",
@@ -169,7 +170,10 @@
     "editOnly": "編集のみ",
     "by": "投稿者",
     "coverUrlLabel": "カバー画像URL（任意）",
-    "coverUrlPlaceholder": "https://… 空欄の場合は表紙を自動生成"
+    "coverUrlPlaceholder": "https://… 空欄の場合は表紙を自動生成",
+    "historyTitle": "編集履歴",
+    "historyEmpty": "まだ編集はありません。",
+    "diffBody": "本文"
   },
   "Feed": {
     "title": "フィード",
@@ -323,7 +327,7 @@
     "moreOpinions": "他に {count} 件",
     "collapseOpinions": "折りたたむ",
     "objectiveNotice": "Wiki が管理しています",
-    "lockedNotice": "ロック中 — 管理者のみ編集可",
+    "lockedNotice": "Wiki で管理。管理者とこのカテゴリのメンテナーが編集できます",
     "itemOpinions": "感想スロット",
     "addOpinions": "+ 感想スロット",
     "opinionsHeadingPlaceholder": "スロット見出し（空欄で既定）",
@@ -372,7 +376,12 @@
     "diffTitle": "タイトル",
     "diffIntro": "導入",
     "newerVersions": "← 新しい版",
-    "olderVersions": "古い版 →"
+    "olderVersions": "古い版 →",
+    "claimTemplateLabel": "担当カテゴリ",
+    "claimTemplateNone": "担当しない",
+    "claimCategoryLabel": "このカテゴリのみ（任意）",
+    "claimCategoryPlaceholder": "例：基礎スキンケア。空欄ならカテゴリ全体",
+    "claimHint": "設定すると、このページと上位ページのメンテナーがこのカテゴリの商品を編集できます。"
   },
   "Theme": {
     "ariaLabel": "テーマを切り替え",

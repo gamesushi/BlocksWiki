@@ -145,7 +145,8 @@
     "changePasswordFailed": "Échec — vérifiez votre mot de passe actuel.",
     "wikiConflict": "Quelqu’un vient de modifier cette page. Copiez vos changements, rechargez, puis enregistrez à nouveau.",
     "wikiNoPermission": "Vous n’avez pas l’autorisation d’effectuer cette modification.",
-    "templateInvalid": "Les informations produit sont invalides. Vérifiez les champs obligatoires et les formats."
+    "templateInvalid": "Les informations produit sont invalides. Vérifiez les champs obligatoires et les formats.",
+    "blockConflict": "Quelqu’un vient de modifier ce contenu. Copiez vos changements, rechargez, puis enregistrez à nouveau."
   },
   "Block": {
     "edit": "Modifier",
@@ -169,7 +170,10 @@
     "editOnly": "Édition seule",
     "by": "par",
     "coverUrlLabel": "URL de l'image de couverture (facultatif)",
-    "coverUrlPlaceholder": "https://… laissez vide pour générer automatiquement une couverture"
+    "coverUrlPlaceholder": "https://… laissez vide pour générer automatiquement une couverture",
+    "historyTitle": "Historique",
+    "historyEmpty": "Aucune modification pour l’instant.",
+    "diffBody": "Texte"
   },
   "Feed": {
     "title": "Fil",
@@ -323,7 +327,7 @@
     "moreOpinions": "{count} avis de plus",
     "collapseOpinions": "Réduire",
     "objectiveNotice": "Maintenu par le Wiki",
-    "lockedNotice": "Verrouillé — admins uniquement",
+    "lockedNotice": "Géré par le Wiki ; les admins et les responsables de cette catégorie peuvent modifier",
     "itemOpinions": "Bloc d’avis",
     "addOpinions": "+ Bloc d’avis",
     "opinionsHeadingPlaceholder": "Titre du bloc (vide = défaut)",
@@ -372,7 +376,12 @@
     "diffTitle": "Titre",
     "diffIntro": "Introduction",
     "newerVersions": "← Versions plus récentes",
-    "olderVersions": "Versions plus anciennes →"
+    "olderVersions": "Versions plus anciennes →",
+    "claimTemplateLabel": "Catégorie prise en charge",
+    "claimTemplateNone": "Aucune",
+    "claimCategoryLabel": "Seulement cette catégorie (facultatif)",
+    "claimCategoryPlaceholder": "ex. Soin ; vide = toute la catégorie",
+    "claimHint": "Les responsables de cette page et de ses parents pourront modifier les produits de cette catégorie."
   },
   "Theme": {
     "ariaLabel": "Changer de thème",

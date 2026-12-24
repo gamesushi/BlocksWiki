@@ -145,7 +145,8 @@
     "changePasswordFailed": "Änderung fehlgeschlagen — prüfe dein aktuelles Passwort.",
     "wikiConflict": "Jemand hat diese Seite gerade bearbeitet. Kopiere deine Änderungen, lade neu und speichere erneut.",
     "wikiNoPermission": "Du hast keine Berechtigung für diese Änderung.",
-    "templateInvalid": "Die Produktangaben sind ungültig. Prüfe Pflichtfelder und Formate."
+    "templateInvalid": "Die Produktangaben sind ungültig. Prüfe Pflichtfelder und Formate.",
+    "blockConflict": "Jemand hat das gerade bearbeitet. Kopiere deine Änderungen, lade neu und speichere erneut."
   },
   "Block": {
     "edit": "Bearbeiten",
@@ -169,7 +170,10 @@
     "editOnly": "Nur bearbeiten",
     "by": "von",
     "coverUrlLabel": "Titelbild-URL (optional)",
-    "coverUrlPlaceholder": "https://… leer lassen für automatisch generiertes Titelbild"
+    "coverUrlPlaceholder": "https://… leer lassen für automatisch generiertes Titelbild",
+    "historyTitle": "Bearbeitungsverlauf",
+    "historyEmpty": "Noch keine Bearbeitungen.",
+    "diffBody": "Text"
   },
   "Feed": {
     "title": "Feed",
@@ -323,7 +327,7 @@
     "moreOpinions": "{count} weitere Meinungen",
     "collapseOpinions": "Einklappen",
     "objectiveNotice": "Vom Wiki gepflegt",
-    "lockedNotice": "Gesperrt — nur Admins",
+    "lockedNotice": "Vom Wiki betreut; Admins und Betreuer dieser Kategorie können bearbeiten",
     "itemOpinions": "Meinungsblock",
     "addOpinions": "+ Meinungsblock",
     "opinionsHeadingPlaceholder": "Blocktitel (leer = Standard)",
@@ -372,7 +376,12 @@
     "diffTitle": "Titel",
     "diffIntro": "Einleitung",
     "newerVersions": "← Neuere Versionen",
-    "olderVersions": "Ältere Versionen →"
+    "olderVersions": "Ältere Versionen →",
+    "claimTemplateLabel": "Kategorie betreuen",
+    "claimTemplateNone": "Keine",
+    "claimCategoryLabel": "Nur diese Kategorie (optional)",
+    "claimCategoryPlaceholder": "z. B. Pflege; leer = ganze Kategorie",
+    "claimHint": "Betreuer dieser Seite und ihrer Elternseiten können dann Produkte dieser Kategorie bearbeiten."
   },
   "Theme": {
     "ariaLabel": "Theme wechseln",

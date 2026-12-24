@@ -95,3 +95,24 @@
 - 单品是客观词条且锁定，目前只有管理员能改。要让美妆维护者也能改，需要把模板和 Wiki 维护者关联，下一步做。
 - 手机端顶栏没有"美妆"入口。
 - 导入数据没有价格；新字段（价格、肤质、成分）要靠用户补。
+
+## 第五轮：美妆维护者可以编辑单品
+| # | 改动 | 文件 |
+|---|---|---|
+| 43 | Wiki 页可"认领"一个模板，并可只认领其中一个分类（如 `基础保养`）。仅管理员可设置 | wiki-page schema/controller、`web/components/wiki-editor.tsx` |
+| 44 | 锁定单品的编辑权：管理员，或认领了该模板/分类的 Wiki 页（及其上级页）的维护者。删除仍只限管理员；维护者不能改内容类型 | `api/src/utils/block-perms.ts`、block controller |
+| 45 | 共管内容（带模板或锁定的 Block）保存时带 `baseRevision`，冲突返回 409；每次保存留快照。第一次被编辑前自动补存原始版本 | 新表 `block_revisions`、block controller |
+| 46 | 新接口：`GET /blocks/:id/revisions`、`GET /blocks/:id/revisions/:version`、`POST /blocks/:id/revert` | block routes |
+| 47 | 详情接口返回 `viewerCan`、`revision`、`coManaged`，前端按它显示编辑/删除/历史 | block controller、详情页、编辑页 |
+| 48 | 前端：单品历史页、版本对比页（属性逐字段 + 正文）、回滚按钮；编辑框加"修改说明"；冲突提示 | `web/app/[locale]/block/[id]/history/`、`block-revert-button.tsx`、`lib/block-diff.ts` |
+| 49 | 修复：纯文本转换没有还原 `&gt;` 等实体，导致对比里未改动的行被误判为改动 | `web/lib/editorjs-text.ts` |
+| 50 | "已锁定，仅管理员可编辑"文案改为"管理员和该分类的维护者可以编辑"；11 种语言补齐 | `web/messages/*.json` |
+
+### 验证
+- 后端测试 21 项通过：认领整个模板/只认领分类、普通用户无权、维护者不能删除/改类型/改认领设置、缺版本号、409、历史、快照、回滚、普通 Block 不受影响。
+- 浏览器端到端 7 项通过：维护者登录后看到编辑和历史入口、看不到删除；填价格保存后卡片显示 ¥2,980；历史页有修改说明；对比页只显示新增的价格和币种；回滚后价格消失。控制台无报错。
+- 前两轮的测试（wiki 22 项、模板 17 项）重跑通过（模板测试按新规则补了版本号）。
+- 测试账号已封禁，测试页面和版本已删除，测试单品恢复原样。改动前备份：`api/.tmp/backup_pre_5.68/data_pre_block_revisions.db`。
+
+### 怎么用
+用管理员打开一个 wiki 页（比如"基础保养"）→ 编辑 → 管理设置：填维护者、"认领分类"选"美妆单品"、需要的话填"基础保养"→ 保存。之后这些维护者就能编辑该分类下的单品。
