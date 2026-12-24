@@ -5,7 +5,7 @@
     "singularName": "wiki-page",
     "pluralName": "wiki-pages",
     "displayName": "WikiPage",
-    "description": "管理员编排的 Wiki 页：树状层级 + 有序 items（引用 Block/Channel 或编辑性文字）。"
+    "description": "Wiki 页：树状层级 + 有序 items。管理员与分类维护者可编辑；editPolicy=open 时任何登录用户可编辑，所有修改留版本历史可回滚。"
   },
   "options": {
     "draftAndPublish": false
@@ -49,6 +49,25 @@
       "relation": "oneToMany",
       "target": "api::wiki-page.wiki-page",
       "mappedBy": "parent"
+    },
+    "version": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "editPolicy": {
+      "type": "enumeration",
+      "enum": [
+        "maintainers",
+        "open"
+      ],
+      "default": "maintainers"
+    },
+    "maintainers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "maintainedWikiPages"
     }
   }
 }

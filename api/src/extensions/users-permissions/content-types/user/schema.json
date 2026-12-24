@@ -108,6 +108,12 @@
       "target": "api::channel.channel",
       "mappedBy": "collaborators"
     },
+    "maintainedWikiPages": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::wiki-page.wiki-page",
+      "mappedBy": "maintainers"
+    },
     "following": {
       "type": "relation",
       "relation": "manyToMany",

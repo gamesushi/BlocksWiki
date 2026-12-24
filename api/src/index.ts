@@ -2,6 +2,7 @@ import type { Core } from '@strapi/strapi';
 import { deriveBlockFields } from './utils/derive-block-fields';
 import { reconcileBlockLinks } from './utils/reconcile-block-links';
 import { recomputeAllRankScores } from './utils/rank-score';
+import { backfillBaselines } from './api/wiki-page/services/revisions';
 
 /**
  * 启动时幂等种子化 users-permissions 角色权限，免去在管理后台手动勾选。
@@ -22,6 +23,9 @@ const READ_ACTIONS = [
   'api::wiki-page.wiki-page.tree',
   'api::wiki-page.wiki-page.opinions',
   'api::wiki-page.wiki-page.backlinks',
+  // 版本历史公开可读（与页面本身同一可见性规则）
+  'api::wiki-page.wiki-page.revisions',
+  'api::wiki-page.wiki-page.revision',
   // 标签：公开可读，任意登录用户可创建（全局 folksonomy）
   'api::tag.tag.find',
   'api::tag.tag.findOne',
@@ -88,6 +92,7 @@ const GRANTS: Record<string, string[]> = {
     'api::wiki-page.wiki-page.create',
     'api::wiki-page.wiki-page.update',
     'api::wiki-page.wiki-page.delete',
+    'api::wiki-page.wiki-page.revert',
     // 标签创建（全局共享，登录即可；更新/删除不授权，保持标签稳定）
     'api::tag.tag.create',
     'plugin::upload.content-api.upload',
@@ -280,6 +285,14 @@ export default {
       }
     } catch (err: any) {
       strapi.log.warn(`[bootstrap] 重置密码落地址设置跳过 — ${err?.message}`);
+    }
+
+    // Wiki 旧页面补基线版本（只处理 version=0 的页，幂等）
+    try {
+      const n = await backfillBaselines(strapi);
+      if (n > 0) strapi.log.info(`[bootstrap] Wiki 基线版本补齐 ${n} 页`);
+    } catch (err: any) {
+      strapi.log.warn(`[bootstrap] Wiki 基线版本跳过 — ${err?.message}`);
     }
 
     // collaboratorNames 以 collaborators 关系为准重建（幂等）。
