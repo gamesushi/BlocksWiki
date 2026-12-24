@@ -36,12 +36,54 @@ function sanitizeSourceUrl(value: unknown): string | null {
   }
 }
 
+/**
+ * 客观词条（stance=objective）默认不出现在任何列表里。
+ *
+ * 过滤放在这里而不是各个调用方，是刻意的：信息流有三个入口，将来还会有更多列表页，
+ * 靠每个调用方"记得"加过滤，漏一个客观内容就漏进流里了。默认安全 > 逐处设防。
+ * Wiki 页、详情页这些确实要取客观内容的地方，显式传 filters[stance] 即可覆盖默认。
+ */
+function callerSpecifiedStance(ctx: any): boolean {
+  return (ctx.query as any)?.filters?.stance !== undefined;
+}
+
+/** locked 的 Block 只有管理员能写；未锁定的沿用"仅作者本人"。 */
+function canWriteBlock(ctx: any, block: any): boolean {
+  const user = ctx.state.user;
+  if (!user) return false;
+  if (block?.locked) return !!user.isAdmin;
+  return block?.creator?.id === user.id;
+}
+
 export default factories.createCoreController('api::block.block', ({ strapi }) => ({
+  /**
+   * 列表：被审核下架的 Block 对普通用户隐藏（管理员仍可见，便于复核）；
+   * 客观词条默认排除（调用方显式指定 stance 时尊重调用方）。
+   */
+  async find(ctx) {
+    const isAdmin = ctx.state.user?.isAdmin;
+    const filters: Record<string, unknown> = { ...(ctx.query as any).filters };
+    if (!isAdmin) filters.hidden = { $ne: true };
+    if (!callerSpecifiedStance(ctx)) filters.stance = { $ne: 'objective' };
+    ctx.query = { ...ctx.query, filters };
+    return super.find(ctx);
+  },
+
+  /** 详情：被下架 Block 对普通用户返回 404 */
+  async findOne(ctx) {
+    const res = await super.findOne(ctx);
+    const data = (res as any)?.data;
+    if (data && data.hidden && !ctx.state.user?.isAdmin) {
+      return ctx.notFound('内容已被下架');
+    }
+    return res;
+  },
+
   async create(ctx) {
     const user = ctx.state.user;
     if (!user) return ctx.unauthorized('登录后才能发布 Block。');
 
-    const { content, blockType, sourceUrl } = ctx.request.body?.data ?? {};
+    const { content, blockType, sourceUrl, productAttrs, tags } = ctx.request.body?.data ?? {};
     if (!isEditorJsOutput(content)) {
       return ctx.badRequest('content 必须是 Editor.js OutputData JSON（{ blocks: [...] }）。');
     }
@@ -51,6 +93,18 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     // 来源溯源：仅接受 http(s) 的 sourceUrl，非法则丢弃（不报错，保持创建成功）
     const safeSourceUrl = sanitizeSourceUrl(sourceUrl);
 
+    // 结构化单品属性（美妆数据库）：仅接受对象，避免脏数据
+    let safeProductAttrs: Record<string, any> | undefined;
+    if (productAttrs && typeof productAttrs === 'object' && !Array.isArray(productAttrs)) {
+      safeProductAttrs = productAttrs;
+    }
+
+    // tags：接受 tag 文档 id 数组（已存在的 tag 才挂接，不在此处新建）
+    let safeTags: number[] | undefined;
+    if (Array.isArray(tags)) {
+      safeTags = tags.filter((t: unknown) => typeof t === 'number' && Number.isFinite(t));
+    }
+
     const created = await strapi.documents('api::block.block').create({
       data: {
         content,
@@ -59,6 +113,8 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
         // 反规范化：匿名访客读详情页时 user 关系会被 sanitize 掉
         creatorName: user.username,
         ...(safeSourceUrl ? { sourceUrl: safeSourceUrl } : {}),
+        ...(safeProductAttrs ? { productAttrs: safeProductAttrs } : {}),
+        ...(safeTags && safeTags.length ? { tags: safeTags } : {}),
       },
       populate: { creator: { fields: ['id', 'username'] } },
     });
@@ -84,11 +140,16 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
 
     const block = await strapi.documents('api::block.block').findOne({
       documentId,
+      fields: ['documentId', 'locked'],
       populate: { creator: { fields: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (block.creator?.id !== user.id) {
-      return ctx.forbidden('只能编辑自己发布的 Block。');
+    if (!canWriteBlock(ctx, block)) {
+      return ctx.forbidden(
+        (block as any).locked
+          ? '该内容已被 Wiki 锁定，仅管理员可编辑。'
+          : '只能编辑自己发布的 Block。'
+      );
     }
 
     const updated = await strapi.documents('api::block.block').update({
@@ -115,11 +176,16 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
 
     const block = await strapi.documents('api::block.block').findOne({
       documentId,
+      fields: ['documentId', 'locked'],
       populate: { creator: { fields: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (block.creator?.id !== user.id) {
-      return ctx.forbidden('只能编辑自己发布的 Block。');
+    if (!canWriteBlock(ctx, block)) {
+      return ctx.forbidden(
+        (block as any).locked
+          ? '该内容已被 Wiki 锁定，仅管理员可编辑。'
+          : '只能编辑自己发布的 Block。'
+      );
     }
 
     const updated = await strapi.documents('api::block.block').update({
@@ -138,11 +204,16 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     const documentId = ctx.params.id;
     const block = await strapi.documents('api::block.block').findOne({
       documentId,
+      fields: ['documentId', 'locked'],
       populate: { creator: { fields: ['id'] } },
     });
     if (!block) return ctx.notFound();
-    if (block.creator?.id !== user.id) {
-      return ctx.forbidden('只能删除自己发布的 Block。');
+    if (!canWriteBlock(ctx, block)) {
+      return ctx.forbidden(
+        (block as any).locked
+          ? '该内容已被 Wiki 锁定，仅管理员可删除。'
+          : '只能删除自己发布的 Block。'
+      );
     }
 
     const connections = await strapi.documents('api::connection.connection').findMany({
@@ -179,6 +250,48 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
         deleted: true,
         removedConnections: connections.length,
         removedComments: comments.length,
+      },
+    };
+  },
+
+  /**
+   * POST /blocks/:id/stance { stance: 'objective' | 'subjective' } —— 仅管理员。
+   *
+   * 提升为客观 = 这条内容成为 Wiki 词条的一部分：退出信息流、锁定编辑。
+   * 降回主观 = 重新变成普通社区内容：回到信息流、作者恢复编辑权。
+   * locked 由 lifecycle 跟随 stance 自动同步，这里不手动传。
+   */
+  async setStance(ctx) {
+    const user = ctx.state.user;
+    if (!user) return ctx.unauthorized();
+    if (!user.isAdmin) return ctx.forbidden('仅管理员可调整内容立场。');
+
+    const documentId = ctx.params.id;
+    const { stance } = ctx.request.body ?? {};
+    if (stance !== 'objective' && stance !== 'subjective') {
+      return ctx.badRequest('stance 必须是 objective 或 subjective。');
+    }
+
+    const block = await strapi.documents('api::block.block').findOne({
+      documentId,
+      fields: ['documentId', 'stance'],
+    });
+    if (!block) return ctx.notFound();
+    if ((block as any).stance === stance) {
+      return { data: { documentId, stance, locked: stance === 'objective', changed: false } };
+    }
+
+    const updated = await strapi.documents('api::block.block').update({
+      documentId,
+      data: { stance },
+      fields: ['documentId', 'stance', 'locked'],
+    });
+    return {
+      data: {
+        documentId,
+        stance: (updated as any).stance,
+        locked: (updated as any).locked,
+        changed: true,
       },
     };
   },

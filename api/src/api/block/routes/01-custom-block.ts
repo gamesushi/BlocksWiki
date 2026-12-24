@@ -9,5 +9,11 @@ export default {
       handler: 'block.updateDescription',
       config: { policies: [] },
     },
+    {
+      method: 'POST',
+      path: '/blocks/:id/stance',
+      handler: 'block.setStance',
+      config: { policies: [] },
+    },
   ],
 };

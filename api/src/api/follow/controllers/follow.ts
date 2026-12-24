@@ -5,6 +5,7 @@
  */
 import { canViewPrivateChannel } from '../../connection/controllers/connection';
 import { notify } from '../../../utils/notify';
+import { eitherBlocked } from '../../../utils/user-blocks';
 
 export default {
   async followUser(ctx: any) {
@@ -20,6 +21,10 @@ export default {
       .query('plugin::users-permissions.user')
       .findOne({ where: { username }, populate: { followers: { select: ['id'] } } });
     if (!target) return ctx.badRequest('该用户不存在。');
+    // 存在屏蔽时不允许建立关注；取消关注永远放行，否则拉黑后双方都解不开旧关系
+    if (action === 'follow' && (await eitherBlocked(strapi, user.id, target.id))) {
+      return ctx.forbidden('你与该用户之间存在屏蔽，无法关注。');
+    }
 
     const me = await strapi
       .query('plugin::users-permissions.user')
@@ -112,5 +117,41 @@ export default {
     }
 
     return { data: { channelId, following: action === 'follow', changed: true } };
+  },
+
+  /**
+   * GET /follow/list?username=&kind=followers|following&page=
+   *
+   * 关注/粉丝列表。公开可读 —— 个人页本来就是公开的，把数字做成可点击的列表
+   * 不引入新的信息暴露面。已注销（deactivated）的账号不列出。
+   */
+  async list(ctx: any) {
+    const { username, kind } = ctx.query as any;
+    const page = Math.max(1, parseInt((ctx.query as any).page ?? '1', 10) || 1);
+    const pageSize = 30;
+    if (typeof username !== 'string' || !username) return ctx.badRequest('username 必填。');
+    if (kind !== 'followers' && kind !== 'following') {
+      return ctx.badRequest('kind 必须是 followers 或 following。');
+    }
+
+    const target = await strapi.query('plugin::users-permissions.user').findOne({
+      where: { username },
+      populate: {
+        [kind]: { select: ['id', 'username', 'displayName', 'avatarUrl', 'bio', 'deactivated'] },
+      },
+    });
+    if (!target) return ctx.notFound('该用户不存在。');
+
+    const all = ((target as any)[kind] ?? []).filter((u: any) => !u.deactivated);
+    const start = (page - 1) * pageSize;
+    return {
+      data: all.slice(start, start + pageSize).map((u: any) => ({
+        username: u.username,
+        displayName: u.displayName ?? null,
+        avatarUrl: u.avatarUrl ?? null,
+        bio: u.bio ?? null,
+      })),
+      meta: { pagination: { page, pageSize, total: all.length } },
+    };
   },
 };

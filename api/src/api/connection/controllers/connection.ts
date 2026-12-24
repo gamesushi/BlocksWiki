@@ -9,13 +9,14 @@
  */
 import { factories } from '@strapi/strapi';
 import { notify } from '../../../utils/notify';
+import { refreshBlockRankScore } from '../../../utils/rank-score';
 
-/** private 频道对属主 + 协作者可见；非 private 一律可见 */
+/** private 频道对属主 + 协作者可见；非 private 一律可见。ch 可能为 null（关系未填充），按可见处理。 */
 export function canViewPrivateChannel(
-  ch: { visibility?: string; ownerName?: string; collaboratorNames?: string[] },
+  ch: { visibility?: string; ownerName?: string; collaboratorNames?: string[] } | null | undefined,
   username?: string
 ): boolean {
-  if (ch.visibility !== 'private') return true;
+  if (!ch || ch.visibility !== 'private') return true;
   if (!username) return false;
   return ch.ownerName === username || (ch.collaboratorNames ?? []).includes(username);
 }
@@ -62,20 +63,30 @@ export default factories.createCoreController('api::connection.connection', ({ s
     // 强制 channel populate 携带 visibility/ownerName/collaboratorNames，过滤不被客户端 fields 绕过
     const forceVisFields = (pop: any) => {
       if (pop && Array.isArray(pop.fields)) {
-        for (const f of ['visibility', 'ownerName', 'collaboratorNames']) {
+        for (const f of ['visibility', 'ownerName', 'collaboratorNames', 'hidden']) {
           if (!pop.fields.includes(f)) pop.fields.push(f);
         }
       }
     };
     forceVisFields((ctx.query as any)?.populate?.channel);
     forceVisFields((ctx.query as any)?.populate?.contentChannel);
+    // block 也强制带 hidden，供下架过滤
+    const blockPop = (ctx.query as any)?.populate?.block;
+    if (blockPop && Array.isArray(blockPop.fields) && !blockPop.fields.includes('hidden')) {
+      blockPop.fields.push('hidden');
+    }
 
     const response = await super.find(ctx);
     if (Array.isArray(response?.data)) {
+      const isAdmin = !!ctx.state.user?.isAdmin;
       response.data = response.data.filter((conn: any) => {
         // 容器频道与「频道块」内容都要过滤：任一为无权私密则隐藏该边
         if (conn.channel?.visibility && !canViewPrivateChannel(conn.channel, username)) return false;
         if (conn.contentChannel?.visibility && !canViewPrivateChannel(conn.contentChannel, username)) return false;
+        // 被审核下架的内容对普通用户隐藏（管理员可见，便于复核）
+        if (!isAdmin) {
+          if (conn.block?.hidden || conn.channel?.hidden || conn.contentChannel?.hidden) return false;
+        }
         return true;
       });
     }
@@ -159,6 +170,8 @@ export default factories.createCoreController('api::connection.connection', ({ s
         documentId: channelId,
         data: { connectionCount: (channel.connectionCount ?? 0) + 1 },
       });
+      // 被连结也是价值信号，计入排序分
+      await refreshBlockRankScore(strapi, blockId);
 
       // 6. 通知：Block 作者「你的 Block 被连结」；频道主「有人向你的频道添加内容」（避免重复）
       await notify(strapi, {
@@ -375,6 +388,7 @@ export default factories.createCoreController('api::connection.connection', ({ s
         documentId: connection.block.documentId,
         data: { connectionCount: Math.max(0, (connection.block.connectionCount ?? 1) - 1) },
       });
+      await refreshBlockRankScore(strapi, connection.block.documentId);
     }
     if (connection.channel) {
       await strapi.documents('api::channel.channel').update({

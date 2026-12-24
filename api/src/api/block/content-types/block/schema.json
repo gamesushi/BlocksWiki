@@ -48,6 +48,22 @@
       "default": 0,
       "min": 0
     },
+    "likeCount": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "saveCount": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "reactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::reaction.reaction",
+      "mappedBy": "block"
+    },
     "comments": {
       "type": "relation",
       "relation": "oneToMany",
@@ -82,6 +98,37 @@
     "incomingLinkCount": {
       "type": "integer",
       "min": 0
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "stance": {
+      "type": "enumeration",
+      "enum": ["subjective", "objective"],
+      "default": "subjective",
+      "description": "内容立场。subjective=个人看法（进信息流）；objective=词条事实（由 Wiki 维护，不进信息流）。普通用户发布的一律是 subjective，objective 只能由管理员提升。"
+    },
+    "locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "锁定编辑：仅管理员可改动/删除。stance=objective 时由 lifecycle 自动置为 true。"
+    },
+    "rankScore": {
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "description": "综合互动分（含新鲜度衰减），Wiki 主观评价槽位的排序依据。见 utils/rank-score.ts。"
+    },
+    "productAttrs": {
+      "type": "json",
+      "description": "结构化单品属性（美妆数据库用）：brand/line/series/categoryPath/categoryTagIds/tags/rating/reviewCount/bestRating/region/price/reviews 等。"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "blocks"
     }
   }
 }

@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 import { deriveBlockFields } from './utils/derive-block-fields';
 import { reconcileBlockLinks } from './utils/reconcile-block-links';
+import { recomputeAllRankScores } from './utils/rank-score';
 
 /**
  * 启动时幂等种子化 users-permissions 角色权限，免去在管理后台手动勾选。
@@ -19,8 +20,16 @@ const READ_ACTIONS = [
   'api::wiki-page.wiki-page.find',
   'api::wiki-page.wiki-page.findOne',
   'api::wiki-page.wiki-page.tree',
+  'api::wiki-page.wiki-page.opinions',
+  'api::wiki-page.wiki-page.backlinks',
+  // 标签：公开可读，任意登录用户可创建（全局 folksonomy）
+  'api::tag.tag.find',
+  'api::tag.tag.findOne',
+  'api::tag.tag.trending',
   // 公开档案：用户名 + followerCount 等非私密字段（password 等 schema 标记 private，不返回）
   'plugin::users-permissions.user.find',
+  // 关注/粉丝列表：个人页本来就公开，列表同样公开可读
+  'api::follow.follow.list',
 ];
 
 const GRANTS: Record<string, string[]> = {
@@ -31,6 +40,8 @@ const GRANTS: Record<string, string[]> = {
     'api::block.block.update',
     'api::block.block.updateDescription',
     'api::block.block.delete',
+    // 立场切换：路由对登录用户开放，controller 内校验 isAdmin（与 wiki 写操作同款）
+    'api::block.block.setStance',
     'api::comment.comment.create',
     'api::comment.comment.delete',
     'api::channel.channel.create',
@@ -42,17 +53,49 @@ const GRANTS: Record<string, string[]> = {
     'api::connection.connection.disconnect',
     'api::connection.connection.reorder',
     'api::follow.follow.followUser',
+    // 退出登录：撤销服务端会话（不授权的话前端只能删本地 cookie，refresh token 还活 14 天）
+    'plugin::users-permissions.auth.logout',
+    // 拉黑 / 取消拉黑 + 我的屏蔽名单
+    'api::user-block.user-block.toggle',
+    'api::user-block.user-block.mine',
     'api::follow.follow.followChannel',
     'api::notification.notification.find',
     'api::notification.notification.unreadCount',
     'api::notification.notification.markRead',
+    // 私信 DM（仅自定义 action；conversation/message 经 document service 直接读写，不经 RBAC 路由）
+    'api::dm.dm.start',
+    'api::dm.dm.conversations',
+    'api::dm.dm.thread',
+    'api::dm.dm.send',
+    'api::dm.dm.unreadCount',
+    // For You 推荐流
+    'api::feed.feed.forYou',
+    // 点赞 / 收藏（reaction 核心 CRUD 故意不授权，只能经 toggle 维护计数）
+    'api::reaction.reaction.toggle',
+    'api::reaction.reaction.mine',
+    'api::reaction.reaction.myList',
+    // 个人资料（头像 / 简介），controller 内只允许改本人
+    'api::profile.profile.updateMe',
+    'api::profile.profile.updateEmail',
+    'api::profile.profile.deleteMe',
+    // 推荐关注
+    'api::recommend.recommend.get',
+    // 举报（submit 任意登录用户；list/resolve 在 controller 内校验 isAdmin）
+    'api::report.report.submit',
+    'api::report.report.list',
+    'api::report.report.resolve',
     // wiki 写操作对所有登录用户开放路由，controller 内再校验 isAdmin
     'api::wiki-page.wiki-page.create',
     'api::wiki-page.wiki-page.update',
     'api::wiki-page.wiki-page.delete',
+    // 标签创建（全局共享，登录即可；更新/删除不授权，保持标签稳定）
+    'api::tag.tag.create',
     'plugin::upload.content-api.upload',
   ],
 };
+
+/** 前端地址：重置密码邮件里的链接要落到前端页面，不是落到 Strapi 自己 */
+const FRONTEND_URL = process.env.FRONTEND_URL ?? 'http://localhost:3000';
 
 /** 管理员用户名（逗号分隔）；bootstrap 时提升为 isAdmin。演示实例默认 midori。 */
 const ADMIN_USERNAMES = (process.env.BLOCKWIKI_ADMINS ?? 'midori')
@@ -79,6 +122,32 @@ const INDEX_STATEMENTS = [
   'CREATE INDEX IF NOT EXISTS idx_channel_conn_count ON channels (connection_count)',
   // Block 详情页评论列表
   'CREATE INDEX IF NOT EXISTS idx_comment_block ON comments_block_lnk (block_id)',
+  // 私信：会话按参与者对唯一；收件箱按最近消息排序；消息按会话 + 收件人未读过滤
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_conv_pair_key ON conversations (pair_key)',
+  'CREATE INDEX IF NOT EXISTS idx_conv_last_msg ON conversations (last_message_at)',
+  // messages 与 conversations 是关系表 messages_conversation_lnk，其 conversation_id 索引由 Strapi 自动建
+  'CREATE INDEX IF NOT EXISTS idx_msg_recipient_read ON messages (recipient_id, read)',
+  // 审核队列按状态过滤
+  'CREATE INDEX IF NOT EXISTS idx_report_status ON reports (status)',
+  // 互动：pairKey 唯一 = 并发重复点赞的数据库级兜底（schema unique 对后加列不生效）
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_reaction_pair_key ON reactions (pair_key)',
+  // 「我赞过 / 我收藏的」列表：按用户 + 类型过滤后按时间倒序
+  'CREATE INDEX IF NOT EXISTS idx_reaction_user_kind ON reactions (user_id, kind)',
+  // 信息流首屏批量回填我的互动状态：按 block 反查
+  'CREATE INDEX IF NOT EXISTS idx_reaction_block_doc ON reactions (block_document_id)',
+  // 热门话题榜
+  'CREATE INDEX IF NOT EXISTS idx_tag_block_count ON tags (block_count)',
+  // 拉黑：pairKey 唯一兜底并发；按 blocker 取我的屏蔽名单
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_user_block_pair ON user_blocks (pair_key)',
+  'CREATE INDEX IF NOT EXISTS idx_user_block_blocker ON user_blocks (blocker_id)',
+  // Wiki 反链：按页 slug 取、按 block 清理
+  'CREATE UNIQUE INDEX IF NOT EXISTS idx_wiki_ref_pair ON wiki_refs (pair_key)',
+  'CREATE INDEX IF NOT EXISTS idx_wiki_ref_slug ON wiki_refs (wiki_slug)',
+  'CREATE INDEX IF NOT EXISTS idx_wiki_ref_block ON wiki_refs (block_document_id)',
+  // Wiki 主观评价槽位热路径：某类别内「主观 + 按分倒序」
+  'CREATE INDEX IF NOT EXISTS idx_block_rank ON blocks (stance, rank_score DESC)',
+  // 信息流默认过滤 stance=objective
+  'CREATE INDEX IF NOT EXISTS idx_block_stance_created ON blocks (stance, created_at DESC)',
 ];
 
 /**
@@ -92,6 +161,24 @@ const COUNTER_BACKFILL = [
      (SELECT COUNT(*) FROM connections_channel_lnk l WHERE l.channel_id = channels.id)`,
   `UPDATE blocks SET comment_count =
      (SELECT COUNT(*) FROM comments_block_lnk l WHERE l.block_id = blocks.id)`,
+  // 互动计数以 reaction 行为准。这里刻意不做全表 UPDATE —— blocks 有十万量级，
+  // 而绝大多数从未被互动过，用 WHERE 把写入限制在「有互动」或「计数非零」的行上。
+  `UPDATE blocks SET like_count =
+     (SELECT COUNT(*) FROM reactions r WHERE r.block_document_id = blocks.document_id AND r.kind = 'like')
+   WHERE like_count > 0
+      OR document_id IN (SELECT block_document_id FROM reactions WHERE kind = 'like')`,
+  `UPDATE blocks SET save_count =
+     (SELECT COUNT(*) FROM reactions r WHERE r.block_document_id = blocks.document_id AND r.kind = 'save')
+   WHERE save_count > 0
+      OR document_id IN (SELECT block_document_id FROM reactions WHERE kind = 'save')`,
+  // 话题榜计数以 block↔tag 关系表为准（tags 量级小，全表重算无压力）
+  `UPDATE tags SET block_count =
+     (SELECT COUNT(*) FROM blocks_tags_lnk l WHERE l.tag_id = tags.id)`,
+  // 立场回填：历史内容一律是社区内容。这里刻意只写默认值、不做任何"猜测式提升" ——
+  // 误标成 objective 会让信息流瞬间空掉，提升一律是后续的显式管理员动作。
+  `UPDATE blocks SET stance = 'subjective' WHERE stance IS NULL`,
+  `UPDATE blocks SET locked = 0 WHERE locked IS NULL`,
+  `UPDATE blocks SET rank_score = 0 WHERE rank_score IS NULL`,
 ];
 
 export default {
@@ -144,6 +231,52 @@ export default {
       }
     } catch (err: any) {
       strapi.log.warn(`[bootstrap] block→block 链接回填跳过 — ${err?.message}`);
+    }
+
+    // rankScore 兜底重算：cron 是主力，这里保证「刚部署/长时间没跑 cron」时排序也是对的。
+    // 只覆盖有过互动的主观 Block，冷启动成本与互动量成正比而非与总量成正比。
+    try {
+      const updated = await recomputeAllRankScores(strapi);
+      if (updated > 0) strapi.log.info(`[bootstrap] rankScore 重算 ${updated} 个 Block`);
+    } catch (err: any) {
+      strapi.log.warn(`[bootstrap] rankScore 重算跳过 — ${err?.message}`);
+    }
+
+    // 没配 SMTP 时「忘记密码」会一路返回成功但信永远发不出去 —— 静默失败最难查，
+    // 这里在启动时喊一声，别等用户投诉才发现。
+    if (!process.env.SMTP_HOST) {
+      strapi.log.warn(
+        '[email] 未配置 SMTP_HOST：邮件不会真正发出，「忘记密码」等功能对用户是静默失效的。' +
+          '本地可跑 Mailpit（SMTP_HOST=localhost SMTP_PORT=1025），生产请配置真实 SMTP。'
+      );
+    }
+
+    /**
+     * 重置密码邮件里的落地址。
+     *
+     * Strapi 默认把它存在插件 store 里（管理后台可改），值默认是 Strapi 自己的地址 ——
+     * 用户点邮件链接会跳到后端而不是前端的重置页面。这里按 FRONTEND_URL 幂等纠正，
+     * 免得每次换环境都要记得去后台改一次。
+     */
+    try {
+      const store = strapi.store({ type: 'plugin', name: 'users-permissions', key: 'advanced' });
+      const advanced: any = (await store.get({})) ?? {};
+      const base = FRONTEND_URL.replace(/\/$/, '');
+      const wanted = `${base}/reset-password`;
+      // 邮箱验证默认关：开了之后新注册用户必须点邮件才能登录，
+      // 而没配 SMTP 时那封信根本发不出去 —— 等于把注册流程堵死。
+      // 想开就设 EMAIL_CONFIRMATION=true，并确保 SMTP 是通的。
+      const wantConfirmation = process.env.EMAIL_CONFIRMATION === 'true';
+      const patch: Record<string, unknown> = {};
+      if (advanced.email_reset_password !== wanted) patch.email_reset_password = wanted;
+      if (!!advanced.email_confirmation !== wantConfirmation) patch.email_confirmation = wantConfirmation;
+      if (advanced.email_confirmation_redirection !== base) patch.email_confirmation_redirection = base;
+      if (Object.keys(patch).length > 0) {
+        await store.set({ value: { ...advanced, ...patch } });
+        strapi.log.info(`[bootstrap] 认证设置更新：${JSON.stringify(patch)}`);
+      }
+    } catch (err: any) {
+      strapi.log.warn(`[bootstrap] 重置密码落地址设置跳过 — ${err?.message}`);
     }
 
     // 提升管理员（幂等）

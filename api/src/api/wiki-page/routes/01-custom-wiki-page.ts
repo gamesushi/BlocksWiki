@@ -10,5 +10,17 @@ export default {
       handler: 'wiki-page.tree',
       config: { policies: [] },
     },
+    {
+      method: 'GET',
+      path: '/wiki-pages/:slug/opinions',
+      handler: 'wiki-page.opinions',
+      config: { auth: false, policies: [] },
+    },
+    {
+      method: 'GET',
+      path: '/wiki-pages/:slug/backlinks',
+      handler: 'wiki-page.backlinks',
+      config: { auth: false, policies: [] },
+    },
   ],
 };

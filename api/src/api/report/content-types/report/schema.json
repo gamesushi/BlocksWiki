@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reports",
+  "info": {
+    "singularName": "report",
+    "pluralName": "reports",
+    "displayName": "Report",
+    "description": "用户举报（block / channel / comment / user）。审核员（isAdmin）在队列中复核并下架/恢复。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "reporterId": {
+      "type": "integer",
+      "required": true
+    },
+    "reporterName": {
+      "type": "string"
+    },
+    "targetType": {
+      "type": "enumeration",
+      "enum": ["block", "channel", "comment", "user"],
+      "required": true
+    },
+    "targetId": {
+      "type": "string",
+      "required": true
+    },
+    "targetAuthorName": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "enumeration",
+      "enum": ["spam", "abuse", "harassment", "misinformation", "copyright", "other"],
+      "required": true
+    },
+    "detail": {
+      "type": "text",
+      "maxLength": 2000
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "reviewing", "resolved", "dismissed"],
+      "default": "pending",
+      "required": true
+    },
+    "handledByName": {
+      "type": "string"
+    },
+    "handledAt": {
+      "type": "datetime"
+    },
+    "note": {
+      "type": "text",
+      "maxLength": 2000
+    }
+  }
+}

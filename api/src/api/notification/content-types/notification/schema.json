@@ -28,7 +28,8 @@
         "follow_user",
         "follow_channel",
         "add_collaborator",
-        "comment_on_block"
+        "comment_on_block",
+        "like_block"
       ],
       "required": true
     },
