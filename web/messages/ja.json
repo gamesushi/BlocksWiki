@@ -176,7 +176,8 @@
     "diffBody": "本文",
     "connectedToCount": "{count} 個のチャンネルに接続",
     "linksToCount": "{count} 個の Block にリンク",
-    "linkedFromCount": "{count} 個の Block からリンク"
+    "linkedFromCount": "{count} 個の Block からリンク",
+    "untitled": "（無題）"
   },
   "Feed": {
     "title": "フィード",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "チャンネルを探索",
-    "empty": "まだ公開チャンネルはありません。"
+    "empty": "まだ公開チャンネルはありません。",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "検索",
@@ -590,7 +592,8 @@
         "categoryPath": "例：基礎スキンケア / 美容液",
         "tags": "カンマ区切り",
         "ingredients": "カンマ区切り（例：ナイアシンアミド, ヒアルロン酸）"
-      }
+      },
+      "scaleHint": "7 点満点（cosme より）"
     }
   },
   "Home": {

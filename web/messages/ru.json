@@ -176,7 +176,8 @@
     "diffBody": "Текст",
     "connectedToCount": "Связано с каналами: {count}",
     "linksToCount": "Ссылается на Block: {count}",
-    "linkedFromCount": "Ссылаются Block: {count}"
+    "linkedFromCount": "Ссылаются Block: {count}",
+    "untitled": "Без названия"
   },
   "Feed": {
     "title": "Лента",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Обзор каналов",
-    "empty": "Пока нет открытых каналов."
+    "empty": "Пока нет открытых каналов.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Поиск",
@@ -590,7 +592,8 @@
         "categoryPath": "напр. Уход / Сыворотка",
         "tags": "Через запятую",
         "ingredients": "Через запятую, напр. ниацинамид, гиалуроновая кислота"
-      }
+      },
+      "scaleHint": "из 7 (по данным cosme)"
     }
   },
   "Home": {

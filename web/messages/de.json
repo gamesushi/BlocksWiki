@@ -176,7 +176,8 @@
     "diffBody": "Text",
     "connectedToCount": "Mit {count, plural, one {# Kanal} other {# Kanälen}} verbunden",
     "linksToCount": "Verweist auf {count, plural, one {# Block} other {# Blocks}}",
-    "linkedFromCount": "Verlinkt von {count, plural, one {# Block} other {# Blocks}}"
+    "linkedFromCount": "Verlinkt von {count, plural, one {# Block} other {# Blocks}}",
+    "untitled": "Ohne Titel"
   },
   "Feed": {
     "title": "Feed",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Kanäle entdecken",
-    "empty": "Noch keine öffentlichen Kanäle."
+    "empty": "Noch keine öffentlichen Kanäle.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Suche",
@@ -590,7 +592,8 @@
         "categoryPath": "z. B. Pflege / Serum",
         "tags": "Durch Kommas getrennt",
         "ingredients": "Durch Kommas getrennt, z. B. Niacinamid, Hyaluronsäure"
-      }
+      },
+      "scaleHint": "von 7 (laut cosme)"
     }
   },
   "Home": {

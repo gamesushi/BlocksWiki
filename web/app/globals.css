@@ -61,6 +61,7 @@
   --bw-plate-1: oklch(93.5% .018 135);        /* 鼠尾草 */
   --bw-plate-2: oklch(92.5% .022 80);         /* 沙 */
   --bw-plate-3: oklch(92.5% .016 265);        /* 雾蓝 */
+  --bw-plate-ink: oklch(26% .014 30);         /* 衬板上的文字色 */
   --bw-card-bg: var(--color-base-100);
   --bw-card-pad: .625rem;
   --bw-thumb-radius: .75rem;
@@ -117,6 +118,7 @@
   --bw-plate-1: oklch(86% .016 135);
   --bw-plate-2: oklch(85% .02 80);
   --bw-plate-3: oklch(85% .015 265);
+  --bw-plate-ink: oklch(24% .014 30);         /* 衬板是浅色，文字仍用深墨 */
   --bw-card-bg: var(--color-base-100);
   --bw-card-pad: .625rem;
   --bw-thumb-radius: .75rem;
@@ -172,6 +174,7 @@
   --bw-plate-1: oklch(100% 0 0);
   --bw-plate-2: oklch(100% 0 0);
   --bw-plate-3: oklch(100% 0 0);
+  --bw-plate-ink: oklch(18% 0 0);
   --bw-card-bg: transparent;
   --bw-card-pad: 0;
   --bw-thumb-radius: 0;
@@ -252,10 +255,12 @@ body > main { width: 100%; }
     mix-blend-mode: multiply;
     object-fit: contain;
   }
-  .bw-plate-0 { background: var(--bw-plate-0); }
-  .bw-plate-1 { background: var(--bw-plate-1); }
-  .bw-plate-2 { background: var(--bw-plate-2); }
-  .bw-plate-3 { background: var(--bw-plate-3); }
+  .bw-plate-0 { background: var(--bw-plate-0); color: var(--bw-plate-ink); }
+  .bw-plate-1 { background: var(--bw-plate-1); color: var(--bw-plate-ink); }
+  .bw-plate-2 { background: var(--bw-plate-2); color: var(--bw-plate-ink); }
+  .bw-plate-3 { background: var(--bw-plate-3); color: var(--bw-plate-ink); }
+  /* 衬板内的次要文字：在衬板墨色基础上减淡，而不是用页面的 base-content */
+  .bw-on-plate-muted { color: color-mix(in oklch, var(--bw-plate-ink) 70%, transparent); }
 
   .bw-title { font-weight: var(--bw-title-weight); }
   .bw-heading { font-weight: var(--bw-heading-weight); letter-spacing: var(--bw-heading-tracking); }
@@ -370,9 +375,13 @@ body > main { width: 100%; }
   font-weight: 500;
 }
 
+.bw-hero .bw-btn { background: var(--bw-plate-ink); color: oklch(99% 0 0); }
+.bw-hero .bw-btn-ghost { background: oklch(100% 0 0 / .7); color: var(--bw-plate-ink); border-color: color-mix(in oklch, var(--bw-plate-ink) 20%, transparent); }
+
 /* Are.na 主题：品牌不着色；首页横幅去掉底色块，变成一段大字 */
 [data-theme=arena] .bw-logo-accent { color: inherit; }
 [data-theme=arena] .bw-hero { padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--color-base-300); }
+[data-theme=arena] .bw-hero .bw-btn { background: transparent; color: var(--bw-plate-ink); }
 
 /* 尊重"减少动态效果"：去掉位移与缩放，只保留颜色过渡 */
 @media (prefers-reduced-motion: reduce) {

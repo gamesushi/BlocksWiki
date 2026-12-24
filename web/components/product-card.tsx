@@ -51,11 +51,13 @@ function RatingBar({
   bestRating = 7,
   reviewCount,
   reviewsLabel,
+  scaleHint,
 }: {
   rating: number | null;
   bestRating?: number;
   reviewCount: number | null;
   reviewsLabel: string | null;
+  scaleHint?: string;
 }) {
   if (rating == null) return null;
   const pct = bestRating > 0 ? Math.min((rating / bestRating) * 100, 100) : 0;
@@ -69,6 +71,7 @@ function RatingBar({
         <div className="h-full rounded-full bg-base-content/80" style={{ width: `${pct}%` }} />
       </div>
       {reviewCount != null && reviewsLabel && <span className="text-[11px] text-base-content/40">({reviewsLabel})</span>}
+      {scaleHint && <span className="text-[11px] text-base-content/40">{scaleHint}</span>}
     </div>
   );
 }
@@ -158,6 +161,7 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
           bestRating={attrs.bestRating ?? 7}
           reviewCount={attrs.reviewCount}
           reviewsLabel={attrs.reviewCount != null ? t('reviewCount', { count: attrs.reviewCount }) : null}
+          scaleHint={attrs.sourceSite ? t('scaleHint') : undefined}
         />
 
         <div className="space-y-1.5">

@@ -36,6 +36,7 @@ export function ThemeSwitcher() {
     const root = document.documentElement;
     if (value === 'system') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', value);
+    (document.activeElement as HTMLElement | null)?.blur();
   };
 
   const current = THEMES.find((t) => t.value === theme) ?? THEMES[0];

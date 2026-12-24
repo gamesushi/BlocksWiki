@@ -54,12 +54,12 @@ export default async function HomePage({
       {!me && (
         <section className={`bw-hero mb-8 grid items-center gap-8 overflow-hidden rounded-2xl px-6 py-10 sm:px-10 lg:grid-cols-[1.1fr_1fr] bw-plate-0`}>
           <div>
-            <h1 className="bw-heading text-3xl leading-tight text-base-content sm:text-[40px]">
+            <h1 className="bw-heading text-3xl leading-tight sm:text-[40px]">
               {th('heroTitleLine1')}
               <br />
               {th('heroTitleLine2')}
             </h1>
-            <p className="mt-3 max-w-[30em] text-base-content/70">{th('heroSubtitle', { count: facets?.total ?? 0 })}</p>
+            <p className="bw-on-plate-muted mt-3 max-w-[30em]">{th('heroSubtitle', { count: facets?.total ?? 0 })}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href="/browse/beauty" className="bw-btn">
                 {th('browseCta')}

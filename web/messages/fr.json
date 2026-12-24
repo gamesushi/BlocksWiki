@@ -176,7 +176,8 @@
     "diffBody": "Texte",
     "connectedToCount": "Relié à {count, plural, one {# chaîne} other {# chaînes}}",
     "linksToCount": "Renvoie vers {count, plural, one {# Block} other {# Blocks}}",
-    "linkedFromCount": "Cité par {count, plural, one {# Block} other {# Blocks}}"
+    "linkedFromCount": "Cité par {count, plural, one {# Block} other {# Blocks}}",
+    "untitled": "Sans titre"
   },
   "Feed": {
     "title": "Fil",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Explorer les chaînes",
-    "empty": "Aucune chaîne publique pour l'instant."
+    "empty": "Aucune chaîne publique pour l'instant.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Rechercher",
@@ -590,7 +592,8 @@
         "categoryPath": "ex. Soin / Sérum",
         "tags": "Séparés par des virgules",
         "ingredients": "Séparés par des virgules, ex. niacinamide, acide hyaluronique"
-      }
+      },
+      "scaleHint": "sur 7 (source : cosme)"
     }
   },
   "Home": {

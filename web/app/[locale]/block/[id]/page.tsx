@@ -299,7 +299,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
                   <li key={conn.documentId}>
                     <Link
                       href={`/channel/${conn.channel.slug}`}
-                      className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                      className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                     >
                       {conn.channel.title}
                       <span className="mt-0.5 block text-[11px] bw-muted">
@@ -312,55 +312,51 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
             </ul>
           </div>
 
-          {/* block→block 出链 */}
+          {/* block→block 出链：没有就不显示，避免一列"0 个"的空区块 */}
+          {outgoingLinks.length > 0 && (
           <div>
             <h2 className="mb-3 bw-sep">
               {t('linksToCount', { count: outgoingLinks.length })}
             </h2>
-            {outgoingLinks.length === 0 ? (
-              <p className="text-xs text-base-content/30">—</p>
-            ) : (
               <ul className="space-y-2">
                 {outgoingLinks.map((conn) =>
                   conn.targetBlock ? (
                     <li key={conn.documentId}>
                       <Link
                         href={`/block/${conn.targetBlock.documentId}`}
-                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                       >
-                        {conn.targetBlock.excerpt || 'Untitled block'}
+                        {conn.targetBlock.excerpt || t('untitled')}
                       </Link>
                     </li>
                   ) : null
                 )}
               </ul>
-            )}
           </div>
+          )}
 
-          {/* block→block 反链 */}
+          {/* block→block 反链：没有就不显示，避免一列"0 个"的空区块 */}
+          {incomingLinks.length > 0 && (
           <div>
             <h2 className="mb-3 bw-sep">
               {t('linkedFromCount', { count: incomingLinks.length })}
             </h2>
-            {incomingLinks.length === 0 ? (
-              <p className="text-xs text-base-content/30">—</p>
-            ) : (
               <ul className="space-y-2">
                 {incomingLinks.map((conn) =>
                   conn.block ? (
                     <li key={conn.documentId}>
                       <Link
                         href={`/block/${conn.block.documentId}`}
-                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                       >
-                        {conn.block.excerpt || 'Untitled block'}
+                        {conn.block.excerpt || t('untitled')}
                       </Link>
                     </li>
                   ) : null
                 )}
               </ul>
-            )}
           </div>
+          )}
 
           {/* 评论 */}
           <CommentSection

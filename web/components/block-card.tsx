@@ -23,12 +23,13 @@ export function productName(block: Pick<Block, 'excerpt' | 'facetBrand'>): strin
 
 /** 导入评分是 7 分制（cosme）；facetScore 是 0–1 归一化值 */
 export function ProductLine({ block }: { block: Pick<Block, 'facetScore' | 'facetCategory'> }) {
+  const scaleHint = useTranslations('Template.beauty')('scaleHint');
   const leaf = block.facetCategory?.split('/').pop();
   if (block.facetScore == null && !leaf) return null;
   return (
     <div className="mt-2 flex items-center justify-between gap-2 text-xs">
       {block.facetScore != null ? (
-        <span className="bw-meta font-semibold text-base-content">
+        <span className="bw-meta font-semibold text-base-content" title={scaleHint}>
           ★ {(block.facetScore * 7).toFixed(1)}
           <span className="font-normal text-base-content/40"> / 7</span>
         </span>

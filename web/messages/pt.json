@@ -176,7 +176,8 @@
     "diffBody": "Texto",
     "connectedToCount": "Conectado a {count, plural, one {# canal} other {# canais}}",
     "linksToCount": "Liga para {count, plural, one {# Block} other {# Blocks}}",
-    "linkedFromCount": "Citado por {count, plural, one {# Block} other {# Blocks}}"
+    "linkedFromCount": "Citado por {count, plural, one {# Block} other {# Blocks}}",
+    "untitled": "Sem título"
   },
   "Feed": {
     "title": "Feed",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Explorar canais",
-    "empty": "Ainda não há canais públicos."
+    "empty": "Ainda não há canais públicos.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Pesquisar",
@@ -590,7 +592,8 @@
         "categoryPath": "ex.: Cuidados / Sérum",
         "tags": "Separados por vírgulas",
         "ingredients": "Separados por vírgulas, ex.: niacinamida, ácido hialurônico"
-      }
+      },
+      "scaleHint": "de 7 (fonte: cosme)"
     }
   },
   "Home": {

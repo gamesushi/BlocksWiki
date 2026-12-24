@@ -176,7 +176,8 @@
     "diffBody": "Testo",
     "connectedToCount": "Collegato a {count, plural, one {# canale} other {# canali}}",
     "linksToCount": "Rimanda a {count, plural, one {# Block} other {# Block}}",
-    "linkedFromCount": "Citato da {count, plural, one {# Block} other {# Block}}"
+    "linkedFromCount": "Citato da {count, plural, one {# Block} other {# Block}}",
+    "untitled": "Senza titolo"
   },
   "Feed": {
     "title": "Feed",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Esplora canali",
-    "empty": "Ancora nessun canale pubblico."
+    "empty": "Ancora nessun canale pubblico.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Cerca",
@@ -590,7 +592,8 @@
         "categoryPath": "es. Cura della pelle / Siero",
         "tags": "Separati da virgole",
         "ingredients": "Separati da virgole, es. niacinamide, acido ialuronico"
-      }
+      },
+      "scaleHint": "su 7 (fonte: cosme)"
     }
   },
   "Home": {

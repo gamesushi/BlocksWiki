@@ -54,8 +54,8 @@ export function BlockCover({
       <p
         className={
           size === 'hero'
-            ? 'bw-title line-clamp-6 p-8 text-xl leading-relaxed text-base-content'
-            : `bw-title line-clamp-7 p-4 text-base-content sm:p-5 ${cardSize}`
+            ? 'bw-title line-clamp-6 p-8 text-xl leading-relaxed'
+            : `bw-title line-clamp-7 p-4 sm:p-5 ${cardSize}`
         }
       >
         {text}

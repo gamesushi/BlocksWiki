@@ -176,7 +176,8 @@
     "diffBody": "Body",
     "connectedToCount": "Connected to {count, plural, one {# channel} other {# channels}}",
     "linksToCount": "Links to {count, plural, one {# Block} other {# Blocks}}",
-    "linkedFromCount": "Linked from {count, plural, one {# Block} other {# Blocks}}"
+    "linkedFromCount": "Linked from {count, plural, one {# Block} other {# Blocks}}",
+    "untitled": "Untitled"
   },
   "Feed": {
     "title": "Feed",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "Explore Channels",
-    "empty": "No public channels yet."
+    "empty": "No public channels yet.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Search",
@@ -590,7 +592,8 @@
         "categoryPath": "e.g. Skincare / Serum",
         "tags": "Comma-separated",
         "ingredients": "Comma-separated, e.g. niacinamide, hyaluronic acid"
-      }
+      },
+      "scaleHint": "out of 7 (from cosme)"
     }
   },
   "Home": {

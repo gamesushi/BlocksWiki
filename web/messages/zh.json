@@ -20,7 +20,7 @@
     "creating": "创建中…",
     "create": "+ 创建",
     "emptyBlock": "(空白 Block)",
-    "references": "处引用",
+    "references": "次收录",
     "ref": "引用",
     "comments": "评论",
     "source": "来源",
@@ -174,9 +174,10 @@
     "historyTitle": "修改历史",
     "historyEmpty": "还没有修改记录。",
     "diffBody": "正文",
-    "connectedToCount": "连结到 {count} 个频道",
+    "connectedToCount": "收录在 {count} 个频道",
     "linksToCount": "链接到 {count} 个 Block",
-    "linkedFromCount": "被 {count} 个 Block 链接"
+    "linkedFromCount": "被 {count} 个 Block 链接",
+    "untitled": "（无标题）"
   },
   "Feed": {
     "title": "动态",
@@ -240,12 +241,13 @@
   },
   "Explore": {
     "title": "探索频道",
-    "empty": "还没有公开频道。"
+    "empty": "还没有公开频道。",
+    "popularTags": "热门标签"
   },
   "Search": {
     "title": "搜索",
-    "hint": "输入关键词搜索生活 Block 与频道。",
-    "placeholder": "搜索 Block 与频道…",
+    "hint": "输入关键词，搜索单品、心得和频道。",
+    "placeholder": "搜索单品、心得和频道…",
     "searching": "搜索中…",
     "noBlockMatch": "没有匹配「{query}」的 Block。"
   },
@@ -289,9 +291,9 @@
     "draft": "草稿",
     "curatedBy": "由 {name} 编排",
     "empty": "这个页面还没有内容。",
-    "homeTitle": "生活百科 Wiki",
+    "homeTitle": "美妆百科",
     "newPage": "+ 新建页面",
-    "intro": "由管理员从平台的 Block 与频道精选、编排而成的知识库。",
+    "intro": "由大家一起整理的美妆知识：每个词条讲清楚一类产品，并附上用过的人的评价。",
     "noPages": "还没有页面。",
     "noPagesOwner": "还没有页面，点右上角新建。",
     "removedBlock": "(已移除的 Block)",
@@ -590,7 +592,8 @@
         "categoryPath": "如：基础保养 / 精华",
         "tags": "用逗号分隔",
         "ingredients": "用逗号分隔，如：烟酰胺, 玻尿酸"
-      }
+      },
+      "scaleHint": "满分 7 分（来自 cosme）"
     }
   },
   "Home": {

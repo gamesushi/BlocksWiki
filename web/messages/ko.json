@@ -176,7 +176,8 @@
     "diffBody": "본문",
     "connectedToCount": "{count}개 채널에 연결됨",
     "linksToCount": "{count}개 Block으로 연결",
-    "linkedFromCount": "{count}개 Block에서 연결됨"
+    "linkedFromCount": "{count}개 Block에서 연결됨",
+    "untitled": "(제목 없음)"
   },
   "Feed": {
     "title": "피드",
@@ -240,7 +241,8 @@
   },
   "Explore": {
     "title": "채널 둘러보기",
-    "empty": "아직 공개 채널이 없습니다."
+    "empty": "아직 공개 채널이 없습니다.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "검색",
@@ -590,7 +592,8 @@
         "categoryPath": "예: 기초 스킨케어 / 세럼",
         "tags": "쉼표로 구분",
         "ingredients": "쉼표로 구분 (예: 나이아신아마이드, 히알루론산)"
-      }
+      },
+      "scaleHint": "7점 만점 (cosme 기준)"
     }
   },
   "Home": {
