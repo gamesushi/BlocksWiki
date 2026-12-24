@@ -7,6 +7,8 @@
 import { useEffect, useActionState, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { updateChannel, type UpdateChannelState } from '@/app/actions/channels';
+import { TagInput } from '@/components/tag-input';
+import type { TagSuggestion } from '@/app/actions/tags';
 
 export function EditChannelForm({
   documentId,
@@ -14,15 +16,18 @@ export function EditChannelForm({
   title,
   description,
   visibility,
+  initialTags = [],
 }: {
   documentId: string;
   slug: string;
   title: string;
   description: string;
   visibility: 'public' | 'closed' | 'private';
+  initialTags?: TagSuggestion[];
 }) {
   const t = useTranslations('Common');
   const tc = useTranslations('Channel');
+  const tTag = useTranslations('Tag');
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<UpdateChannelState, FormData>(
     updateChannel.bind(null, documentId, slug),
@@ -31,6 +36,7 @@ export function EditChannelForm({
 
   // 保存成功 → 收起表单（服务端已 revalidate，页面会用新数据重渲染）
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     if (state?.ok) setOpen(false);
   }, [state]);
 
@@ -78,6 +84,10 @@ export function EditChannelForm({
           <option value="closed">{tc('visibilityClosed')}</option>
           <option value="private">{tc('visibilityPrivate')}</option>
         </select>
+      </div>
+      <div>
+        <label className="mb-1 block text-xs text-base-content/60">{tTag('addTags')}</label>
+        <TagInput name="tags" initialTags={initialTags} />
       </div>
       <div className="flex items-center gap-2">
         <button

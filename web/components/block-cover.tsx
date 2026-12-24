@@ -35,7 +35,7 @@ export function BlockCover({
 }) {
   // ① 有真图：直接用
   if (block.coverImageUrl) {
-    // eslint-disable-next-line @next/next/no-img-element
+     
     return (
       <img
         src={block.coverImageUrl}

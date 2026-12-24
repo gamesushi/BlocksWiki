@@ -15,7 +15,7 @@ import {
 } from 'react';
 import { useTranslations } from 'next-intl';
 import type EditorJS from '@editorjs/editorjs';
-import { BlockLinkInlineTool } from '@/components/block-link-inline-tool';
+import { BlockLinkInlineTool, WikiLinkInlineTool } from '@/components/block-link-inline-tool';
 import { createBlock } from '@/app/actions/blocks';
 import type { EditorJsOutput } from '@/lib/types';
 
@@ -40,6 +40,8 @@ interface BlockEditorProps {
   embedded?: boolean;
   /** 编辑模式下回填已有题图 URL */
   initialCoverUrl?: string;
+  /** 创建模式下随 Block 一起写入的标签 documentId 列表 */
+  tags?: string[];
 }
 
 /**
@@ -49,7 +51,7 @@ interface BlockEditorProps {
  */
 export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
   function BlockEditor(
-    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl },
+    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl, tags },
     ref,
   ) {
     const editorRef = useRef<EditorJS | null>(null);
@@ -85,6 +87,7 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
           hasImage ? 'image' : 'text',
           undefined,
           coverUrl.trim() || undefined,
+          tags,
         );
         if (result.ok) {
           await editor.clear();
@@ -121,20 +124,26 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
           holder: HOLDER_ID,
           placeholder: t('editorPlaceholder'),
           minHeight: 120,
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
           ...(initialData ? { data: initialData as any } : {}),
           tools: {
-            paragraph: { inlineToolbar: ['blockLink', 'bold', 'italic'] },
+            paragraph: { inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'] },
             header: {
               class: Header,
               config: { levels: [2, 3], defaultLevel: 2 },
-              inlineToolbar: ['blockLink', 'bold', 'italic'],
+              inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'],
             },
-            list: { class: List, inlineToolbar: ['blockLink', 'bold', 'italic'] },
-            quote: { class: Quote, inlineToolbar: ['blockLink', 'bold', 'italic'] },
+            list: { class: List, inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'] },
+            quote: { class: Quote, inlineToolbar: ['blockLink', 'wikiLink', 'bold', 'italic'] },
             blockLink: {
               // 选中文字 → 弹搜索框 → 选 block → 包成 /block/<id> 链接，
               // 由 reconcile 在保存时自动建 Connection 边并记反链。
               class: BlockLinkInlineTool,
+            },
+            wikiLink: {
+              // 同上，目标是 Wiki 词条 → /wiki/<slug>，
+              // 保存时生成 wiki-ref 行，词条页尾会出现「被 N 条内容引用」。
+              class: WikiLinkInlineTool,
             },
             image: {
               class: ImageTool,

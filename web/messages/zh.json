@@ -6,9 +6,12 @@
     "explore": "探索",
     "search": "搜索",
     "publish": "发布",
+    "messages": "消息",
+    "moderation": "审核",
     "logout": "退出",
     "login": "Log In",
-    "signup": "Sign Up"
+    "signup": "Sign Up",
+    "settings": "设置"
   },
   "Common": {
     "public": "公开",
@@ -36,7 +39,9 @@
     "tagline": "基于 Block 的生活 Wiki",
     "createdOn": "创建于",
     "updatedOn": "更新于",
-    "newChannelPlaceholder": "新建频道名称…"
+    "newChannelPlaceholder": "新建频道名称…",
+    "emptyStream": "这里还没有内容。",
+    "endOfStream": "没有更多了"
   },
   "Channel": {
     "myChannels": "我的频道",
@@ -129,7 +134,14 @@
     "addFailedShort": "添加失败。",
     "deleteFailedShort": "删除失败。",
     "publishFailedShort": "发布失败。",
-    "actionFailedShort": "操作失败。"
+    "actionFailedShort": "操作失败。",
+    "tagNameEmpty": "Tag name cannot be empty.",
+    "emailRequired": "请填写邮箱。",
+    "passwordRequired": "请填写密码。",
+    "passwordMismatch": "两次输入的密码不一致。",
+    "resetCodeMissing": "重置链接无效或已过期。",
+    "resetFailed": "重置失败，请重新申请一封重置邮件。",
+    "changePasswordFailed": "修改失败，请检查当前密码是否正确。"
   },
   "Block": {
     "edit": "编辑",
@@ -157,12 +169,18 @@
   },
   "Feed": {
     "title": "动态",
+    "following": "关注",
+    "forYou": "推荐",
+    "forYouTitle": "推荐流",
+    "forYouEmpty": "暂无推荐内容，去探索更多频道吧。",
     "viewHint": "后查看你关注的动态。",
     "emptyFollow": "关注的用户与频道还没有新动态。",
     "noFollow": "还没有关注任何人或频道。去 <explore>探索</explore> 关注一些吧。",
     "connected": "连结了",
     "connectedChannel": "把频道",
-    "to": "到"
+    "to": "到",
+    "latest": "最新",
+    "connectedTo": "连结到"
   },
   "Notifications": {
     "title": "通知",
@@ -177,7 +195,8 @@
     "addCollaborator": "把你加为频道「{ch}」的协作者",
     "commentOnBlock": "评论了你的 Block",
     "default": "有新动态",
-    "channelFallback": "频道"
+    "channelFallback": "频道",
+    "likeBlock": "赞了你的 Block"
   },
   "Comment": {
     "heading": "评论",
@@ -202,7 +221,11 @@
   },
   "Follow": {
     "following": "已关注",
-    "follow": "关注"
+    "follow": "关注",
+    "followers": "关注者",
+    "noFollowers": "还没有关注者。",
+    "noFollowing": "还没有关注任何人。",
+    "listFollowing": "正在关注"
   },
   "Explore": {
     "title": "探索频道",
@@ -232,7 +255,23 @@
     "signingIn": "Log In…",
     "signUp": "Sign Up",
     "signingUp": "Sign Up…",
-    "loading": "加载中…"
+    "loading": "加载中…",
+    "forgotTitle": "找回密码",
+    "forgotHint": "输入注册邮箱，我们会发一封重置链接给你。",
+    "forgotSent": "如果该邮箱已注册，重置链接已经发出，请查收邮件。",
+    "forgotLink": "忘记密码？",
+    "sendResetLink": "发送重置链接",
+    "sending": "发送中…",
+    "resetTitle": "设置新密码",
+    "resetHint": "设置完成后会自动登录。",
+    "resetSubmit": "设置新密码",
+    "resetNoCode": "这个链接不完整。请回到「忘记密码」重新获取重置邮件。",
+    "newPassword": "新密码",
+    "confirmPassword": "再输一次新密码",
+    "currentPassword": "当前密码",
+    "changePassword": "修改密码",
+    "passwordChanged": "密码已更新",
+    "saving": "保存中…"
   },
   "Wiki": {
     "edit": "编辑",
@@ -272,7 +311,31 @@
     "searching": "搜索中…",
     "noMatch": "没有匹配",
     "titleRequired": "标题必填。",
-    "deletePage": "删除页面"
+    "deletePage": "删除页面",
+    "opinionBadge": "主观评价",
+    "topOpinion": "最高赞",
+    "opinionsHeading": "用过的人怎么说",
+    "viewFullOpinion": "看完整评价",
+    "moreOpinions": "另有 {count} 条评价",
+    "collapseOpinions": "收起",
+    "objectiveNotice": "此内容由 Wiki 维护",
+    "lockedNotice": "已锁定，仅管理员可编辑",
+    "itemOpinions": "评价槽位",
+    "addOpinions": "+ 评价槽位",
+    "opinionsHeadingPlaceholder": "槽位标题（留空用默认）",
+    "sourceTag": "按标签",
+    "sourceChannel": "按频道",
+    "sourceTagPlaceholder": "标签 slug，如 蜜粉",
+    "sourceChannelPlaceholder": "频道 documentId",
+    "topNLabel": "直接展开",
+    "maxLabel": "最多纳入",
+    "promoteToCanonical": "设为客观词条",
+    "demoteToOpinion": "客观词条",
+    "promoteHint": "提升为客观词条：退出信息流并锁定编辑",
+    "demoteHint": "降回主观内容：重新进入信息流并解锁编辑",
+    "backlinksHeading": "被 {count} 条内容引用",
+    "backlinksMore": "还有 {count} 条",
+    "untitledRef": "（无摘要）"
   },
   "Theme": {
     "ariaLabel": "切换风格",
@@ -282,5 +345,144 @@
     "cupcake": "甜美·粉彩",
     "dracula": "暗夜·紫",
     "mosaic": "蓝绿·马赛克"
+  },
+  "DM": {
+    "title": "私信",
+    "newMessage": "发起私信",
+    "startPlaceholder": "输入用户名…",
+    "startButton": "开始",
+    "noConversations": "还没有会话，去用户主页发起私信吧。",
+    "noMessages": "还没有消息，发送第一条吧。",
+    "you": "你",
+    "send": "发送",
+    "sendPlaceholder": "输入消息…",
+    "back": "返回",
+    "notLoggedIn": "登录后查看私信。",
+    "userNotFound": "用户不存在"
+  },
+  "Recommend": {
+    "title": "为你推荐",
+    "usersTitle": "推荐关注的人",
+    "channelsTitle": "推荐关注的频道",
+    "mutual": "你们有 {count} 位共同关注",
+    "empty": "暂无推荐",
+    "follow": "关注",
+    "following": "已关注"
+  },
+  "Report": {
+    "title": "举报",
+    "reason": "举报原因",
+    "detail": "补充说明（选填）",
+    "submit": "提交举报",
+    "submitting": "提交中…",
+    "submitted": "举报已提交，感谢反馈。",
+    "alreadyReported": "你已经举报过该内容。",
+    "cancel": "取消",
+    "reasons": {
+      "spam": "垃圾信息",
+      "abuse": "辱骂",
+      "harassment": "骚扰",
+      "misinformation": "虚假信息",
+      "copyright": "侵权",
+      "other": "其他"
+    }
+  },
+  "Moderation": {
+    "title": "审核队列",
+    "pending": "待处理",
+    "resolved": "已处理",
+    "dismissed": "已驳回",
+    "reviewing": "审核中",
+    "empty": "队列为空。",
+    "target": "举报对象",
+    "reason": "原因",
+    "reporter": "举报人",
+    "author": "作者",
+    "hide": "下架",
+    "restore": "恢复",
+    "dismiss": "驳回",
+    "note": "处理备注",
+    "viewTarget": "查看",
+    "loginRequired": "请登录后查看。",
+    "adminOnly": "仅管理员可访问。"
+  },
+  "Tag": {
+    "title": "标签",
+    "addTags": "添加标签",
+    "tagsLabel": "标签",
+    "newTagPlaceholder": "添加标签…",
+    "createFailed": "无法创建标签。",
+    "blocksWithTag": "内容块",
+    "channelsWithTag": "频道",
+    "empty": "还没有内容被打上这个标签。",
+    "popularTags": "热门标签",
+    "backToExplore": "返回探索",
+    "filterHint": "按标签筛选",
+    "trending": "热门话题"
+  },
+  "Reactions": {
+    "like": "点赞",
+    "save": "收藏",
+    "loginToReact": "登录后可互动"
+  },
+  "Profile": {
+    "title": "个人设置",
+    "avatar": "头像",
+    "changeAvatar": "更换头像",
+    "removeAvatar": "移除",
+    "uploading": "上传中…",
+    "bio": "简介",
+    "bioPlaceholder": "介绍一下你自己…",
+    "save": "保存",
+    "saving": "保存中…",
+    "saved": "已保存",
+    "viewProfile": "查看主页",
+    "editProfile": "编辑资料",
+    "tabBlocks": "发布",
+    "tabLiked": "赞过",
+    "tabSaved": "收藏",
+    "noBlocks": "还没有发布任何 Block。",
+    "noLiked": "还没有赞过任何 Block。",
+    "noSaved": "还没有收藏任何 Block。",
+    "displayName": "昵称",
+    "displayNamePlaceholder": "留空则显示 {username}",
+    "displayNameHint": "昵称可随时更改；用户名 @{username} 与你的主页链接不变。"
+  },
+  "Block2": {
+    "block": "屏蔽",
+    "blockConfirm": "确认屏蔽",
+    "unblock": "取消屏蔽",
+    "blockHint": "屏蔽后：双方互相看不到内容，无法私信与关注",
+    "blockedList": "屏蔽名单",
+    "noBlocked": "还没有屏蔽任何人。"
+  },
+  "Account": {
+    "email": "邮箱",
+    "saveEmail": "保存邮箱",
+    "emailSaved": "邮箱已更新",
+    "emailNeedsConfirm": "已更新，请到新邮箱点击验证链接",
+    "emailUnconfirmed": "邮箱尚未验证。未验证的邮箱无法用于找回密码。",
+    "currentPasswordToConfirm": "输入当前密码以确认",
+    "saving": "保存中…",
+    "notificationPrefs": "通知偏好",
+    "prefsSaved": "已保存",
+    "dangerZone": "危险操作",
+    "deleteAccount": "注销账号",
+    "deleteWarning": "注销不可撤销：你将立即失去登录权限，个人资料、私信与互动记录会被清除。",
+    "deleteContentNote": "你发布的内容会保留但转为匿名 —— 它们被 Wiki 词条引用着，删掉会让词条出现空洞。",
+    "typeUsernameToConfirm": "输入 {username} 以确认",
+    "deleteConfirm": "永久注销",
+    "deleting": "注销中…",
+    "cancel": "取消"
+  },
+  "NotificationTypes": {
+    "connect_block": "我的 Block 被连结",
+    "connect_to_channel": "有人向我的频道添加内容",
+    "connect_channel_to_channel": "我的频道被收进别的频道",
+    "follow_user": "有人关注我",
+    "follow_channel": "有人关注我的频道",
+    "add_collaborator": "被邀请为协作者",
+    "comment_on_block": "有人评论我的 Block",
+    "like_block": "有人赞我的 Block"
   }
 }

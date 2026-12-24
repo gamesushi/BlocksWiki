@@ -48,6 +48,7 @@ function renderNode(node: EditorJsBlockNode, i: number) {
       );
     case 'list': {
       const Tag = node.data.style === 'ordered' ? 'ol' : 'ul';
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 列表项可能是 string 或 {content}
       const items: any[] = node.data.items ?? [];
       return (
         <Tag key={i} className="list-inside list-disc space-y-1 text-neutral-700">

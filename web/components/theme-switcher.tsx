@@ -25,6 +25,7 @@ export function ThemeSwitcher() {
 
   useEffect(() => {
     const saved = localStorage.getItem('theme') ?? 'system';
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     setTheme(saved);
   }, []);
 

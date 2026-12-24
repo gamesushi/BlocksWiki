@@ -36,6 +36,7 @@ export function BatchConnectPicker({
   useEffect(() => {
     const q = query.trim();
     if (timer.current) clearTimeout(timer.current);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     if (!q) { setResults([]); setSearching(false); return; }
     setSearching(true);
     timer.current = setTimeout(async () => {

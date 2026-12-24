@@ -16,7 +16,8 @@ export type CreateBlockResult =
 export async function updateBlock(
   documentId: string,
   content: EditorJsOutput,
-  coverImageUrl?: string
+  coverImageUrl?: string,
+  tags?: string[]
 ): Promise<{ ok: boolean; error?: string; documentId?: string }> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -32,6 +33,8 @@ export async function updateBlock(
           content,
           blockType: hasImage ? 'image' : 'text',
           ...(coverImageUrl !== undefined ? { coverImageUrl } : {}),
+          // tags 始终透传（含空数组 = 清空），由编辑表单负责当前选择
+          ...(tags !== undefined ? { tags } : {}),
         },
       },
     });
@@ -92,7 +95,8 @@ export async function createBlock(
   content: EditorJsOutput,
   blockType: Block['blockType'] = 'text',
   sourceUrl?: string,
-  coverImageUrl?: string
+  coverImageUrl?: string,
+  tags?: string[]
 ): Promise<CreateBlockResult> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -102,13 +106,14 @@ export async function createBlock(
   try {
     const res = await strapiFetch<StrapiResponse<Block>>('/blocks', {
       method: 'POST',
-      // creator 由后端从 JWT 注入；sourceUrl / coverImageUrl 一并透传
+      // creator 由后端从 JWT 注入；sourceUrl / coverImageUrl / tags 一并透传
       body: {
         data: {
           content,
           blockType,
           ...(sourceUrl ? { sourceUrl } : {}),
           ...(coverImageUrl ? { coverImageUrl } : {}),
+          ...(tags && tags.length ? { tags } : {}),
         },
       },
     });
@@ -121,5 +126,39 @@ export async function createBlock(
         ? t('loginRequiredPublish')
         : t('publishFailed');
     return { ok: false, error: message };
+  }
+}
+
+export type StanceResult =
+  | { ok: true; stance: 'subjective' | 'objective'; locked: boolean }
+  | { ok: false; error: string };
+
+/**
+ * 切换内容立场（仅管理员，后端二次校验）。
+ *
+ * objective = 这条内容成为 Wiki 词条的一部分：退出信息流、锁定编辑。
+ * subjective = 回到普通社区内容：重回信息流、作者恢复编辑权。
+ * locked 由后端 lifecycle 跟随 stance 自动同步，这里不传。
+ */
+export async function setBlockStance(
+  documentId: string,
+  stance: 'subjective' | 'objective'
+): Promise<StanceResult> {
+  const t = await getTranslations('Errors');
+  try {
+    const res = await strapiFetch<StrapiResponse<{ stance: 'subjective' | 'objective'; locked: boolean }>>(
+      `/blocks/${documentId}/stance`,
+      { method: 'POST', body: { stance } }
+    );
+    // 立场变了就换了个"是否进流"的身份，首页与详情页的缓存都得失效
+    updateTag('feed');
+    updateTag(`block:${documentId}`);
+    return { ok: true, stance: res.data.stance, locked: res.data.locked };
+  } catch (err) {
+    if (err instanceof StrapiError) {
+      if (err.status === 401) return { ok: false, error: t('loginRequired') };
+      if (err.status === 403) return { ok: false, error: t('wikiAdminOnly') };
+    }
+    return { ok: false, error: t('actionFailed') };
   }
 }

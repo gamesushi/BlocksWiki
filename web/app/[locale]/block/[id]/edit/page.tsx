@@ -15,7 +15,12 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
 
   let block: Block;
   try {
-    block = (await strapiFetch<StrapiResponse<Block>>(`/blocks/${id}`, { revalidate: 0 })).data;
+    block = (
+      await strapiFetch<StrapiResponse<Block>>(
+        `/blocks/${id}?populate[tags][fields][0]=name&populate[tags][fields][1]=slug&populate[tags][fields][2]=color`,
+        { revalidate: 0 }
+      )
+    ).data;
   } catch {
     notFound();
   }
@@ -31,6 +36,7 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
       initialData={block.content}
       initialDescription={block.description ?? ''}
       initialCoverUrl={block.coverImageUrl ?? ''}
+      initialTags={block.tags ?? []}
     />
   );
 }

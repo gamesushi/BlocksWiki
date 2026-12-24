@@ -11,6 +11,8 @@ import { TimeAgo } from '@/components/time-ago';
 import { getSession } from '@/app/actions/auth';
 import { deleteBlock } from '@/app/actions/blocks';
 import { getComments } from '@/app/actions/comments';
+import { getMyReactionState } from '@/app/actions/reactions';
+import { getAvatarMap } from '@/app/actions/profile';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
 import { RenderBlocks } from '@/lib/render-blocks';
 import { sourceHost } from '@/lib/markdown';
@@ -19,9 +21,26 @@ import { DeleteButton } from '@/components/delete-button';
 import { BlockDescription } from '@/components/block-description';
 import { BlockCover } from '@/components/block-cover';
 import { CommentSection } from '@/components/comment-section';
+import { ReactionBar } from '@/components/reaction-bar';
+import { StanceToggle } from '@/components/stance-toggle';
+import { ReportButton } from '@/components/report-button';
+import { TagChips } from '@/components/tag-chips';
+import { ProductCard } from '@/components/product-card';
 import type { Block, Connection } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
+
+/** 从 Editor.js 内容中提取首张图片 URL（用于产品卡片展示） */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Editor.js data 结构不固定
+function extractProductImage(content: { blocks?: Array<{ type: string; data?: Record<string, any> }> } | null | undefined): string | null {
+  if (!content?.blocks) return null;
+  for (const block of content.blocks) {
+    if (block.type === 'image') {
+      return block.data?.file?.url ?? block.data?.url ?? null;
+    }
+  }
+  return null;
+}
 
 export async function generateMetadata({
   params,
@@ -43,14 +62,18 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const t = await getTranslations('Block');
   const tc = await getTranslations('Common');
+  const tw = await getTranslations('Wiki');
 
   let block: Block;
   try {
     block = (
-      await strapiFetch<StrapiResponse<Block>>(`/blocks/${id}`, {
-        tags: [`block:${id}`],
-        revalidate: 300,
-      })
+      await strapiFetch<StrapiResponse<Block>>(
+        `/blocks/${id}?populate[tags][fields][0]=name&populate[tags][fields][1]=slug&populate[tags][fields][2]=color`,
+        {
+          tags: [`block:${id}`],
+          revalidate: 300,
+        }
+      )
     ).data;
   } catch {
     notFound();
@@ -85,7 +108,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     'populate[block][fields][2]': 'blockType',
   });
 
-  const [connectionsRes, outgoingRes, incomingRes, session, comments] = await Promise.all([
+  const [connectionsRes, outgoingRes, incomingRes, session, comments, myReaction] = await Promise.all([
     strapiFetch<StrapiResponse<Connection[]>>(`/connections?${connQs}`, {
       tags: [`block:${id}`],
       revalidate: 300,
@@ -100,6 +123,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     }),
     getSession(),
     getComments(id),
+    getMyReactionState(id),
   ]);
   const connections = connectionsRes.data;
   const outgoingLinks = outgoingRes.data;
@@ -107,6 +131,11 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
   const isAuthor = me?.username === block.creatorName;
+  const isLocked = !!block.locked;
+  // 与后端 canWriteBlock 同一套规则：锁定后只有管理员，未锁定则作者本人
+  const canEdit = isLocked ? !!me?.isAdmin : isAuthor;
+  // 评论区头像：评论量小，等评论取回后再补一次批量查询，不拖慢上面的并发
+  const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
 
   return (
     <main className="px-6 py-10">
@@ -114,7 +143,9 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
       <div className="mx-auto mb-8 flex max-w-screen-xl items-center justify-between">
         <Link href="/" className="text-sm bw-muted hover:text-base-content">{tc('backHome')}</Link>
         <span className="flex items-center gap-2">
-          {isAuthor && (
+          {/* 锁定后编辑权收归管理员：作者本人也看不到编辑/删除入口，
+              而不是让他点了才吃一个 403 */}
+          {canEdit ? (
             <>
               <Link
                 href={`/block/${block.documentId}/edit`}
@@ -129,6 +160,14 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
                 redirectTo="/"
               />
             </>
+          ) : (
+            !isAuthor && <ReportButton type="block" id={block.documentId} />
+          )}
+          {me?.isAdmin && (
+            <StanceToggle
+              blockId={block.documentId}
+              initialStance={block.stance === 'objective' ? 'objective' : 'subjective'}
+            />
           )}
         </span>
       </div>
@@ -143,17 +182,34 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
       <div className="mx-auto grid max-w-screen-xl gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* ── 左：内容区 ── */}
         <article className="min-w-0">
+          {/* 产品卡片：有结构化属性时优先展示 */}
+          {block.productAttrs && (
+            <ProductCard
+              attrs={block.productAttrs}
+              imageUrl={extractProductImage(block.content)}
+            />
+          )}
           <RenderBlocks content={block.content} />
         </article>
 
         {/* ── 右：信息侧栏 ── */}
         <aside className="min-w-0 space-y-8">
           {/* 描述 */}
+          {/* 锁定后描述也归管理员改 —— 用 canEdit 而不是 isAuthor，
+              否则会出现"输入框在、保存报 403"的假入口 */}
           <BlockDescription
             blockId={block.documentId}
             initialDescription={block.description ?? ''}
-            isAuthor={isAuthor}
+            isAuthor={canEdit}
           />
+
+          {/* 客观词条的身份说明：读者要知道这不是某个人的看法，而且为什么改不了 */}
+          {block.stance === 'objective' && (
+            <div className="rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs text-base-content/70">
+              <p className="font-medium text-primary">{tw('objectiveNotice')}</p>
+              {isLocked && <p className="mt-0.5 text-base-content/50">{tw('lockedNotice')}</p>}
+            </div>
+          )}
 
           {/* 元数据 */}
           <div className="space-y-1.5 text-xs bw-muted">
@@ -179,6 +235,20 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
                 ) : null;
               })()}
           </div>
+
+          {/* 标签 */}
+          <TagChips tags={block.tags} />
+
+          {/* 互动：点赞 / 收藏 */}
+          <ReactionBar
+            blockId={block.documentId}
+            initialLikeCount={block.likeCount ?? 0}
+            initialSaveCount={block.saveCount ?? 0}
+            initialLiked={myReaction.liked}
+            initialSaved={myReaction.saved}
+            canReact={!!me}
+            size="md"
+          />
 
           {/* Connect 按钮 */}
           {me && (
@@ -263,7 +333,12 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           </div>
 
           {/* 评论 */}
-          <CommentSection blockId={block.documentId} initialComments={comments} me={me?.username ?? null} />
+          <CommentSection
+            blockId={block.documentId}
+            initialComments={comments}
+            me={me?.username ?? null}
+            avatars={commentAvatars}
+          />
         </aside>
       </div>
     </main>

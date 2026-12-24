@@ -7,6 +7,8 @@ import { getTranslations } from 'next-intl/server';
 import { getSession, logout } from '@/app/actions/auth';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { ThemeSwitcher } from '@/components/theme-switcher';
+import { DmBadge } from '@/components/dm-badge';
+import { Avatar } from '@/components/avatar';
 
 export async function SiteHeader() {
   const session = await getSession();
@@ -33,7 +35,23 @@ export async function SiteHeader() {
           <LocaleSwitcher />
           {me ? (
             <>
-              <span className="hidden text-sm text-base-content/60 sm:inline-flex">{me.username}</span>
+              <DmBadge />
+              {me.isAdmin && (
+                <Link
+                  href="/admin/reports"
+                  className="link link-hover text-base-content/70 hover:text-primary"
+                >
+                  {t('moderation')}
+                </Link>
+              )}
+              <Link
+                href={`/user/${me.username}`}
+                className="flex items-center gap-1.5 text-sm text-base-content/60 transition-colors hover:text-base-content"
+                title={me.username}
+              >
+                <Avatar username={me.username} avatarUrl={me.avatarUrl} size={24} />
+                <span className="hidden sm:inline">{me.username}</span>
+              </Link>
               <form action={logout}>
                 <button type="submit" className="btn btn-ghost btn-sm text-base-content/60 hover:text-base-content">
                   {t('logout')}

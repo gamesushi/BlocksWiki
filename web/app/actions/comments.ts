@@ -3,6 +3,7 @@
 import { updateTag } from 'next/cache';
 import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
+import { getSession } from '@/app/actions/auth';
 import type { Comment } from '@/lib/types';
 
 export async function getComments(blockId: string): Promise<Comment[]> {
@@ -14,8 +15,15 @@ export async function getComments(blockId: string): Promise<Comment[]> {
     'fields[1]': 'authorName',
   });
   try {
-    const res = await strapiFetch<StrapiResponse<Comment[]>>(`/comments?${qs}`, { revalidate: 0 });
-    return res.data;
+    const [res, session] = await Promise.all([
+      strapiFetch<StrapiResponse<Comment[]>>(`/comments?${qs}`, { revalidate: 0 }),
+      getSession(),
+    ]);
+    // 屏蔽的人的评论对我不可见 —— 评论区是骚扰的主要落点之一，
+    // 只在私信侧做屏蔽等于留了一扇后门
+    const blocked = new Set(session?.blockedNames ?? []);
+    if (blocked.size === 0) return res.data;
+    return res.data.filter((c) => !blocked.has(c.authorName));
   } catch {
     return [];
   }

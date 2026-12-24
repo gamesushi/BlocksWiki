@@ -123,7 +123,11 @@ export function PaginatedList<T>({
     <>
       <ul className={gridClassName}>
         {leading != null && <Fragment key="__leading">{leading}</Fragment>}
-        {items.map((it, i) => (hiddenIds?.has(getKey(it)) ? null : renderItem(it, i, makeDragHandlers(i))))}
+        {items.map((it, i) =>
+          hiddenIds?.has(getKey(it)) ? null : (
+            <Fragment key={getKey(it)}>{renderItem(it, i, makeDragHandlers(i))}</Fragment>
+          )
+        )}
       </ul>
 
       {hasMore && (

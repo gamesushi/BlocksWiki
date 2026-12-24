@@ -29,7 +29,9 @@ import { AddBlockTile } from '@/components/add-block-tile';
 import { ViewToggle } from '@/components/view-toggle';
 import { ChannelConnectButton } from '@/components/channel-connect-button';
 import { FollowButton } from '@/components/follow-button';
+import { ReportButton } from '@/components/report-button';
 import { TimeAgo } from '@/components/time-ago';
+import { TagChips } from '@/components/tag-chips';
 import type { Block, Channel } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -66,7 +68,7 @@ export default async function ChannelPage({
   const isReadView = view === 'read';
   const [channelRes, session] = await Promise.all([
     strapiFetch<StrapiResponse<Channel[]>>(
-      `/channels?filters[slug][$eq]=${encodeURIComponent(slug)}`,
+      `/channels?filters[slug][$eq]=${encodeURIComponent(slug)}&populate[tags][fields][0]=name&populate[tags][fields][1]=slug&populate[tags][fields][2]=color`,
       { tags: [`channel:${slug}`], revalidate: 300 }
     ),
     getSession(),
@@ -124,6 +126,7 @@ export default async function ChannelPage({
                 redirectTo="/"
               />
             )}
+            {me && !isOwner && <ReportButton type="channel" id={channel.documentId} />}
           </span>
         </div>
         {isOwner && (
@@ -134,6 +137,7 @@ export default async function ChannelPage({
               title={channel.title}
               description={channel.description}
               visibility={channel.visibility}
+              initialTags={channel.tags ?? []}
             />
           </div>
         )}
@@ -147,6 +151,11 @@ export default async function ChannelPage({
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-base-content/60">
             {channel.description}
           </p>
+        )}
+        {channel.tags && channel.tags.length > 0 && (
+          <div className="mt-3">
+            <TagChips tags={channel.tags} />
+          </div>
         )}
 
         {/* Info + 视图切换（对齐 Are.na 的 Started/Modified/Length + Grid/Table） */}

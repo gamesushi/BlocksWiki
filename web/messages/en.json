@@ -6,9 +6,12 @@
     "explore": "Explore",
     "search": "Search",
     "publish": "Publish",
+    "messages": "Messages",
+    "moderation": "Moderation",
     "logout": "Log Out",
     "login": "Log In",
-    "signup": "Sign Up"
+    "signup": "Sign Up",
+    "settings": "Settings"
   },
   "Common": {
     "public": "Public",
@@ -36,7 +39,9 @@
     "tagline": "A Block-based life Wiki",
     "createdOn": "Created",
     "updatedOn": "Updated",
-    "newChannelPlaceholder": "New channel name…"
+    "newChannelPlaceholder": "New channel name…",
+    "emptyStream": "Nothing here yet.",
+    "endOfStream": "You’re all caught up"
   },
   "Channel": {
     "myChannels": "My Channels",
@@ -129,7 +134,14 @@
     "addFailedShort": "Failed to add.",
     "deleteFailedShort": "Failed to delete.",
     "publishFailedShort": "Failed to publish.",
-    "actionFailedShort": "Action failed."
+    "actionFailedShort": "Action failed.",
+    "tagNameEmpty": "Tag name cannot be empty.",
+    "emailRequired": "Email is required.",
+    "passwordRequired": "Password is required.",
+    "passwordMismatch": "The two passwords don’t match.",
+    "resetCodeMissing": "This reset link is invalid or expired.",
+    "resetFailed": "Reset failed — request a new reset email.",
+    "changePasswordFailed": "Couldn’t change password — check your current one."
   },
   "Block": {
     "edit": "Edit",
@@ -157,12 +169,18 @@
   },
   "Feed": {
     "title": "Feed",
+    "following": "Following",
+    "forYou": "For You",
+    "forYouTitle": "For You",
+    "forYouEmpty": "No recommendations yet. Explore more channels.",
     "viewHint": "to see the activity you follow.",
     "emptyFollow": "The people and channels you follow have no new activity yet.",
     "noFollow": "You aren't following anyone or any channel yet. Go to <explore>Explore</explore> to follow some.",
     "connected": "connected",
     "connectedChannel": "connected the channel",
-    "to": "to"
+    "to": "to",
+    "latest": "Latest",
+    "connectedTo": "connected to"
   },
   "Notifications": {
     "title": "Notifications",
@@ -177,7 +195,8 @@
     "addCollaborator": "added you as a collaborator to channel \"{ch}\"",
     "commentOnBlock": "commented on your Block",
     "default": "has new activity",
-    "channelFallback": "Channel"
+    "channelFallback": "Channel",
+    "likeBlock": "liked your Block"
   },
   "Comment": {
     "heading": "Comments",
@@ -202,7 +221,11 @@
   },
   "Follow": {
     "following": "Following",
-    "follow": "Follow"
+    "follow": "Follow",
+    "followers": "Followers",
+    "noFollowers": "No followers yet.",
+    "noFollowing": "Not following anyone yet.",
+    "listFollowing": "Following"
   },
   "Explore": {
     "title": "Explore Channels",
@@ -232,7 +255,23 @@
     "signingIn": "Logging in…",
     "signUp": "Sign Up",
     "signingUp": "Signing up…",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Enter your email and we’ll send you a reset link.",
+    "forgotSent": "If that email is registered, a reset link is on its way.",
+    "forgotLink": "Forgot password?",
+    "sendResetLink": "Send reset link",
+    "sending": "Sending…",
+    "resetTitle": "Set a new password",
+    "resetHint": "You’ll be signed in automatically once it’s set.",
+    "resetSubmit": "Set password",
+    "resetNoCode": "This link is incomplete. Request a new reset email from “Forgot password”.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "currentPassword": "Current password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated",
+    "saving": "Saving…"
   },
   "Wiki": {
     "edit": "Edit",
@@ -272,7 +311,31 @@
     "searching": "Searching…",
     "noMatch": "No matches",
     "titleRequired": "Title is required.",
-    "deletePage": "Delete page"
+    "deletePage": "Delete page",
+    "opinionBadge": "Opinion",
+    "topOpinion": "Top rated",
+    "opinionsHeading": "What people say",
+    "viewFullOpinion": "Read in full",
+    "moreOpinions": "{count} more opinions",
+    "collapseOpinions": "Collapse",
+    "objectiveNotice": "Maintained by the Wiki",
+    "lockedNotice": "Locked — admins only",
+    "itemOpinions": "Opinion slot",
+    "addOpinions": "+ Opinion slot",
+    "opinionsHeadingPlaceholder": "Slot heading (blank = default)",
+    "sourceTag": "By tag",
+    "sourceChannel": "By channel",
+    "sourceTagPlaceholder": "Tag slug, e.g. powder",
+    "sourceChannelPlaceholder": "Channel documentId",
+    "topNLabel": "Expanded",
+    "maxLabel": "Max",
+    "promoteToCanonical": "Make canonical",
+    "demoteToOpinion": "Canonical",
+    "promoteHint": "Promote: leaves the feed and locks editing",
+    "demoteHint": "Demote: returns to the feed and unlocks editing",
+    "backlinksHeading": "Referenced by {count}",
+    "backlinksMore": "{count} more",
+    "untitledRef": "(no excerpt)"
   },
   "Theme": {
     "ariaLabel": "Switch theme",
@@ -282,5 +345,144 @@
     "cupcake": "Sweet · Pastel",
     "dracula": "Midnight · Purple",
     "mosaic": "Mosaic · Blue-Green"
+  },
+  "DM": {
+    "title": "Messages",
+    "newMessage": "New message",
+    "startPlaceholder": "Enter username…",
+    "startButton": "Start",
+    "noConversations": "No conversations yet. Start one from a user's profile.",
+    "noMessages": "No messages yet. Say hello!",
+    "you": "You",
+    "send": "Send",
+    "sendPlaceholder": "Type a message…",
+    "back": "Back",
+    "notLoggedIn": "Sign in to view messages.",
+    "userNotFound": "User not found"
+  },
+  "Recommend": {
+    "title": "Recommended for you",
+    "usersTitle": "People to follow",
+    "channelsTitle": "Channels to follow",
+    "mutual": "You have {count} mutual follow(s)",
+    "empty": "No recommendations yet",
+    "follow": "Follow",
+    "following": "Following"
+  },
+  "Report": {
+    "title": "Report",
+    "reason": "Reason",
+    "detail": "Details (optional)",
+    "submit": "Submit report",
+    "submitting": "Submitting…",
+    "submitted": "Report submitted. Thank you.",
+    "alreadyReported": "You have already reported this.",
+    "cancel": "Cancel",
+    "reasons": {
+      "spam": "Spam",
+      "abuse": "Abuse",
+      "harassment": "Harassment",
+      "misinformation": "Misinformation",
+      "copyright": "Copyright",
+      "other": "Other"
+    }
+  },
+  "Moderation": {
+    "title": "Moderation Queue",
+    "pending": "Pending",
+    "resolved": "Resolved",
+    "dismissed": "Dismissed",
+    "reviewing": "Reviewing",
+    "empty": "Queue is empty.",
+    "target": "Target",
+    "reason": "Reason",
+    "reporter": "Reporter",
+    "author": "Author",
+    "hide": "Take down",
+    "restore": "Restore",
+    "dismiss": "Dismiss",
+    "note": "Note",
+    "viewTarget": "View",
+    "loginRequired": "Sign in to view.",
+    "adminOnly": "Admins only."
+  },
+  "Tag": {
+    "title": "Tags",
+    "addTags": "Add tags",
+    "tagsLabel": "Tags",
+    "newTagPlaceholder": "Add a tag…",
+    "createFailed": "Could not create tag.",
+    "blocksWithTag": "Blocks",
+    "channelsWithTag": "Channels",
+    "empty": "Nothing tagged with this yet.",
+    "popularTags": "Popular tags",
+    "backToExplore": "Back to explore",
+    "filterHint": "Filter by tag",
+    "trending": "Trending topics"
+  },
+  "Reactions": {
+    "like": "Like",
+    "save": "Save",
+    "loginToReact": "Log in to react"
+  },
+  "Profile": {
+    "title": "Profile settings",
+    "avatar": "Avatar",
+    "changeAvatar": "Change avatar",
+    "removeAvatar": "Remove",
+    "uploading": "Uploading…",
+    "bio": "Bio",
+    "bioPlaceholder": "Tell people a bit about yourself…",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "viewProfile": "View profile",
+    "editProfile": "Edit profile",
+    "tabBlocks": "Blocks",
+    "tabLiked": "Liked",
+    "tabSaved": "Saved",
+    "noBlocks": "No Blocks published yet.",
+    "noLiked": "No liked Blocks yet.",
+    "noSaved": "No saved Blocks yet.",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "Leave blank to show {username}",
+    "displayNameHint": "You can change this anytime. Your username @{username} and profile link stay the same."
+  },
+  "Block2": {
+    "block": "Block",
+    "blockConfirm": "Confirm block",
+    "unblock": "Unblock",
+    "blockHint": "Blocking hides your content from each other and stops DMs and follows",
+    "blockedList": "Blocked users",
+    "noBlocked": "You haven’t blocked anyone."
+  },
+  "Account": {
+    "email": "Email",
+    "saveEmail": "Save email",
+    "emailSaved": "Email updated",
+    "emailNeedsConfirm": "Updated — check the new inbox to confirm",
+    "emailUnconfirmed": "Email not verified. An unverified email can’t be used to recover your account.",
+    "currentPasswordToConfirm": "Current password to confirm",
+    "saving": "Saving…",
+    "notificationPrefs": "Notification preferences",
+    "prefsSaved": "Saved",
+    "dangerZone": "Danger zone",
+    "deleteAccount": "Delete account",
+    "deleteWarning": "This can’t be undone: you’ll lose access immediately, and your profile, DMs and reactions are erased.",
+    "deleteContentNote": "Your posts stay but become anonymous — Wiki entries reference them, and deleting would leave holes.",
+    "typeUsernameToConfirm": "Type {username} to confirm",
+    "deleteConfirm": "Delete permanently",
+    "deleting": "Deleting…",
+    "cancel": "Cancel"
+  },
+  "NotificationTypes": {
+    "connect_block": "My Block gets connected",
+    "connect_to_channel": "Someone adds to my channel",
+    "connect_channel_to_channel": "My channel is nested elsewhere",
+    "follow_user": "Someone follows me",
+    "follow_channel": "Someone follows my channel",
+    "add_collaborator": "Added as a collaborator",
+    "comment_on_block": "Someone comments on my Block",
+    "like_block": "Someone likes my Block"
   }
 }

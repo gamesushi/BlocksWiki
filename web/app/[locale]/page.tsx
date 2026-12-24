@@ -1,40 +1,54 @@
 /**
- * 首页 Feed：全站最新 Block 网格。
- * 登录后每张卡片带 Connect 按钮 —— 平台的核心动线在这里发生。
+ * 首页 = 信息流。三档：最新 / 关注 / 推荐（?tab= 驱动，各档可分享可后退）。
+ * 首屏在服务端取好第一页，滚动到底由 FeedStream 客户端续页。
  */
 import Link from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getSession } from '@/app/actions/auth';
-import { loadFeedPage } from '@/app/actions/feed';
+import { loadStream, type StreamTab } from '@/app/actions/stream';
 import { getUnreadCount } from '@/app/actions/notifications';
+import { FeedStream } from '@/components/feed-stream';
 import { NewChannelForm } from '@/components/new-channel-form';
-import { PaginatedBlocks } from '@/components/paginated-blocks';
 import { SearchBar } from '@/components/search-bar';
+import { StreamTabs } from '@/components/stream-tabs';
+import { TrendingTags } from '@/components/trending-tags';
 
 export const dynamic = 'force-dynamic';
 
-export default async function HomePage() {
-  const session = await getSession();
+/** 未登录时只有「最新」可用；非法值一律落回「最新」 */
+function resolveTab(raw: string | string[] | undefined, loggedIn: boolean): StreamTab {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (!loggedIn) return 'latest';
+  if (value === 'following' || value === 'foryou') return value;
+  return 'latest';
+}
+
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string | string[] }>;
+}) {
+  const [{ tab: rawTab }, session] = await Promise.all([searchParams, getSession()]);
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
+  const tab = resolveTab(rawTab, !!me);
 
-  const [firstPage, unread] = await Promise.all([
-    loadFeedPage(1),
+  const [stream, unread] = await Promise.all([
+    loadStream(tab, 1),
     me ? getUnreadCount() : Promise.resolve(0),
   ]);
 
   const t = await getTranslations('Nav');
   const tc = await getTranslations('Channel');
+  const tf = await getTranslations('Feed');
+
+  const followsNothing =
+    !!session && session.following.length === 0 && session.followedChannelIds.length === 0;
 
   return (
     <main className="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 sm:py-10">
       {/* 区块导航 */}
       <nav className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        {me && (
-          <Link href="/feed" className="link link-hover text-base-content/70 hover:text-primary">
-            {t('feed')}
-          </Link>
-        )}
         {me && (
           <Link
             href="/notifications"
@@ -60,6 +74,11 @@ export default async function HomePage() {
         <Link href="/publish" className="link link-hover text-base-content/70 hover:text-primary">
           {t('publish')}
         </Link>
+        {me && (
+          <Link href="/settings" className="link link-hover text-base-content/70 hover:text-primary">
+            {t('settings')}
+          </Link>
+        )}
       </nav>
 
       {/* 搜索 */}
@@ -67,12 +86,13 @@ export default async function HomePage() {
         <SearchBar />
       </div>
 
+      {/* 热门话题 */}
+      <TrendingTags />
+
       {/* 我的频道 */}
       {me && (
         <section className="mb-8">
-          <h2 className="mb-3 text-xs font-medium uppercase tracking-widest text-base-content/40">
-            {tc('myChannels')}
-          </h2>
+          <h2 className="mb-3 bw-sep">{tc('myChannels')}</h2>
           <div className="flex flex-wrap items-center gap-2">
             {myChannels.map((ch) => (
               <Link
@@ -88,14 +108,28 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Feed 网格 */}
-      <PaginatedBlocks
-        initialBlocks={firstPage.blocks}
-        initialHasMore={firstPage.hasMore}
+      {/* 信息流 */}
+      <StreamTabs active={tab} loggedIn={!!me} />
+
+      {tab === 'following' && followsNothing && (
+        <p className="mb-4 text-sm bw-muted">
+          {tf.rich('noFollow', {
+            explore: (chunks) => (
+              <Link href="/explore" className="text-base-content underline">
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
+      )}
+
+      <FeedStream
+        key={tab}
+        tab={tab}
+        initial={stream}
         myChannels={myChannels}
-        showConnect={!!me}
-        loadMore={loadFeedPage}
-        gridClassName="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 lg:gap-6"
+        canConnect={!!me}
+        canReact={!!me}
       />
     </main>
   );

@@ -80,7 +80,7 @@ export function ConnectionCard({
           <span className="text-[11px] bw-muted">{ch.connectionCount} blocks</span>
         </Link>
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-[11px] bw-muted">{tb.rich('connectedBy', { name: () => conn.connectorName })}</span>
+          <span className="text-[11px] bw-muted">{tb.rich('connectedBy', { name: conn.connectorName ?? '' })}</span>
           {isOwner && !selectMode && <DisconnectButton connectionId={conn.documentId} channelSlug={channelSlug} />}
         </div>
       </li>
@@ -108,7 +108,7 @@ export function ConnectionCard({
       </Link>
       <div className="mt-2 flex items-center justify-between">
         <span className="text-[11px] bw-muted">
-          {tb.rich('connectedBy', { name: () => conn.connectorName })} · {conn.block.connectionCount} {t('references')}
+          {tb.rich('connectedBy', { name: conn.connectorName ?? '' })} · {conn.block.connectionCount} {t('references')}
           {conn.block.sourceUrl &&
             (() => {
               const h = sourceHost(conn.block.sourceUrl);

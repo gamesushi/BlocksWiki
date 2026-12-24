@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Internationalization (i18n)
 
-界面默认 **中文（zh-CN）**，并支持 **English（en）**。多语言基于 [`next-intl`](https://next-intl.dev)，采用**子路径路由**：`/zh/...` 与 `/en/...`。
+界面默认 **简体中文（zh-CN）**，中文另含 **繁體中文（zh-TW）**，并支持 **English（en）**、Русский（ru）、Français（fr）、日本語（ja）、한국어（ko）、Deutsch（de）、Español（es）、Português（pt）、Italiano（it）共 11 种语言。多语言基于 [`next-intl`](https://next-intl.dev)，采用**子路径路由**：`/zh/...`、`/zh-TW/...`、`/en/...`、`/ru/...` 等。
 
 - **切换语言**：右上角语言切换器（`components/locale-switcher.tsx`）在当前路径下即时切换，URL 始终带 locale 前缀，可分享。
 - **文案来源**：所有面向用户的字符串都在 `messages/zh.json` 与 `messages/en.json` 中，代码通过 `t('Namespace.key')` 引用，禁止硬编码语言文案（注释除外）。

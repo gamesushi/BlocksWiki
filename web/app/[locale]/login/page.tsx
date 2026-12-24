@@ -3,6 +3,7 @@
 import { Suspense, useActionState, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import Link from '@/i18n/navigation';
 import { login, register, type AuthState } from '@/app/actions/auth';
 
 function LoginForm() {
@@ -69,6 +70,9 @@ function LoginForm() {
           >
             {pending ? t('signingIn') : tn('login')}
           </button>
+          <Link href="/forgot-password" className="mt-1 text-center text-xs bw-muted hover:text-base-content">
+            {t('forgotLink')}
+          </Link>
         </form>
       ) : (
         <form action={registerAction} className="flex flex-col gap-3">

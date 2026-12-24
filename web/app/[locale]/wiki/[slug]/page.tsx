@@ -9,8 +9,10 @@ import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { getSession } from '@/app/actions/auth';
 import { getWikiTree, getWikiPage, resolveWikiItems } from '@/app/actions/wiki';
+import { getAvatarMap } from '@/app/actions/profile';
 import { WikiNav } from '@/components/wiki-nav';
 import { WikiContent } from '@/components/wiki-content';
+import { WikiBacklinks } from '@/components/wiki-backlinks';
 import { RenderBlocks } from '@/lib/render-blocks';
 
 export const dynamic = 'force-dynamic';
@@ -39,7 +41,13 @@ export default async function WikiPageView({ params }: { params: Promise<{ slug:
   if (!page) notFound();
 
   const isAdmin = !!session?.me.isAdmin;
-  const resolved = await resolveWikiItems(page.items ?? []);
+  const resolved = await resolveWikiItems(page.items ?? [], slug);
+
+  // 评价槽位首屏作者的头像，一次批量取（每张卡各自去查就是 N+1）
+  const opinionAuthors = resolved.flatMap((it) =>
+    it.type === 'opinions' ? it.top.map((b) => b.creatorName) : []
+  );
+  const avatars = await getAvatarMap(opinionAuthors);
 
   return (
     <main className="px-6 py-10">
@@ -65,9 +73,7 @@ export default async function WikiPageView({ params }: { params: Promise<{ slug:
             <h1 className="text-2xl font-medium tracking-tight">{page.title}</h1>
             {!page.published && <span className="text-xs text-warning">{t('draft')}</span>}
           </div>
-          {page.curatorName && (
-            <p className="mb-8 text-xs bw-muted">{t('curatedBy', { name: page.curatorName })}</p>
-          )}
+          {/* curatorName 隐藏：原始用户名（如 mei_seoulhaul）对访客无意义 */}
 
           {page.intro && (
             <div className="mb-10 border-l-2 border-base-300 pl-4 text-base-content/70">
@@ -78,8 +84,10 @@ export default async function WikiPageView({ params }: { params: Promise<{ slug:
           {resolved.length === 0 ? (
             <p className="text-sm bw-muted">{t('empty')}</p>
           ) : (
-            <WikiContent items={resolved} />
+            <WikiContent items={resolved} slug={slug} avatars={avatars} />
           )}
+
+          <WikiBacklinks slug={slug} />
         </article>
       </div>
     </main>

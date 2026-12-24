@@ -5,25 +5,31 @@ import { useRouter } from '@/i18n/navigation';
 import Link from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { BlockEditor, type BlockEditorHandle } from '@/components/block-editor';
+import { TagInput } from '@/components/tag-input';
 import { updateBlock } from '@/app/actions/blocks';
 import type { EditorJsOutput } from '@/lib/types';
+import type { TagSuggestion } from '@/app/actions/tags';
 
 export function EditBlockForm({
   documentId,
   initialData,
   initialDescription = '',
   initialCoverUrl = '',
+  initialTags = [],
 }: {
   documentId: string;
   initialData: EditorJsOutput;
   initialDescription?: string;
   initialCoverUrl?: string;
+  initialTags?: TagSuggestion[];
 }) {
   const router = useRouter();
   const editorRef = useRef<BlockEditorHandle>(null);
   const [coverUrl, setCoverUrl] = useState<string>(initialCoverUrl);
+  const [tags, setTags] = useState<string[]>(initialTags.map((t) => t.documentId));
   const t = useTranslations('Form');
   const tBlock = useTranslations('Block');
+  const tTag = useTranslations('Tag');
 
   return (
     <div
@@ -61,6 +67,12 @@ export function EditBlockForm({
             rows={2}
             className="w-full resize-none bg-transparent text-sm text-base-content outline-none placeholder:text-base-content/40"
           />
+          <div>
+            <label className="mb-1 block text-xs font-medium text-base-content/60">
+              {tTag('addTags')}
+            </label>
+            <TagInput value={tags} onChange={setTags} initialTags={initialTags} />
+          </div>
         </div>
 
         {/* Editor.js 编辑器主体 */}
@@ -72,7 +84,7 @@ export function EditBlockForm({
             initialCoverUrl={initialCoverUrl}
             submitLabel={t('saveChanges')}
             onSubmit={(output: EditorJsOutput) =>
-              updateBlock(documentId, output, coverUrl.trim())
+              updateBlock(documentId, output, coverUrl.trim(), tags)
             }
             onPublished={() => router.push(`/block/${documentId}`)}
           />

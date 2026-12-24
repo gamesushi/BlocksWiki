@@ -16,7 +16,20 @@ import type { WikiItem, WikiTreeNode } from '@/lib/types';
 export type EditorItem =
   | { type: 'text'; text: string }
   | { type: 'block'; blockId: string; label: string; note: string }
-  | { type: 'channel'; channelId: string; label: string; note: string };
+  | { type: 'channel'; channelId: string; label: string; note: string }
+  /**
+   * 主观评价槽位：编排的是"从哪取、取多少"，不是具体内容。
+   * sourceKind + sourceValue 是扁平化的表单形态，保存时组装回 { kind, slug|channelId }。
+   */
+  | {
+      type: 'opinions';
+      heading: string;
+      sourceKind: 'tag' | 'channel';
+      sourceValue: string;
+      label: string;
+      topN: number;
+      max: number;
+    };
 
 export function WikiEditor({
   mode,
@@ -68,6 +81,11 @@ export function WikiEditor({
   };
   const remove = (i: number) => setItems((prev) => prev.filter((_, k) => k !== i));
   const addText = () => setItems((prev) => [...prev, { type: 'text', text: '' }]);
+  const addOpinions = () =>
+    setItems((prev) => [
+      ...prev,
+      { type: 'opinions', heading: '', sourceKind: 'tag', sourceValue: '', label: '', topN: 1, max: 20 },
+    ]);
   const setItemField = (i: number, patch: Partial<EditorItem>) =>
     setItems((prev) => prev.map((it, k) => (k === i ? ({ ...it, ...patch } as EditorItem) : it)));
 
@@ -106,6 +124,19 @@ export function WikiEditor({
           return content.blocks.length ? { type: 'text', content } : null;
         }
         if (it.type === 'block') return { type: 'block', blockId: it.blockId, note: it.note || undefined };
+        if (it.type === 'opinions') {
+          if (!it.sourceValue) return null; // 没选来源的空槽位不落库
+          return {
+            type: 'opinions',
+            heading: it.heading || undefined,
+            source:
+              it.sourceKind === 'tag'
+                ? { kind: 'tag', slug: it.sourceValue }
+                : { kind: 'channel', channelId: it.sourceValue },
+            topN: it.topN,
+            max: it.max,
+          };
+        }
         return { type: 'channel', channelId: it.channelId, note: it.note || undefined };
       })
       .filter((x): x is WikiItem => x !== null);
@@ -198,7 +229,13 @@ export function WikiEditor({
           <li key={i} className="rounded-lg border border-base-300 bg-base-100 p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-widest text-base-content/40">
-                {it.type === 'text' ? t('itemText') : it.type === 'block' ? 'Block' : t('itemChannel')}
+                {it.type === 'text'
+                  ? t('itemText')
+                  : it.type === 'block'
+                    ? 'Block'
+                    : it.type === 'opinions'
+                      ? t('itemOpinions')
+                      : t('itemChannel')}
               </span>
               <span className="flex items-center gap-1">
                 <button type="button" onClick={() => move(i, -1)} className="px-1 text-base-content/40 hover:text-base-content">↑</button>
@@ -214,6 +251,58 @@ export function WikiEditor({
                 rows={3}
                 className={`${inputCls} resize-none`}
               />
+            ) : it.type === 'opinions' ? (
+              /* 评价槽位：编排的是查询描述，不是具体内容 */
+              <div className="space-y-2">
+                <input
+                  value={it.heading}
+                  onChange={(e) => setItemField(i, { heading: e.target.value })}
+                  placeholder={t('opinionsHeadingPlaceholder')}
+                  className={`${inputCls} text-sm`}
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={it.sourceKind}
+                    onChange={(e) => setItemField(i, { sourceKind: e.target.value as 'tag' | 'channel' })}
+                    className="rounded-lg border border-base-300 px-2 py-1.5 text-xs text-base-content"
+                  >
+                    <option value="tag">{t('sourceTag')}</option>
+                    <option value="channel">{t('sourceChannel')}</option>
+                  </select>
+                  <input
+                    value={it.sourceValue}
+                    onChange={(e) => setItemField(i, { sourceValue: e.target.value, label: e.target.value })}
+                    placeholder={
+                      it.sourceKind === 'tag' ? t('sourceTagPlaceholder') : t('sourceChannelPlaceholder')
+                    }
+                    className={`${inputCls} flex-1 text-xs`}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-4 text-xs text-base-content/60">
+                  <label className="flex items-center gap-1.5">
+                    {t('topNLabel')}
+                    <input
+                      type="number"
+                      min={1}
+                      max={10}
+                      value={it.topN}
+                      onChange={(e) => setItemField(i, { topN: Math.max(1, Math.min(10, Number(e.target.value) || 1)) })}
+                      className="w-14 rounded-lg border border-base-300 px-2 py-1 text-xs text-base-content"
+                    />
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    {t('maxLabel')}
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={it.max}
+                      onChange={(e) => setItemField(i, { max: Math.max(1, Math.min(100, Number(e.target.value) || 20)) })}
+                      className="w-16 rounded-lg border border-base-300 px-2 py-1 text-xs text-base-content"
+                    />
+                  </label>
+                </div>
+              </div>
             ) : (
               <div>
                 <p className="mb-1 truncate text-sm text-base-content/80">{it.label}</p>
@@ -234,6 +323,7 @@ export function WikiEditor({
         <button type="button" onClick={addText} className="rounded-full border border-base-300 px-3 py-1.5 text-xs text-base-content/70 hover:border-primary">{t('addText')}</button>
         <button type="button" onClick={() => { setPick('block'); setPickQuery(''); setPickResults([]); }} className="rounded-full border border-base-300 px-3 py-1.5 text-xs text-base-content/70 hover:border-primary">+ Block</button>
         <button type="button" onClick={() => { setPick('channel'); setPickQuery(''); setPickResults([]); }} className="rounded-full border border-base-300 px-3 py-1.5 text-xs text-base-content/70 hover:border-primary">{t('addChannel')}</button>
+        <button type="button" onClick={addOpinions} className="rounded-full border border-base-300 px-3 py-1.5 text-xs text-base-content/70 hover:border-primary">{t('addOpinions')}</button>
       </div>
 
       {pick && (

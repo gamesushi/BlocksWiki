@@ -21,7 +21,7 @@ export function textToContent(text: string): EditorJsOutput {
 export function contentToText(content?: EditorJsOutput | null): string {
   if (!content?.blocks) return '';
   return content.blocks
-    .map((b: any) => stripHtml(String(b.data?.text ?? '')))
+    .map((b: { data?: { text?: unknown } }) => stripHtml(String(b.data?.text ?? '')))
     .filter(Boolean)
     .join('\n\n');
 }
