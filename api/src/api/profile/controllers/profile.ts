@@ -216,6 +216,27 @@ export default {
       }
     }
 
+    // 1b. 退出所有协作频道。私密频道的读权限按 collaboratorNames 判断，
+    //     不清理的话，以后有人注册同名账号就能继承访问权。
+    try {
+      const chans = await strapi.db.query('api::channel.channel').findMany({
+        where: { collaborators: { id: user.id } },
+        select: ['id', 'collaboratorNames'],
+        populate: { collaborators: { select: ['id'] } },
+      });
+      for (const ch of chans as any[]) {
+        await strapi.db.query('api::channel.channel').update({
+          where: { id: ch.id },
+          data: {
+            collaborators: (ch.collaborators ?? []).map((c: any) => c.id).filter((id: number) => id !== user.id),
+            collaboratorNames: ((ch.collaboratorNames ?? []) as string[]).filter((n) => n !== me.username),
+          },
+        });
+      }
+    } catch (err: any) {
+      strapi.log.warn(`[profile] 退出协作频道失败：${err?.message}`);
+    }
+
     // 2. 个人痕迹删干净
     for (const [uid, where] of [
       ['api::reaction.reaction', { userId: user.id }],

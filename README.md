@@ -78,7 +78,7 @@ npm run develop
 
 The admin panel is at <http://localhost:1338/admin>. On first boot, `bootstrap` idempotently:
 - creates the users-permissions roles/actions the app needs,
-- promotes the usernames listed in `BLOCKWIKI_ADMINS` (default: `midori`) to admin,
+- promotes the usernames listed in `BLOCKWIKI_ADMINS` (no default: unset means nobody is promoted) to admin,
 - creates indexes and backfills connection counters.
 
 You can register a normal account from the frontend, or log in with the promoted admin account.
@@ -110,7 +110,7 @@ Backend (`.env`, copied from `.env.example`):
 | `DATABASE_CLIENT`    | `sqlite` (default)                                          |
 | `DATABASE_FILENAME`  | `".tmp/data.db"`                                            |
 | `CORS_ORIGINS`       | Comma-separated frontend origin(s), e.g. `https://blockswiki.yourdomain.com` |
-| `BLOCKWIKI_ADMINS`   | Comma-separated usernames promoted to admin on boot (default `midori`) |
+| `BLOCKWIKI_ADMINS`   | Comma-separated usernames promoted to admin on boot (no default; set it explicitly) |
 
 Frontend (`.env.local`):
 

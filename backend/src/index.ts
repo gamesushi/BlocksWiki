@@ -53,8 +53,11 @@ const GRANTS: Record<string, string[]> = {
   ],
 };
 
-/** 管理员用户名（逗号分隔）；bootstrap 时提升为 isAdmin。演示实例默认 midori。 */
-const ADMIN_USERNAMES = (process.env.BLOCKWIKI_ADMINS ?? 'midori')
+/**
+ * 管理员用户名（逗号分隔）；bootstrap 时提升为 isAdmin。
+ * 不设置就不提升任何人：开放注册下，写死的默认名会被任何人抢注成管理员。
+ */
+const ADMIN_USERNAMES = (process.env.BLOCKWIKI_ADMINS ?? '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);

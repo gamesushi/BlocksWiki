@@ -97,8 +97,11 @@ const GRANTS: Record<string, string[]> = {
 /** 前端地址：重置密码邮件里的链接要落到前端页面，不是落到 Strapi 自己 */
 const FRONTEND_URL = process.env.FRONTEND_URL ?? 'http://localhost:3000';
 
-/** 管理员用户名（逗号分隔）；bootstrap 时提升为 isAdmin。演示实例默认 midori。 */
-const ADMIN_USERNAMES = (process.env.BLOCKWIKI_ADMINS ?? 'midori')
+/**
+ * 管理员用户名（逗号分隔）；bootstrap 时提升为 isAdmin。
+ * 不设置就不提升任何人：开放注册下，写死的默认名会被任何人抢注成管理员。
+ */
+const ADMIN_USERNAMES = (process.env.BLOCKWIKI_ADMINS ?? '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
@@ -277,6 +280,30 @@ export default {
       }
     } catch (err: any) {
       strapi.log.warn(`[bootstrap] 重置密码落地址设置跳过 — ${err?.message}`);
+    }
+
+    // collaboratorNames 以 collaborators 关系为准重建（幂等）。
+    // 私密频道读权限按这个数组判断，残留的旧用户名会被同名新账号继承。
+    try {
+      const chans = await strapi.db.query('api::channel.channel').findMany({
+        select: ['id', 'collaboratorNames'],
+        populate: { collaborators: { select: ['username'] } },
+      });
+      let fixed = 0;
+      for (const ch of chans as any[]) {
+        const want = ((ch.collaborators ?? []) as any[]).map((c) => c.username).sort();
+        const have = [...((ch.collaboratorNames ?? []) as string[])].sort();
+        if (JSON.stringify(want) !== JSON.stringify(have)) {
+          await strapi.db.query('api::channel.channel').update({
+            where: { id: ch.id },
+            data: { collaboratorNames: want },
+          });
+          fixed++;
+        }
+      }
+      if (fixed > 0) strapi.log.info(`[bootstrap] collaboratorNames 校正 ${fixed} 个频道`);
+    } catch (err: any) {
+      strapi.log.warn(`[bootstrap] collaboratorNames 校正跳过 — ${err?.message}`);
     }
 
     // 提升管理员（幂等）
