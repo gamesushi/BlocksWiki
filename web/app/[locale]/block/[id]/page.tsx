@@ -31,6 +31,26 @@ import type { Block, Connection } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 /** 从 Editor.js 内容中提取首张图片 URL（用于产品卡片展示） */
+/**
+ * 导入的单品正文是由属性自动生成的（标题、首图、"分类：…""评分：…"等行），
+ * 和上方的产品卡完全重复。展示时去掉这些重复部分，只留用户自己写的内容。
+ * 只影响展示，不改数据。前缀与 scripts/ingest/ingest.mjs 生成的行一致。
+ */
+const ECHO_PREFIXES = ['系列/品线：', '系列：', '分类：', '评分：', '标签：', '地区：', '参考价：'];
+function stripProductEcho(content: Block['content']): Block['content'] {
+  const blocks = content?.blocks ?? [];
+  const kept = blocks.filter((b, i) => {
+    if (i === 0 && b.type === 'header') return false;
+    if (i <= 1 && b.type === 'image') return false;
+    if (b.type === 'paragraph') {
+      const text = String(b.data?.text ?? '');
+      if (ECHO_PREFIXES.some((p) => text.startsWith(p))) return false;
+    }
+    return true;
+  });
+  return { ...content, blocks: kept };
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Editor.js data 结构不固定
 function extractProductImage(content: { blocks?: Array<{ type: string; data?: Record<string, any> }> } | null | undefined): string | null {
   if (!content?.blocks) return null;
@@ -173,10 +193,13 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
       </div>
 
       {/* 题图 hero：有 coverImageUrl 显示真图，否则按标题自动生成美术字题图 */}
-      <BlockCover
-        block={block}
-        className="mb-8 h-52 w-full rounded-xl shadow-sm"
-      />
+      {/* 单品已在产品卡里展示原图，不再重复一张放大模糊的横幅 */}
+      {!block.productAttrs && (
+        <BlockCover
+          block={block}
+          className="mb-8 h-52 w-full rounded-xl shadow-sm"
+        />
+      )}
 
       {/* 双栏主体 */}
       <div className="mx-auto grid max-w-screen-xl gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -189,7 +212,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               imageUrl={extractProductImage(block.content)}
             />
           )}
-          <RenderBlocks content={block.content} />
+          <RenderBlocks content={block.productAttrs ? stripProductEcho(block.content) : block.content} />
         </article>
 
         {/* ── 右：信息侧栏 ── */}

@@ -11,7 +11,8 @@
     "logout": "Sair",
     "login": "Entrar",
     "signup": "Cadastrar",
-    "settings": "Definições"
+    "settings": "Definições",
+    "beauty": "Beleza"
   },
   "Common": {
     "public": "Público",
@@ -143,7 +144,8 @@
     "resetFailed": "Falha ao repor — peça um novo email.",
     "changePasswordFailed": "Não foi possível alterar — verifique a atual.",
     "wikiConflict": "Alguém acabou de editar esta página. Copie suas alterações, recarregue e salve de novo.",
-    "wikiNoPermission": "Você não tem permissão para fazer esta alteração."
+    "wikiNoPermission": "Você não tem permissão para fazer esta alteração.",
+    "templateInvalid": "Os dados do produto são inválidos. Verifique os campos obrigatórios e o formato."
   },
   "Block": {
     "edit": "Editar",
@@ -519,5 +521,66 @@
     "add_collaborator": "Adicionado como colaborador",
     "comment_on_block": "Comentam o meu Block",
     "like_block": "Gostam do meu Block"
+  },
+  "Browse": {
+    "itemCount": "{count, plural, one {# produto} other {# produtos}}",
+    "sortScore": "Mais bem avaliados",
+    "sortNew": "Mais recentes",
+    "category": "Categoria",
+    "subcategory": "Subcategorias",
+    "all": "Todos",
+    "empty": "Nenhum produto corresponde.",
+    "structuredInfo": "Informações estruturadas",
+    "templateLabel": "Tipo",
+    "templateNone": "Nenhum (Block comum)",
+    "requiredMissing": "Preencha os campos obrigatórios marcados com *.",
+    "filters": "Filtros"
+  },
+  "Template": {
+    "beauty": {
+      "name": "Produto de beleza",
+      "title": "Beleza",
+      "untitled": "Produto sem nome",
+      "reviewCount": "{count, plural, one {# avaliação} other {# avaliações}}",
+      "via": "via {site}",
+      "viewSource": "Ver a fonte",
+      "fields": {
+        "brand": "Marca",
+        "name": "Nome",
+        "line": "Linha",
+        "series": "Série",
+        "categoryPath": "Categoria",
+        "region": "Origem",
+        "price": "Preço",
+        "currency": "Moeda",
+        "volume": "Volume",
+        "skinTypes": "Tipos de pele",
+        "ingredients": "Ingredientes",
+        "tags": "Tags",
+        "productUrl": "Link do produto"
+      },
+      "options": {
+        "region": {
+          "日系": "Japonês",
+          "韩系": "Coreano",
+          "台系": "Taiwanês",
+          "欧美": "Ocidental",
+          "国货": "Chinês",
+          "其他": "Outro"
+        },
+        "skinTypes": {
+          "dry": "Seca",
+          "oily": "Oleosa",
+          "combination": "Mista",
+          "sensitive": "Sensível",
+          "normal": "Normal"
+        }
+      },
+      "hints": {
+        "categoryPath": "ex.: Cuidados / Sérum",
+        "tags": "Separados por vírgulas",
+        "ingredients": "Separados por vírgulas, ex.: niacinamida, ácido hialurônico"
+      }
+    }
   }
 }

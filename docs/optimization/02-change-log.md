@@ -61,3 +61,37 @@
 ### 已知遗留
 - 编辑器把导语和文字块转成纯文本再保存，原有的标题、列表、链接格式会丢失。第 5 步换成真正的 Editor.js 编辑。
 - 第 4 步（分类模板）、第 5 步（插件）未开始。
+
+## 第四轮：分类模板（先做美妆）
+用户决定：数据库全是美妆，先做美妆；菜谱、旅游先把字段定义好，不开放。
+
+### 现状调查
+- 113,282 条单品早已有结构化数据，存在 `blocks.product_attrs`（brand、name、line、series、categoryPath、tags、rating、reviewCount、region、productUrl 等），来自 cosme 导入。
+- 原来的问题：写入时不校验（任何对象都收）；没有编辑入口；没有按分类/品牌/地区浏览；`price` 全空；卡片里有硬编码中文。
+
+### 改动
+| # | 改动 | 文件 |
+|---|---|---|
+| 30 | 模板注册表（唯一事实来源）：`beauty` 启用；`recipe`、`travel` 字段已定义，`enabled: false` | `api/src/utils/templates.ts` |
+| 31 | 美妆新增可编辑字段：币种、容量、适合肤质、成分；评分、心得数、来源等导入字段设为只读，编辑时原样保留 | 同上 |
+| 32 | 按模板校验与清洗：未知键丢弃、必填检查、枚举/数字范围、URL 只收 http(s)、列表去重 | 同上 `sanitizeAttrs` |
+| 33 | blocks 加 `templateKey` 与 4 个派生筛选列（facetCategory/Brand/Region/Score），由 lifecycle 维护 | block schema、lifecycles |
+| 34 | 启动时一次性回填 113,282 行；建 3 个覆盖索引 + 评分索引；所有筛选组合聚合 ≤ 0.12s（单列索引时最慢 0.9s） | `api/src/index.ts` |
+| 35 | 新接口 `GET /templates`、`GET /templates/:key/facets`（子分类、品牌、地区计数，缓存 5 分钟） | `api/src/api/template/` |
+| 36 | **顺带修复**：发布时选的标签一直没挂上（前端传 documentId，后端只收数字）；编辑时标签和自定义题图被后端忽略；自定义题图会被正文首图覆盖 | block controller、lifecycles |
+| 37 | 浏览页 `/browse/beauty`：分类面包屑与子分类、地区、品牌筛选，评分/最新排序；手机上筛选折叠 | `web/app/[locale]/browse/[template]/page.tsx` |
+| 38 | 通用模板表单（发布页、编辑页共用）；发布页支持 `?template=beauty` 预选 | `web/components/template-fields.tsx`、`template-section.tsx`、`publish-form.tsx` |
+| 39 | 产品卡：文案进词典、显示价格（按币种格式化）/容量/肤质/成分；分类、品牌、地区链接到浏览页 | `web/components/product-card.tsx` |
+| 40 | 单品详情页：去掉与产品卡重复的模糊横幅题图，以及导入时自动生成的重复正文（只影响展示） | `web/app/[locale]/block/[id]/page.tsx` |
+| 41 | 网格卡片显示单品名和评分；顶栏加"美妆"入口（手机宽度下隐藏，避免和按钮重叠） | `block-card.tsx`、`site-header.tsx` |
+| 42 | 11 种语言补齐约 46 个键 | `web/messages/*.json`、`web/scripts/add-template-i18n.py` |
+
+### 验证
+- 后端测试 17 项通过：模板列表、各级分面计数、按分类浏览排序、旧格式写入只限管理员、未启用模板被拒、必填、清洗规则、派生列、题图、标签、只读字段保留、非作者不能改。测试数据已删除，测试账号已封禁。
+- `tsc`、ESLint（0 错误）、`next build` 通过；浏览页、单品页、发布页、英文/日文页面实测正常，浏览器控制台无报错。
+- 数据库改动前备份：`api/.tmp/backup_pre_5.68/data_pre_templates.db`。
+
+### 已知遗留
+- 单品是客观词条且锁定，目前只有管理员能改。要让美妆维护者也能改，需要把模板和 Wiki 维护者关联，下一步做。
+- 手机端顶栏没有"美妆"入口。
+- 导入数据没有价格；新字段（价格、肤质、成分）要靠用户补。

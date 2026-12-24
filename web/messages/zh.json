@@ -11,7 +11,8 @@
     "logout": "退出",
     "login": "Log In",
     "signup": "Sign Up",
-    "settings": "设置"
+    "settings": "设置",
+    "beauty": "美妆"
   },
   "Common": {
     "public": "公开",
@@ -143,7 +144,8 @@
     "resetFailed": "重置失败，请重新申请一封重置邮件。",
     "changePasswordFailed": "修改失败，请检查当前密码是否正确。",
     "wikiConflict": "这个页面刚被别人改过。请先复制你的修改，刷新页面后再保存。",
-    "wikiNoPermission": "你没有权限做这个修改。"
+    "wikiNoPermission": "你没有权限做这个修改。",
+    "templateInvalid": "单品信息有误，请检查必填项和格式。"
   },
   "Block": {
     "edit": "编辑",
@@ -519,5 +521,66 @@
     "add_collaborator": "被邀请为协作者",
     "comment_on_block": "有人评论我的 Block",
     "like_block": "有人赞我的 Block"
+  },
+  "Browse": {
+    "itemCount": "{count} 件",
+    "sortScore": "评分最高",
+    "sortNew": "最新",
+    "category": "分类",
+    "subcategory": "子分类",
+    "all": "全部",
+    "empty": "没有符合条件的单品。",
+    "structuredInfo": "结构化信息",
+    "templateLabel": "类型",
+    "templateNone": "无（普通 Block）",
+    "requiredMissing": "请先填好带 * 的必填项。",
+    "filters": "筛选"
+  },
+  "Template": {
+    "beauty": {
+      "name": "美妆单品",
+      "title": "美妆",
+      "untitled": "未命名单品",
+      "reviewCount": "{count} 篇心得",
+      "via": "来自 {site}",
+      "viewSource": "查看原文",
+      "fields": {
+        "brand": "品牌",
+        "name": "名称",
+        "line": "品线",
+        "series": "系列",
+        "categoryPath": "分类",
+        "region": "地区",
+        "price": "价格",
+        "currency": "币种",
+        "volume": "容量",
+        "skinTypes": "适合肤质",
+        "ingredients": "成分",
+        "tags": "标签",
+        "productUrl": "商品链接"
+      },
+      "options": {
+        "region": {
+          "日系": "日系",
+          "韩系": "韩系",
+          "台系": "台系",
+          "欧美": "欧美",
+          "国货": "国货",
+          "其他": "其他"
+        },
+        "skinTypes": {
+          "dry": "干性",
+          "oily": "油性",
+          "combination": "混合性",
+          "sensitive": "敏感肌",
+          "normal": "中性"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：基础保养 / 精华",
+        "tags": "用逗号分隔",
+        "ingredients": "用逗号分隔，如：烟酰胺, 玻尿酸"
+      }
+    }
   }
 }

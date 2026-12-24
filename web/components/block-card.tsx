@@ -37,6 +37,18 @@ export function BlockCard({
         />
       </Link>
 
+      {/* 模板单品（如美妆）：品牌 + 名称 + 评分 */}
+      {block.facetBrand && (
+        <Link href={`/block/${block.documentId}`} className="mt-2 block px-0.5 text-xs leading-snug">
+          <span className="line-clamp-2 text-base-content/80 hover:text-primary">{block.excerpt}</span>
+          {block.facetScore != null && (
+            <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-warning">
+              ★ <span className="tabular-nums">{(block.facetScore * 7).toFixed(1)}</span>
+            </span>
+          )}
+        </Link>
+      )}
+
       {/* 元信息行 */}
       <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
         <span className="min-w-0 flex-1 truncate text-[11px] leading-relaxed text-base-content/45">

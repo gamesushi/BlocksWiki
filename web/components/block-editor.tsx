@@ -16,7 +16,7 @@ import {
 import { useTranslations } from 'next-intl';
 import type EditorJS from '@editorjs/editorjs';
 import { BlockLinkInlineTool, WikiLinkInlineTool } from '@/components/block-link-inline-tool';
-import { createBlock } from '@/app/actions/blocks';
+import { createBlock, type TemplatePayload } from '@/app/actions/blocks';
 import type { EditorJsOutput } from '@/lib/types';
 
 const HOLDER_ID = 'blockwiki-editor';
@@ -42,6 +42,10 @@ interface BlockEditorProps {
   initialCoverUrl?: string;
   /** 创建模式下随 Block 一起写入的标签 documentId 列表 */
   tags?: string[];
+  /** 创建模式下随 Block 一起写入的模板属性（如美妆单品信息） */
+  template?: TemplatePayload;
+  /** 提交前的额外校验（如模板必填项），返回错误文案则中止 */
+  validate?: () => string | null;
 }
 
 /**
@@ -51,7 +55,7 @@ interface BlockEditorProps {
  */
 export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
   function BlockEditor(
-    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl, tags },
+    { onPublished, initialData, onSubmit, submitLabel, embedded = false, initialCoverUrl, tags, template, validate },
     ref,
   ) {
     const editorRef = useRef<EditorJS | null>(null);
@@ -64,6 +68,11 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
 
     const submit = () => {
       setError(null);
+      const invalid = validate?.();
+      if (invalid) {
+        setError(invalid);
+        return;
+      }
       startTransition(async () => {
         const editor = editorRef.current;
         if (!editor) return;
@@ -88,6 +97,7 @@ export const BlockEditor = forwardRef<BlockEditorHandle, BlockEditorProps>(
           undefined,
           coverUrl.trim() || undefined,
           tags,
+          template,
         );
         if (result.ok) {
           await editor.clear();

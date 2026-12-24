@@ -11,7 +11,8 @@
     "logout": "Se déconnecter",
     "login": "Se connecter",
     "signup": "S'inscrire",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "beauty": "Beauté"
   },
   "Common": {
     "public": "Public",
@@ -143,7 +144,8 @@
     "resetFailed": "Échec — redemandez un e-mail de réinitialisation.",
     "changePasswordFailed": "Échec — vérifiez votre mot de passe actuel.",
     "wikiConflict": "Quelqu’un vient de modifier cette page. Copiez vos changements, rechargez, puis enregistrez à nouveau.",
-    "wikiNoPermission": "Vous n’avez pas l’autorisation d’effectuer cette modification."
+    "wikiNoPermission": "Vous n’avez pas l’autorisation d’effectuer cette modification.",
+    "templateInvalid": "Les informations produit sont invalides. Vérifiez les champs obligatoires et les formats."
   },
   "Block": {
     "edit": "Modifier",
@@ -519,5 +521,66 @@
     "add_collaborator": "Ajouté comme collaborateur",
     "comment_on_block": "Commentaire sur mon Block",
     "like_block": "J’aime sur mon Block"
+  },
+  "Browse": {
+    "itemCount": "{count, plural, one {# produit} other {# produits}}",
+    "sortScore": "Mieux notés",
+    "sortNew": "Plus récents",
+    "category": "Catégorie",
+    "subcategory": "Sous-catégories",
+    "all": "Tout",
+    "empty": "Aucun produit ne correspond.",
+    "structuredInfo": "Informations structurées",
+    "templateLabel": "Type",
+    "templateNone": "Aucun (Block simple)",
+    "requiredMissing": "Remplissez les champs obligatoires marqués *.",
+    "filters": "Filtres"
+  },
+  "Template": {
+    "beauty": {
+      "name": "Produit de beauté",
+      "title": "Beauté",
+      "untitled": "Produit sans nom",
+      "reviewCount": "{count, plural, one {# avis} other {# avis}}",
+      "via": "via {site}",
+      "viewSource": "Voir la source",
+      "fields": {
+        "brand": "Marque",
+        "name": "Nom",
+        "line": "Gamme",
+        "series": "Série",
+        "categoryPath": "Catégorie",
+        "region": "Origine",
+        "price": "Prix",
+        "currency": "Devise",
+        "volume": "Contenance",
+        "skinTypes": "Types de peau",
+        "ingredients": "Ingrédients",
+        "tags": "Tags",
+        "productUrl": "Lien produit"
+      },
+      "options": {
+        "region": {
+          "日系": "Japonais",
+          "韩系": "Coréen",
+          "台系": "Taïwanais",
+          "欧美": "Occidental",
+          "国货": "Chinois",
+          "其他": "Autre"
+        },
+        "skinTypes": {
+          "dry": "Sèche",
+          "oily": "Grasse",
+          "combination": "Mixte",
+          "sensitive": "Sensible",
+          "normal": "Normale"
+        }
+      },
+      "hints": {
+        "categoryPath": "ex. Soin / Sérum",
+        "tags": "Séparés par des virgules",
+        "ingredients": "Séparés par des virgules, ex. niacinamide, acide hyaluronique"
+      }
+    }
   }
 }

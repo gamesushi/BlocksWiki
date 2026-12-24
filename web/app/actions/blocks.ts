@@ -9,6 +9,9 @@ import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
 import type { Block, EditorJsOutput } from '@/lib/types';
 
+/** 结构化模板属性（如美妆单品）。字段由后端按模板校验。 */
+export type TemplatePayload = { key: string; attrs: Record<string, unknown> };
+
 export type CreateBlockResult =
   | { ok: true; block: Block }
   | { ok: false; error: string };
@@ -17,7 +20,8 @@ export async function updateBlock(
   documentId: string,
   content: EditorJsOutput,
   coverImageUrl?: string,
-  tags?: string[]
+  tags?: string[],
+  template?: TemplatePayload
 ): Promise<{ ok: boolean; error?: string; documentId?: string }> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -35,6 +39,7 @@ export async function updateBlock(
           ...(coverImageUrl !== undefined ? { coverImageUrl } : {}),
           // tags 始终透传（含空数组 = 清空），由编辑表单负责当前选择
           ...(tags !== undefined ? { tags } : {}),
+          ...(template ? { templateKey: template.key, productAttrs: template.attrs } : {}),
         },
       },
     });
@@ -45,6 +50,7 @@ export async function updateBlock(
     if (err instanceof StrapiError) {
       if (err.status === 401) return { ok: false, error: t('loginRequired') };
       if (err.status === 403) return { ok: false, error: t('onlyOwnBlockEdit') };
+      if (err.status === 400 && template) return { ok: false, error: t('templateInvalid') };
     }
     return { ok: false, error: t('saveFailed') };
   }
@@ -96,7 +102,8 @@ export async function createBlock(
   blockType: Block['blockType'] = 'text',
   sourceUrl?: string,
   coverImageUrl?: string,
-  tags?: string[]
+  tags?: string[],
+  template?: TemplatePayload
 ): Promise<CreateBlockResult> {
   const t = await getTranslations('Errors');
   if (!content?.blocks?.length) {
@@ -114,6 +121,7 @@ export async function createBlock(
           ...(sourceUrl ? { sourceUrl } : {}),
           ...(coverImageUrl ? { coverImageUrl } : {}),
           ...(tags && tags.length ? { tags } : {}),
+          ...(template ? { templateKey: template.key, productAttrs: template.attrs } : {}),
         },
       },
     });
@@ -124,7 +132,9 @@ export async function createBlock(
     const message =
       err instanceof StrapiError && err.status === 401
         ? t('loginRequiredPublish')
-        : t('publishFailed');
+        : err instanceof StrapiError && err.status === 400 && template
+          ? t('templateInvalid')
+          : t('publishFailed');
     return { ok: false, error: message };
   }
 }

@@ -11,7 +11,8 @@
     "logout": "ログアウト",
     "login": "ログイン",
     "signup": "登録",
-    "settings": "設定"
+    "settings": "設定",
+    "beauty": "コスメ"
   },
   "Common": {
     "public": "公開",
@@ -143,7 +144,8 @@
     "resetFailed": "再設定に失敗しました。もう一度メールを申請してください。",
     "changePasswordFailed": "変更できませんでした。現在のパスワードをご確認ください。",
     "wikiConflict": "このページは他の人が先に編集しました。変更内容をコピーし、再読み込みしてから保存してください。",
-    "wikiNoPermission": "この変更を行う権限がありません。"
+    "wikiNoPermission": "この変更を行う権限がありません。",
+    "templateInvalid": "商品情報に誤りがあります。必須項目と形式を確認してください。"
   },
   "Block": {
     "edit": "編集",
@@ -519,5 +521,66 @@
     "add_collaborator": "コラボレーターに追加されたとき",
     "comment_on_block": "自分の Block にコメントされたとき",
     "like_block": "自分の Block にいいねされたとき"
+  },
+  "Browse": {
+    "itemCount": "{count} 件",
+    "sortScore": "評価が高い順",
+    "sortNew": "新着順",
+    "category": "カテゴリ",
+    "subcategory": "サブカテゴリ",
+    "all": "すべて",
+    "empty": "条件に合う商品はありません。",
+    "structuredInfo": "構造化情報",
+    "templateLabel": "種類",
+    "templateNone": "なし（通常の Block）",
+    "requiredMissing": "* の付いた必須項目を入力してください。",
+    "filters": "絞り込み"
+  },
+  "Template": {
+    "beauty": {
+      "name": "コスメ商品",
+      "title": "コスメ",
+      "untitled": "名称未設定の商品",
+      "reviewCount": "クチコミ {count} 件",
+      "via": "{site} より",
+      "viewSource": "元のページを見る",
+      "fields": {
+        "brand": "ブランド",
+        "name": "商品名",
+        "line": "ライン",
+        "series": "シリーズ",
+        "categoryPath": "カテゴリ",
+        "region": "地域",
+        "price": "価格",
+        "currency": "通貨",
+        "volume": "容量",
+        "skinTypes": "肌質",
+        "ingredients": "成分",
+        "tags": "タグ",
+        "productUrl": "商品リンク"
+      },
+      "options": {
+        "region": {
+          "日系": "日本",
+          "韩系": "韓国",
+          "台系": "台湾",
+          "欧美": "欧米",
+          "国货": "中国",
+          "其他": "その他"
+        },
+        "skinTypes": {
+          "dry": "乾燥肌",
+          "oily": "脂性肌",
+          "combination": "混合肌",
+          "sensitive": "敏感肌",
+          "normal": "普通肌"
+        }
+      },
+      "hints": {
+        "categoryPath": "例：基礎スキンケア / 美容液",
+        "tags": "カンマ区切り",
+        "ingredients": "カンマ区切り（例：ナイアシンアミド, ヒアルロン酸）"
+      }
+    }
   }
 }

@@ -11,7 +11,8 @@
     "logout": "Esci",
     "login": "Accedi",
     "signup": "Registrati",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "beauty": "Beauty"
   },
   "Common": {
     "public": "Pubblico",
@@ -143,7 +144,8 @@
     "resetFailed": "Reimpostazione non riuscita — richiedi una nuova email.",
     "changePasswordFailed": "Modifica non riuscita — controlla la password attuale.",
     "wikiConflict": "Qualcuno ha appena modificato questa pagina. Copia le tue modifiche, ricarica e salva di nuovo.",
-    "wikiNoPermission": "Non hai il permesso di fare questa modifica."
+    "wikiNoPermission": "Non hai il permesso di fare questa modifica.",
+    "templateInvalid": "I dati del prodotto non sono validi. Controlla i campi obbligatori e il formato."
   },
   "Block": {
     "edit": "Modifica",
@@ -519,5 +521,66 @@
     "add_collaborator": "Aggiunto come collaboratore",
     "comment_on_block": "Commenti al mio Block",
     "like_block": "Mi piace al mio Block"
+  },
+  "Browse": {
+    "itemCount": "{count, plural, one {# prodotto} other {# prodotti}}",
+    "sortScore": "Più votati",
+    "sortNew": "Più recenti",
+    "category": "Categoria",
+    "subcategory": "Sottocategorie",
+    "all": "Tutti",
+    "empty": "Nessun prodotto corrisponde.",
+    "structuredInfo": "Informazioni strutturate",
+    "templateLabel": "Tipo",
+    "templateNone": "Nessuno (Block normale)",
+    "requiredMissing": "Compila i campi obbligatori contrassegnati da *.",
+    "filters": "Filtri"
+  },
+  "Template": {
+    "beauty": {
+      "name": "Prodotto beauty",
+      "title": "Beauty",
+      "untitled": "Prodotto senza nome",
+      "reviewCount": "{count, plural, one {# recensione} other {# recensioni}}",
+      "via": "via {site}",
+      "viewSource": "Vedi la fonte",
+      "fields": {
+        "brand": "Marca",
+        "name": "Nome",
+        "line": "Linea",
+        "series": "Serie",
+        "categoryPath": "Categoria",
+        "region": "Origine",
+        "price": "Prezzo",
+        "currency": "Valuta",
+        "volume": "Formato",
+        "skinTypes": "Tipi di pelle",
+        "ingredients": "Ingredienti",
+        "tags": "Tag",
+        "productUrl": "Link al prodotto"
+      },
+      "options": {
+        "region": {
+          "日系": "Giapponese",
+          "韩系": "Coreano",
+          "台系": "Taiwanese",
+          "欧美": "Occidentale",
+          "国货": "Cinese",
+          "其他": "Altro"
+        },
+        "skinTypes": {
+          "dry": "Secca",
+          "oily": "Grassa",
+          "combination": "Mista",
+          "sensitive": "Sensibile",
+          "normal": "Normale"
+        }
+      },
+      "hints": {
+        "categoryPath": "es. Cura della pelle / Siero",
+        "tags": "Separati da virgole",
+        "ingredients": "Separati da virgole, es. niacinamide, acido ialuronico"
+      }
+    }
   }
 }

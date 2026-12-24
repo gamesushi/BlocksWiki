@@ -23,7 +23,29 @@ export type UserSummary = {
   bio?: string | null;
 };
 
-/** 产品结构化属性（cosme 等来源 ingest 产物） */
+/** 分类模板字段定义（与 api/src/utils/templates.ts 一致，由 GET /templates 下发） */
+export type TemplateFieldType = 'text' | 'longtext' | 'number' | 'enum' | 'multi' | 'tags' | 'path' | 'url';
+export type TemplateField = {
+  key: string;
+  type: TemplateFieldType;
+  required?: boolean;
+  max?: number;
+  min?: number;
+  options?: string[];
+  readonly?: boolean;
+  facet?: 'category' | 'brand' | 'region';
+};
+export type TemplateDef = { key: string; titleFields: string[]; fields: TemplateField[] };
+
+export type TemplateFacets = {
+  category: string | null;
+  total: number;
+  children: { name: string; path: string; count: number }[];
+  brands: { name: string; count: number }[];
+  regions: { name: string; count: number }[];
+};
+
+/** 美妆单品属性。新字段（价格币种、容量、肤质、成分）由用户编辑；评分等来自导入数据，只读。 */
 export type ProductAttrs = {
   brand: string | null;
   line: string | null;
@@ -40,6 +62,10 @@ export type ProductAttrs = {
   price: number | string | null;
   sourceSite: string;
   productUrl: string | null;
+  currency?: string | null;
+  volume?: string | null;
+  skinTypes?: string[];
+  ingredients?: string[];
   reviews: Array<{ rating?: number; text: string; author?: string; date?: string }>;
 };
 
@@ -51,6 +77,11 @@ export type Block = StrapiDoc<{
   description?: string | null;
   sourceUrl?: string | null;
   productAttrs?: ProductAttrs | null;
+  /** 分类模板 key（beauty 等）；为空是普通 Block */
+  templateKey?: string | null;
+  /** 派生筛选列（浏览页网格用来显示品牌和评分） */
+  facetBrand?: string | null;
+  facetScore?: number | null;
   connectionCount: number;
   commentCount: number;
   /** 点赞数 / 收藏数（由 /reactions/toggle 维护，bootstrap 以 reaction 行为准回填） */

@@ -7,7 +7,8 @@ import { useTranslations } from 'next-intl';
 import { BlockEditor, type BlockEditorHandle } from '@/components/block-editor';
 import { TagInput } from '@/components/tag-input';
 import { updateBlock } from '@/app/actions/blocks';
-import type { EditorJsOutput } from '@/lib/types';
+import { TemplateSection, useTemplateValidator, type TemplateState } from '@/components/template-section';
+import type { EditorJsOutput, TemplateDef } from '@/lib/types';
 import type { TagSuggestion } from '@/app/actions/tags';
 
 export function EditBlockForm({
@@ -16,17 +17,25 @@ export function EditBlockForm({
   initialDescription = '',
   initialCoverUrl = '',
   initialTags = [],
+  templates = [],
+  initialTemplateKey = null,
+  initialAttrs = null,
 }: {
   documentId: string;
   initialData: EditorJsOutput;
   initialDescription?: string;
   initialCoverUrl?: string;
   initialTags?: TagSuggestion[];
+  templates?: TemplateDef[];
+  initialTemplateKey?: string | null;
+  initialAttrs?: Record<string, unknown> | null;
 }) {
   const router = useRouter();
   const editorRef = useRef<BlockEditorHandle>(null);
   const [coverUrl, setCoverUrl] = useState<string>(initialCoverUrl);
   const [tags, setTags] = useState<string[]>(initialTags.map((t) => t.documentId));
+  const [tpl, setTpl] = useState<TemplateState>({ key: initialTemplateKey, attrs: initialAttrs ?? {} });
+  const validate = useTemplateValidator(templates, tpl);
   const t = useTranslations('Form');
   const tBlock = useTranslations('Block');
   const tTag = useTranslations('Tag');
@@ -48,7 +57,7 @@ export function EditBlockForm({
         }}
       >
         {/* 题图 + 描述区 */}
-        <div className="shrink-0 space-y-3 border-b border-base-300 px-6 pb-3 pt-5">
+        <div className="max-h-[45%] shrink-0 space-y-3 overflow-y-auto border-b border-base-300 px-6 pb-3 pt-5">
           <div>
             <label className="mb-1 block text-xs font-medium text-base-content/60">
               {tBlock('coverUrlLabel')}
@@ -73,6 +82,7 @@ export function EditBlockForm({
             </label>
             <TagInput value={tags} onChange={setTags} initialTags={initialTags} />
           </div>
+          <TemplateSection templates={templates} value={tpl} onChange={setTpl} locked={!!initialTemplateKey} />
         </div>
 
         {/* Editor.js 编辑器主体 */}
@@ -83,8 +93,15 @@ export function EditBlockForm({
             initialData={initialData}
             initialCoverUrl={initialCoverUrl}
             submitLabel={t('saveChanges')}
+            validate={validate}
             onSubmit={(output: EditorJsOutput) =>
-              updateBlock(documentId, output, coverUrl.trim(), tags)
+              updateBlock(
+                documentId,
+                output,
+                coverUrl.trim(),
+                tags,
+                tpl.key ? { key: tpl.key, attrs: tpl.attrs } : undefined
+              )
             }
             onPublished={() => router.push(`/block/${documentId}`)}
           />

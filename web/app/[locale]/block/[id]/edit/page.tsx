@@ -6,6 +6,7 @@ import { notFound, redirect } from 'next/navigation';
 import { getSession } from '@/app/actions/auth';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
 import { EditBlockForm } from '@/components/edit-block-form';
+import { getTemplates } from '@/app/actions/templates';
 import type { Block } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +26,7 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
     notFound();
   }
 
-  const session = await getSession();
+  const [session, templates] = await Promise.all([getSession(), getTemplates()]);
   if (!session || session.me.username !== block.creatorName) {
     redirect(`/block/${id}`);
   }
@@ -37,6 +38,9 @@ export default async function EditBlockPage({ params }: { params: Promise<{ id: 
       initialDescription={block.description ?? ''}
       initialCoverUrl={block.coverImageUrl ?? ''}
       initialTags={block.tags ?? []}
+      templates={templates}
+      initialTemplateKey={block.templateKey ?? null}
+      initialAttrs={(block.productAttrs as Record<string, unknown> | null) ?? null}
     />
   );
 }

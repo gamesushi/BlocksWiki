@@ -11,7 +11,8 @@
     "logout": "Log Out",
     "login": "Log In",
     "signup": "Sign Up",
-    "settings": "Settings"
+    "settings": "Settings",
+    "beauty": "Beauty"
   },
   "Common": {
     "public": "Public",
@@ -143,7 +144,8 @@
     "resetFailed": "Reset failed — request a new reset email.",
     "changePasswordFailed": "Couldn’t change password — check your current one.",
     "wikiConflict": "Someone else just edited this page. Copy your changes, reload, then save again.",
-    "wikiNoPermission": "You don’t have permission to make this change."
+    "wikiNoPermission": "You don’t have permission to make this change.",
+    "templateInvalid": "Product details are invalid. Check the required fields and formats."
   },
   "Block": {
     "edit": "Edit",
@@ -519,5 +521,66 @@
     "add_collaborator": "Added as a collaborator",
     "comment_on_block": "Someone comments on my Block",
     "like_block": "Someone likes my Block"
+  },
+  "Browse": {
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "sortScore": "Top rated",
+    "sortNew": "Newest",
+    "category": "Category",
+    "subcategory": "Subcategories",
+    "all": "All",
+    "empty": "No products match these filters.",
+    "structuredInfo": "Structured details",
+    "templateLabel": "Type",
+    "templateNone": "None (plain Block)",
+    "requiredMissing": "Fill in the required fields marked *.",
+    "filters": "Filters"
+  },
+  "Template": {
+    "beauty": {
+      "name": "Beauty product",
+      "title": "Beauty",
+      "untitled": "Untitled product",
+      "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+      "via": "via {site}",
+      "viewSource": "View source",
+      "fields": {
+        "brand": "Brand",
+        "name": "Name",
+        "line": "Line",
+        "series": "Series",
+        "categoryPath": "Category",
+        "region": "Region",
+        "price": "Price",
+        "currency": "Currency",
+        "volume": "Size",
+        "skinTypes": "Skin types",
+        "ingredients": "Ingredients",
+        "tags": "Tags",
+        "productUrl": "Product link"
+      },
+      "options": {
+        "region": {
+          "日系": "Japanese",
+          "韩系": "Korean",
+          "台系": "Taiwanese",
+          "欧美": "Western",
+          "国货": "Chinese",
+          "其他": "Other"
+        },
+        "skinTypes": {
+          "dry": "Dry",
+          "oily": "Oily",
+          "combination": "Combination",
+          "sensitive": "Sensitive",
+          "normal": "Normal"
+        }
+      },
+      "hints": {
+        "categoryPath": "e.g. Skincare / Serum",
+        "tags": "Comma-separated",
+        "ingredients": "Comma-separated, e.g. niacinamide, hyaluronic acid"
+      }
+    }
   }
 }

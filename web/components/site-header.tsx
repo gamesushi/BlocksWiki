@@ -27,6 +27,9 @@ export async function SiteHeader() {
           >
             BlocksWiki
           </Link>
+          <Link href="/browse/beauty" className="btn btn-ghost btn-sm hidden font-normal text-base-content/70 hover:text-primary sm:inline-flex">
+            {t('beauty')}
+          </Link>
         </div>
 
         {/* 右侧 */}

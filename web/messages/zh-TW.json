@@ -11,7 +11,8 @@
     "logout": "退出",
     "login": "Log In",
     "signup": "Sign Up",
-    "settings": "設定"
+    "settings": "設定",
+    "beauty": "美妝"
   },
   "Common": {
     "public": "公開",
@@ -143,7 +144,8 @@
     "resetFailed": "重設失敗，請重新申請重設信件。",
     "changePasswordFailed": "修改失敗，請檢查目前密碼是否正確。",
     "wikiConflict": "這個頁面剛被別人改過。請先複製你的修改，重新整理後再儲存。",
-    "wikiNoPermission": "你沒有權限做這個修改。"
+    "wikiNoPermission": "你沒有權限做這個修改。",
+    "templateInvalid": "單品資訊有誤，請檢查必填項目與格式。"
   },
   "Block": {
     "edit": "編輯",
@@ -519,5 +521,66 @@
     "add_collaborator": "被邀請為協作者",
     "comment_on_block": "有人評論我的 Block",
     "like_block": "有人讚我的 Block"
+  },
+  "Browse": {
+    "itemCount": "{count} 件",
+    "sortScore": "評分最高",
+    "sortNew": "最新",
+    "category": "分類",
+    "subcategory": "子分類",
+    "all": "全部",
+    "empty": "沒有符合條件的單品。",
+    "structuredInfo": "結構化資訊",
+    "templateLabel": "類型",
+    "templateNone": "無（一般 Block）",
+    "requiredMissing": "請先填好標 * 的必填項目。",
+    "filters": "篩選"
+  },
+  "Template": {
+    "beauty": {
+      "name": "美妝單品",
+      "title": "美妝",
+      "untitled": "未命名單品",
+      "reviewCount": "{count} 篇心得",
+      "via": "來自 {site}",
+      "viewSource": "查看原文",
+      "fields": {
+        "brand": "品牌",
+        "name": "名稱",
+        "line": "品線",
+        "series": "系列",
+        "categoryPath": "分類",
+        "region": "地區",
+        "price": "價格",
+        "currency": "幣別",
+        "volume": "容量",
+        "skinTypes": "適合膚質",
+        "ingredients": "成分",
+        "tags": "標籤",
+        "productUrl": "商品連結"
+      },
+      "options": {
+        "region": {
+          "日系": "日系",
+          "韩系": "韓系",
+          "台系": "台系",
+          "欧美": "歐美",
+          "国货": "中國品牌",
+          "其他": "其他"
+        },
+        "skinTypes": {
+          "dry": "乾性",
+          "oily": "油性",
+          "combination": "混合性",
+          "sensitive": "敏感肌",
+          "normal": "中性"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：基礎保養 / 精華",
+        "tags": "以逗號分隔",
+        "ingredients": "以逗號分隔，如：菸鹼醯胺, 玻尿酸"
+      }
+    }
   }
 }
