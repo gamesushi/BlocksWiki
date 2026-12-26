@@ -1524,5 +1524,476 @@
     ],
     "productUrl": "https://www.tower28beauty.com/products/beachplease-luminous-tinted-balm-blush",
     "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Hyaluronic Acid Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "透明质酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/hyaluronic-acid-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Tranexamic Acid Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "传明酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/tranexamic-acid-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Beta Hydroxy Acid (BHA) Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "水杨酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/beta-hydroxy-acid-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Polyglutamic Acid Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "聚谷氨酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/polyglutamic-acid-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Succinic Acid Acne Treatment",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "琥珀酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/succinic-acid",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Peptide Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "多肽"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/peptide-moisturizer",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Vitamin B, C and E Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "维生素 B",
+      "维生素 C",
+      "维生素 E"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/vitamin-b-c-e-moisturizer",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Glycolic Acid Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "甘醇酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/glycolic-acid-toner",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "PHA Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "聚羟基酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/pha-toner",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Salicylic Acid Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "水杨酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/salicylic-acid-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Fulvic Acid Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "富里酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/fulvic-acid-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Glycerin Gentle Purifying Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "180 mL",
+    "ingredients": [
+      "甘油"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/glycerin-gentle-purifying-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Ectoin Hydro-Barrier Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "依克多因"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/ectoin-hydro-barrier-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Tripeptide Plumping Lip Balm",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "10 mL",
+    "ingredients": [
+      "三肽"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/tripeptide-plumping-lip-balm",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "10% Azelaic Acid Serum for Redness Relief",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "壬二酸"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/redness-relief-solution",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Starter Retinol Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "视黄醇"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/starter-retinol",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Salicylic Acid Daily Gentle Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 / 50 mL",
+    "ingredients": [
+      "水杨酸"
+    ],
+    "productUrl": "https://www.cosrx.com/products/salicylic-acid-daily-gentle-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Advanced Snail 96 Mucin Power Essence",
+    "categoryPath": [
+      "护肤",
+      "精华水"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "蜗牛黏液"
+    ],
+    "productUrl": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence-new-original",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Alpha-Arbutin 2 Discoloration Care Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "1.69 fl oz",
+    "ingredients": [
+      "熊果苷"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-alpha-arbutin-2-discoloration-care-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Vitamin C 23 Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "20 mL",
+    "ingredients": [
+      "维生素 C"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-vitamin-c-23-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "BHA Blackhead Power Liquid",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "BHA"
+    ],
+    "productUrl": "https://www.cosrx.com/products/bha-blackhead-power-liquid",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Refresh ABC Daily Toner (AHA BHA Vitamin C)",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "280 / 150 / 50 mL",
+    "ingredients": [
+      "AHA",
+      "BHA",
+      "维生素 C"
+    ],
+    "productUrl": "https://www.cosrx.com/products/refresh-abc-daily-toner-aha-bha-vitamin-c",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Hydrium Triple Hyaluronic Moisturizing Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "透明质酸"
+    ],
+    "productUrl": "https://www.cosrx.com/products/triple-hyaluronic-moisturizing-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Advanced Snail Radiance Dual Essence",
+    "categoryPath": [
+      "护肤",
+      "精华水"
+    ],
+    "volume": "80 mL",
+    "ingredients": [
+      "蜗牛黏液"
+    ],
+    "productUrl": "https://www.cosrx.com/products/advanced-snail-radiance-dual-essence",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Advanced Snail Peptide Eye Cream",
+    "categoryPath": [
+      "眼部护理",
+      "眼霜"
+    ],
+    "volume": "25 mL",
+    "ingredients": [
+      "多肽",
+      "蜗牛黏液"
+    ],
+    "productUrl": "https://www.cosrx.com/products/advanced-snail-peptide-eye-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Hydrium Triple Hyaluronic Moisture Ampoule",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "40 mL",
+    "ingredients": [
+      "透明质酸"
+    ],
+    "productUrl": "https://www.cosrx.com/products/hydrium-triple-hyaluronic-moisture-ampoule",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Hydrium Green Tea Aqua Soothing Gel Cream",
+    "categoryPath": [
+      "保湿",
+      "凝胶"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "绿茶"
+    ],
+    "productUrl": "https://www.cosrx.com/products/hydrium-green-tea-aqua-soothing-gel-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Galactomyces 95 Tone Balancing Essence",
+    "categoryPath": [
+      "护肤",
+      "精华水"
+    ],
+    "volume": "3.38 fl oz",
+    "ingredients": [
+      "酵母发酵产物"
+    ],
+    "productUrl": "https://www.cosrx.com/products/galactomyces-95-tone-balancing-essence",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The AHA 2 BHA 2 Blemish Treatment Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "50 g",
+    "ingredients": [
+      "AHA",
+      "BHA"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-aha-2-bha-2-blemish-treatment-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Plant Ceramide Rich Moisture Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "1.7 oz",
+    "ingredients": [
+      "神经酰胺"
+    ],
+    "productUrl": "https://naturium.com/products/plant-ceramide-rich-moisture-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Calming Barrier Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "绿茶",
+      "泛醇"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/calming-barrier-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Revive Firming Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "60 mL",
+    "ingredients": [
+      "视黄醇",
+      "人参"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/revive-firming-moisturizer",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Glow Deep Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "熊果苷",
+      "大米"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
+    "checkedOn": "2026-12-27"
   }
 ]

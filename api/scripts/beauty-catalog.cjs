@@ -1,6 +1,7 @@
 // Offline editorial data. Release 1 is the original 12 products and three topics.
 const products = require('./beauty.json');
 const v1Size = 12;
+const v2Size = 100;
 const hosts = {
   'Beauty of Joseon': 'beautyofjoseon.com',
   'The Ordinary': 'theordinary.com',
@@ -65,4 +66,4 @@ function validateCatalogue(list) {
   }
 }
 
-module.exports = { products, v1Size, topics, validateCatalogue };
+module.exports = { products, v1Size, v2Size, topics, validateCatalogue };
