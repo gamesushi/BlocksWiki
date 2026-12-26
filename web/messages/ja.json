@@ -12,9 +12,7 @@
     "login": "ログイン",
     "signup": "登録",
     "settings": "設定",
-    "beauty": "コスメ",
-    "food": "グルメ",
-    "travel": "旅行"
+    "beauty": "コスメ"
   },
   "Common": {
     "public": "公開",
@@ -39,7 +37,7 @@
     "saving": "保存中…",
     "deleting": "削除中…",
     "backHome": "← BlocksWiki",
-    "tagline": "ブロックベースのライフWiki",
+    "tagline": "コスメ図鑑",
     "createdOn": "作成日",
     "updatedOn": "更新日",
     "newChannelPlaceholder": "新しいチャンネル名…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "共同編集者を削除"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — あなた専用の知識ネットワーク"
+    "title": "BlocksWiki · コスメ図鑑",
+    "description": "コスメ図鑑 · みんなの感想"
   },
   "Errors": {
     "loginRequiredFields": "ユーザー名とパスワードを入力してください。",
@@ -156,7 +154,7 @@
     "confirmDelete": "削除しますか？",
     "publishedOn": "公開日",
     "connectedBy": "{name} が接続",
-    "editorPlaceholder": "暮らしのメモを書き留めよう…",
+    "editorPlaceholder": "コスメの使用感をシェア…",
     "descPlaceholder": "このブロックの説明を追加…",
     "editDesc": "説明を編集",
     "addDesc": "+ 説明を追加",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, number} 件",
-    "sortScore": "評価が高い順",
     "sortNew": "新着順",
     "category": "カテゴリ",
     "subcategory": "サブカテゴリ",
@@ -572,9 +569,7 @@
       "name": "コスメ商品",
       "title": "コスメ",
       "untitled": "名称未設定の商品",
-      "reviewCount": "クチコミ {count} 件",
-      "via": "{site} より",
-      "viewSource": "元のページを見る",
+      "viewSource": "出典を見る",
       "fields": {
         "brand": "ブランド",
         "name": "商品名",
@@ -586,9 +581,9 @@
         "currency": "通貨",
         "volume": "容量",
         "skinTypes": "肌質",
-        "ingredients": "成分",
+        "ingredients": "主な成分",
         "tags": "タグ",
-        "productUrl": "商品リンク"
+        "productUrl": "ブランド公式の商品ページURL"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "カンマ区切り",
         "ingredients": "カンマ区切り（例：ナイアシンアミド, ヒアルロン酸）"
       },
-      "scaleHint": "7 点満点（cosme より）",
-      "openLink": "リンクを開く"
+      "openLink": "リンクを開く",
+      "checkedOn": "確認日 {date}"
     },
     "recipe": {
       "name": "レシピ",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "買う前に、",
-    "heroTitleLine2": "使った人の声を",
-    "heroSubtitle": "{count, number} 件の商品の評価・成分・クチコミを、みんなで更新しています。",
-    "browseCta": "コスメを見る",
-    "joinCta": "参加して書く",
-    "categories": "コスメのカテゴリ",
-    "allBeauty": "すべてのコスメ",
-    "portalTitle": "暮らしのことは、使った人に聞こう",
-    "portalSubtitle": "コスメ、グルメ、旅行。モノも料理も場所も、誰かが試して書き残しています。",
-    "boards": "ボード"
-  },
   "Section": {
     "pick": "ボード",
     "categories": "カテゴリ",
@@ -706,45 +689,15 @@
     "count": "{count, number} 件",
     "beauty": {
       "name": "コスメ",
-      "tagline": "評価・成分・クチコミ",
-      "heroLine1": "買う前に、",
-      "heroLine2": "使った人の声を",
-      "subtitle": "{count, number} 件の商品の評価・成分・クチコミを、みんなで更新しています。",
+      "subtitle": "{count, number} 点のコスメの容量・主な成分・出典を調べられます。",
       "browseCta": "コスメを見る",
       "writeCta": "商品を追加",
       "writeNoteCta": "コスメの感想を書く",
-      "featured": "評価が高い順",
+      "featured": "新着アイテム",
       "notes": "みんなの感想",
       "emptyFeatured": "まだ商品がありません。",
-      "emptyNotes": "コスメの感想はまだありません。最初の一件を書きましょう。"
-    },
-    "food": {
-      "name": "グルメ",
-      "tagline": "レシピ・作り方・お店",
-      "heroLine1": "今日は何を食べよう、",
-      "heroLine2": "みんなの作り方とお店",
-      "subtitle": "材料・分量・手順がわかる {count, number} 件のレシピ。誰でも追記できます。",
-      "browseCta": "レシピを見る",
-      "writeCta": "レシピを書く",
-      "writeNoteCta": "グルメの感想を書く",
-      "featured": "新着レシピ",
-      "notes": "みんなの感想",
-      "emptyFeatured": "まだレシピがありません。得意な一品を、材料と手順と一緒に書いてみましょう。",
-      "emptyNotes": "グルメの感想はまだありません。最初の一件を書きましょう。"
-    },
-    "travel": {
-      "name": "旅行",
-      "tagline": "観光地・宿・ルート",
-      "heroLine1": "出かける前に、",
-      "heroLine2": "行った人の声を",
-      "subtitle": "営業時間・料金・行き方をまとめた {count, number} か所。行った人が随時更新します。",
-      "browseCta": "場所を見る",
-      "writeCta": "場所を追加",
-      "writeNoteCta": "旅行の感想を書く",
-      "featured": "新着の場所",
-      "notes": "みんなの感想",
-      "emptyFeatured": "まだ場所がありません。行ったことのある場所を、営業時間や行き方と一緒に追加しましょう。",
-      "emptyNotes": "旅行の感想はまだありません。最初の一件を書きましょう。"
+      "emptyNotes": "コスメの感想はまだありません。最初の一件を書きましょう。",
+      "headline": "コスメ図鑑"
     }
   }
 }

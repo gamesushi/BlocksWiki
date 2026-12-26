@@ -46,7 +46,7 @@ export default async function BrowseTemplatePage({
     brand: sp.brand?.trim() || undefined,
     region: sp.region?.trim() || undefined,
   };
-  const sort: BrowseSort = sp.sort === 'new' ? 'new' : 'score';
+  const sort: BrowseSort = sp.sort === 'new' ? 'new' : 'brand';
   const cur: Search = { ...filters, sort: sort === 'new' ? 'new' : undefined };
 
   const [session, facets, first] = await Promise.all([
@@ -144,8 +144,8 @@ export default async function BrowseTemplatePage({
         <h1 className="bw-heading text-3xl leading-tight text-base-content sm:text-4xl">{title}</h1>
         <span className="bw-meta pb-1 text-sm text-base-content/50">{t('itemCount', { count: first.total })}</span>
         <div className="ml-auto flex gap-1.5">
-          <Link href={hrefWith(key, cur, { sort: undefined })} className="bw-badge py-1 text-xs" aria-current={sort === 'score' ? 'true' : undefined}>
-            {t('sortScore')}
+          <Link href={hrefWith(key, cur, { sort: undefined })} className="bw-badge py-1 text-xs" aria-current={sort === 'brand' ? 'true' : undefined}>
+            {tt('fields.brand')}
           </Link>
           <Link href={hrefWith(key, cur, { sort: 'new' })} className="bw-badge py-1 text-xs" aria-current={sort === 'new' ? 'true' : undefined}>
             {t('sortNew')}

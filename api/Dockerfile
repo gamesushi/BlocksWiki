@@ -26,9 +26,11 @@ RUN apt-get update \
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --include=optional
 COPY --from=build /opt/app/dist ./dist
+COPY tsconfig.json ./
 COPY config ./config
 COPY public ./public
 COPY src ./src
+COPY scripts ./scripts
 EXPOSE 1338
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["node", "./dist/server.js"]
+CMD ["npm", "start"]

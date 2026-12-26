@@ -12,9 +12,7 @@
     "login": "Log In",
     "signup": "Sign Up",
     "settings": "Settings",
-    "beauty": "Beauty",
-    "food": "Food",
-    "travel": "Travel"
+    "beauty": "Beauty"
   },
   "Common": {
     "public": "Public",
@@ -39,7 +37,7 @@
     "saving": "Saving…",
     "deleting": "Deleting…",
     "backHome": "← BlocksWiki",
-    "tagline": "A Block-based life Wiki",
+    "tagline": "Beauty product guide",
     "createdOn": "Created",
     "updatedOn": "Updated",
     "newChannelPlaceholder": "New channel name…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "Remove collaborator"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — your personal knowledge network"
+    "title": "BlocksWiki · Beauty product guide",
+    "description": "Beauty product guide · Notes from people"
   },
   "Errors": {
     "loginRequiredFields": "Please enter your username and password.",
@@ -156,7 +154,7 @@
     "confirmDelete": "Delete?",
     "publishedOn": "Published",
     "connectedBy": "connected by {name}",
-    "editorPlaceholder": "Jot down a life note…",
+    "editorPlaceholder": "Share your experience with a beauty product…",
     "descPlaceholder": "Add a description for this Block…",
     "editDesc": "Edit description",
     "addDesc": "+ Add description",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, plural, one {# item} other {# items}}",
-    "sortScore": "Top rated",
     "sortNew": "Newest",
     "category": "Category",
     "subcategory": "Subcategories",
@@ -572,8 +569,6 @@
       "name": "Beauty product",
       "title": "Beauty",
       "untitled": "Untitled product",
-      "reviewCount": "{count, plural, one {# review} other {# reviews}}",
-      "via": "via {site}",
       "viewSource": "View source",
       "fields": {
         "brand": "Brand",
@@ -586,9 +581,9 @@
         "currency": "Currency",
         "volume": "Size",
         "skinTypes": "Skin types",
-        "ingredients": "Ingredients",
+        "ingredients": "Selected ingredients",
         "tags": "Tags",
-        "productUrl": "Product link"
+        "productUrl": "Brand product page URL"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "Comma-separated",
         "ingredients": "Comma-separated, e.g. niacinamide, hyaluronic acid"
       },
-      "scaleHint": "out of 7 (from cosme)",
-      "openLink": "Open link"
+      "openLink": "Open link",
+      "checkedOn": "Checked on {date}"
     },
     "recipe": {
       "name": "Recipe",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "Before you buy,",
-    "heroTitleLine2": "hear from people who used it",
-    "heroSubtitle": "Ratings, ingredients and honest notes for {count, number} products, kept up by the community.",
-    "browseCta": "Browse beauty",
-    "joinCta": "Join and write",
-    "categories": "Beauty categories",
-    "allBeauty": "All beauty",
-    "portalTitle": "Ask people who have tried it",
-    "portalSubtitle": "Beauty, food and travel: products, dishes and places, tried and written up by people like you.",
-    "boards": "Boards"
-  },
   "Section": {
     "pick": "Board",
     "categories": "Categories",
@@ -706,45 +689,15 @@
     "count": "{count, number} entries",
     "beauty": {
       "name": "Beauty",
-      "tagline": "Ratings, ingredients and honest notes",
-      "heroLine1": "Before you buy,",
-      "heroLine2": "hear from people who used it",
-      "subtitle": "Ratings, ingredients and honest notes for {count, number} products, kept up by the community.",
+      "subtitle": "Explore sizes, selected ingredients and sources for {count, number} products.",
       "browseCta": "Browse beauty",
       "writeCta": "Add a product",
       "writeNoteCta": "Write a beauty note",
-      "featured": "Top rated",
+      "featured": "Recently added",
       "notes": "Notes from people",
       "emptyFeatured": "No products yet.",
-      "emptyNotes": "No beauty notes yet. Write the first one."
-    },
-    "food": {
-      "name": "Food",
-      "tagline": "Recipes, methods and places to eat",
-      "heroLine1": "What to eat today?",
-      "heroLine2": "See how others cook it, and where",
-      "subtitle": "{count, number} recipes with ingredients, amounts and steps that anyone can improve.",
-      "browseCta": "Browse recipes",
-      "writeCta": "Write a recipe",
-      "writeNoteCta": "Write a food note",
-      "featured": "New recipes",
-      "notes": "Notes from people",
-      "emptyFeatured": "No recipes yet. Share the dish you make best, with its ingredients and steps.",
-      "emptyNotes": "No food notes yet. Write the first one."
-    },
-    "travel": {
-      "name": "Travel",
-      "tagline": "Sights, stays and routes",
-      "heroLine1": "Before you go,",
-      "heroLine2": "hear from people who have been",
-      "subtitle": "{count, number} places with hours, tickets and getting there in one spot, updated by visitors.",
-      "browseCta": "Browse places",
-      "writeCta": "Add a place",
-      "writeNoteCta": "Write a travel note",
-      "featured": "New places",
-      "notes": "Notes from people",
-      "emptyFeatured": "No places yet. Add one you have visited, with hours, tickets and how to get there.",
-      "emptyNotes": "No travel notes yet. Write the first one."
+      "emptyNotes": "No beauty notes yet. Write the first one.",
+      "headline": "Beauty product guide"
     }
   }
 }

@@ -5,17 +5,17 @@
  * 模板定义的唯一来源在后端（api/src/utils/templates.ts），这里只读取。
  */
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
-import { blockGridFieldParams, includeAllStances, FEED_PAGE_SIZE } from '@/lib/blocks-query';
+import { blockGridFieldParams, FEED_PAGE_SIZE } from '@/lib/blocks-query';
 import type { Block, TemplateDef, TemplateFacets } from '@/lib/types';
 
 export type BrowseFilters = { category?: string; brand?: string; region?: string };
-export type BrowseSort = 'score' | 'new';
+export type BrowseSort = 'brand' | 'new';
 export type BrowsePage = { blocks: Block[]; hasMore: boolean; page: number; total: number };
 
 export async function getTemplates(): Promise<TemplateDef[]> {
   try {
     const res = await strapiFetch<{ data: TemplateDef[] }>('/templates', { revalidate: 300 });
-    return res.data;
+    return res.data.filter(t => t.key === 'beauty');
   } catch {
     return [];
   }
@@ -43,7 +43,7 @@ export async function getFacets(key: string, f: BrowseFilters): Promise<Template
 
 /**
  * 按模板 + 筛选浏览。分类是前缀匹配：选"基础保养"也包含"基础保养/精华"。
- * 单品是客观词条，必须显式要回（includeAllStances）。
+ * 单品是客观词条，仅收录已确认的客观资料。
  */
 export async function browseTemplate(
   key: string,
@@ -66,12 +66,14 @@ export async function browseTemplate(
   if (filters.region) qs.set('filters[facetRegion][$eq]', filters.region);
   if (sort === 'new') {
     qs.set('sort[0]', 'createdAt:desc');
+    qs.set('sort[1]', 'id:desc');
   } else {
-    qs.set('sort[0]', 'facetScore:desc');
-    qs.set('sort[1]', 'connectionCount:desc');
+    qs.set('sort[0]', 'facetBrand:asc');
+    qs.set('sort[1]', 'excerpt:asc');
+    qs.set('sort[2]', 'id:asc');
   }
   blockGridFieldParams(qs);
-  includeAllStances(qs);
+  qs.set('filters[stance][$eq]', 'objective');
   try {
     const res = await strapiFetch<StrapiResponse<Block[]>>(`/blocks?${qs}`, { revalidate: 60 });
     const total = res.meta?.pagination?.total ?? 0;

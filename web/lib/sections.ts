@@ -1,11 +1,6 @@
-/**
- * 板块（与 api/src/utils/sections.ts 一致）。
- * 每个板块：入口页 /beauty、/food、/travel；结构化内容用对应模板；配色由 [data-section] 令牌决定。
- */
+/** 首发只开放美妆。 */
 export const SECTIONS = [
-  { key: 'beauty', template: 'beauty', href: '/beauty' },
-  { key: 'food', template: 'recipe', href: '/food' },
-  { key: 'travel', template: 'travel', href: '/travel' },
+  { key: 'beauty', template: 'beauty', href: '/' },
 ] as const;
 
 export type SectionKey = (typeof SECTIONS)[number]['key'];

@@ -12,9 +12,7 @@
     "login": "登录",
     "signup": "注册",
     "settings": "设置",
-    "beauty": "美妆",
-    "food": "美食",
-    "travel": "旅游"
+    "beauty": "美妆"
   },
   "Common": {
     "public": "公开",
@@ -39,7 +37,7 @@
     "saving": "保存中…",
     "deleting": "删除中…",
     "backHome": "← BlocksWiki",
-    "tagline": "基于 Block 的生活 Wiki",
+    "tagline": "美妆单品百科",
     "createdOn": "创建于",
     "updatedOn": "更新于",
     "newChannelPlaceholder": "新建频道名称…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "移除协作者"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — 个人知识网络"
+    "title": "BlocksWiki · 美妆单品百科",
+    "description": "美妆单品百科 · 大家的心得"
   },
   "Errors": {
     "loginRequiredFields": "请输入用户名和密码。",
@@ -156,7 +154,7 @@
     "confirmDelete": "确认删除？",
     "publishedOn": "发布于",
     "connectedBy": "由 {name} 连结",
-    "editorPlaceholder": "记录一条生活心得…",
+    "editorPlaceholder": "分享你的美妆使用心得…",
     "descPlaceholder": "给这个 Block 补充一段说明…",
     "editDesc": "编辑描述",
     "addDesc": "+ 添加描述",
@@ -309,7 +307,7 @@
     "empty": "这个页面还没有内容。",
     "homeTitle": "美妆百科",
     "newPage": "+ 新建页面",
-    "intro": "由大家一起整理的美妆知识：每个词条讲清楚一类产品，并附上用过的人的评价。",
+    "intro": "从成分和品类出发查找单品。打开单品详情，可以核对资料来源和修改记录。",
     "noPages": "还没有页面。",
     "noPagesOwner": "还没有页面，点右上角新建。",
     "removedBlock": "(已移除的 Block)",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, number} 件",
-    "sortScore": "评分最高",
     "sortNew": "最新",
     "category": "分类",
     "subcategory": "子分类",
@@ -572,9 +569,7 @@
       "name": "美妆单品",
       "title": "美妆",
       "untitled": "未命名单品",
-      "reviewCount": "{count} 篇心得",
-      "via": "来自 {site}",
-      "viewSource": "查看原文",
+      "viewSource": "查看来源",
       "fields": {
         "brand": "品牌",
         "name": "名称",
@@ -586,9 +581,9 @@
         "currency": "币种",
         "volume": "容量",
         "skinTypes": "适合肤质",
-        "ingredients": "成分",
+        "ingredients": "部分成分",
         "tags": "标签",
-        "productUrl": "商品链接"
+        "productUrl": "品牌官网单品链接"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "用逗号分隔",
         "ingredients": "用逗号分隔，如：烟酰胺, 玻尿酸"
       },
-      "scaleHint": "满分 7 分（来自 cosme）",
-      "openLink": "查看链接"
+      "openLink": "查看链接",
+      "checkedOn": "核对日期 {date}"
     },
     "recipe": {
       "name": "菜谱",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "买之前，",
-    "heroTitleLine2": "先看看用过的人怎么说",
-    "heroSubtitle": "{count, number} 件单品的评分、成分和真实心得，由社区一起维护。",
-    "browseCta": "逛美妆",
-    "joinCta": "加入一起写",
-    "categories": "美妆分类",
-    "allBeauty": "全部美妆",
-    "portalTitle": "生活里的事，先问用过的人",
-    "portalSubtitle": "美妆、美食、旅游：每一件东西、每一道菜、每一个地方，都有人替你试过、写下来。",
-    "boards": "板块"
-  },
   "Section": {
     "pick": "板块",
     "categories": "分类",
@@ -706,45 +689,15 @@
     "count": "{count, number} 条",
     "beauty": {
       "name": "美妆",
-      "tagline": "单品评分、成分和真实心得",
-      "heroLine1": "买之前，",
-      "heroLine2": "先看看用过的人怎么说",
-      "subtitle": "{count, number} 件单品的评分、成分和真实心得，由社区一起维护。",
+      "subtitle": "收录 {count, number} 件单品，查规格、看成分，追溯每条资料的出处。",
       "browseCta": "逛美妆",
       "writeCta": "补充一件单品",
       "writeNoteCta": "写美妆心得",
-      "featured": "评分最高",
+      "featured": "最近收录",
       "notes": "大家的心得",
       "emptyFeatured": "还没有单品。",
-      "emptyNotes": "还没有人分享美妆心得，来写第一篇吧。"
-    },
-    "food": {
-      "name": "美食",
-      "tagline": "菜谱、做法和吃过的店",
-      "heroLine1": "今天吃什么，",
-      "heroLine2": "看看大家怎么做、在哪吃",
-      "subtitle": "{count, number} 份菜谱，写清食材、用量和步骤，人人都能补充修订。",
-      "browseCta": "看菜谱",
-      "writeCta": "写一份菜谱",
-      "writeNoteCta": "写美食心得",
-      "featured": "最新菜谱",
-      "notes": "大家的心得",
-      "emptyFeatured": "还没有菜谱。写下你最拿手的一道菜，告诉大家食材和步骤。",
-      "emptyNotes": "还没有人分享美食心得，来写第一篇吧。"
-    },
-    "travel": {
-      "name": "旅游",
-      "tagline": "景点、住宿和路线",
-      "heroLine1": "出发之前，",
-      "heroLine2": "先听去过的人怎么说",
-      "subtitle": "{count, number} 个地点，开放时间、门票、交通写在一起，去过的人随时更新。",
-      "browseCta": "看地点",
-      "writeCta": "添加一个地点",
-      "writeNoteCta": "写旅行心得",
-      "featured": "最新地点",
-      "notes": "大家的心得",
-      "emptyFeatured": "还没有地点。添加一个你去过的地方，写下开放时间、门票和怎么去。",
-      "emptyNotes": "还没有人分享旅行心得，来写第一篇吧。"
+      "emptyNotes": "还没有人分享美妆心得，来写第一篇吧。",
+      "headline": "美妆单品百科"
     }
   }
 }

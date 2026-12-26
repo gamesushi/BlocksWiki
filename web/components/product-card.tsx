@@ -4,12 +4,12 @@
  *
  * - 分类路径 → 面包屑，每段跳到分类浏览页对应分类
  * - 品牌、地区 → 跳到浏览页并按它筛选
- * - 评分 → 条形 + 数值（导入数据为 cosme 7 分制）
  * - 价格（带币种）、容量、肤质、成分、标签
  * - 整体走 daisyUI 主题令牌，切换 data-theme 自动适配
  * 同步服务端组件（可用 useTranslations）。
  */
 import Link from '@/i18n/navigation';
+import { sourceHost } from '@/lib/markdown';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ProductAttrs } from '@/lib/types';
 
@@ -46,36 +46,6 @@ function CategoryBreadcrumb({ path }: { path: string[] }) {
   );
 }
 
-function RatingBar({
-  rating,
-  bestRating = 7,
-  reviewCount,
-  reviewsLabel,
-  scaleHint,
-}: {
-  rating: number | null;
-  bestRating?: number;
-  reviewCount: number | null;
-  reviewsLabel: string | null;
-  scaleHint?: string;
-}) {
-  if (rating == null) return null;
-  const pct = bestRating > 0 ? Math.min((rating / bestRating) * 100, 100) : 0;
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-semibold tabular-nums text-base-content">
-        {rating.toFixed(1)}
-        <span className="ml-0.5 text-[11px] font-normal text-base-content/40">/{bestRating}</span>
-      </span>
-      <div className="h-2 w-28 overflow-hidden rounded-full bg-base-300">
-        <div className="h-full rounded-full bg-base-content/80" style={{ width: `${pct}%` }} />
-      </div>
-      {reviewCount != null && reviewsLabel && <span className="text-[11px] text-base-content/40">({reviewsLabel})</span>}
-      {scaleHint && <span className="text-[11px] text-base-content/40">{scaleHint}</span>}
-    </div>
-  );
-}
-
 function Chips({ items, max = 12, href }: { items: string[]; max?: number; href: (v: string) => string }) {
   if (!items.length) return null;
   const visible = items.slice(0, max);
@@ -103,7 +73,7 @@ function Chips({ items, max = 12, href }: { items: string[]; max?: number; href:
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3 text-xs">
-      <span className="w-14 shrink-0 text-base-content/45">{label}</span>
+      <span className="w-24 shrink-0 text-base-content/45">{label}</span>
       <div className="min-w-0 flex-1 text-base-content/80">{children}</div>
     </div>
   );
@@ -121,7 +91,7 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
   const price =
     typeof attrs.price === 'number'
       ? attrs.currency
-        ? format.number(attrs.price, { style: 'currency', currency: attrs.currency, maximumFractionDigits: 0 })
+        ? format.number(attrs.price, { style: 'currency', currency: attrs.currency })
         : format.number(attrs.price)
       : attrs.price
         ? String(attrs.price)
@@ -156,20 +126,9 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
 
         <CategoryBreadcrumb path={attrs.categoryPath ?? []} />
 
-        <RatingBar
-          rating={attrs.rating}
-          bestRating={attrs.bestRating ?? 7}
-          reviewCount={attrs.reviewCount}
-          reviewsLabel={attrs.reviewCount != null ? t('reviewCount', { count: attrs.reviewCount }) : null}
-          scaleHint={attrs.sourceSite ? t('scaleHint') : undefined}
-        />
-
         <div className="space-y-1.5">
-          {(price || attrs.volume) && (
-            <Row label={t('fields.price')}>
-              {[price, attrs.volume].filter(Boolean).join(' · ')}
-            </Row>
-          )}
+          {price && <Row label={t('fields.price')}>{price}</Row>}
+          {attrs.volume && <Row label={t('fields.volume')}>{attrs.volume}</Row>}
           {attrs.skinTypes && attrs.skinTypes.length > 0 && (
             <Row label={t('fields.skinTypes')}>{attrs.skinTypes.map((s) => opt('skinTypes', s)).join(' / ')}</Row>
           )}
@@ -191,7 +150,7 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
               {opt('region', attrs.region)}
             </Link>
           )}
-          {attrs.sourceSite && <span>{t('via', { site: attrs.sourceSite })}</span>}
+          {attrs.checkedOn && <span>{t('checkedOn', { date: attrs.checkedOn })}</span>}
         </div>
 
         {attrs.productUrl && (
@@ -201,7 +160,7 @@ export function ProductCard({ attrs, imageUrl }: { attrs: ProductAttrs; imageUrl
             rel="noopener noreferrer"
             className="mt-1 inline-flex items-center gap-1 text-[11px] text-primary/70 transition-colors hover:text-primary"
           >
-            {t('viewSource')} ↗
+            {t('viewSource')} · {sourceHost(attrs.productUrl)} ↗
           </a>
         )}
       </div>

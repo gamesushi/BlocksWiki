@@ -188,32 +188,6 @@ const INDEX_STATEMENTS = [
 ];
 
 /**
- * 模板筛选列一次性回填：只处理有 productAttrs 但还没有 templateKey 的旧行（导入的美妆单品）。
- * 新写入由 block lifecycle 维护。分类路径段间用 '/'，段内的 '/' 换成全角，和 deriveFacets 一致。
- */
-const FACET_BACKFILL = [
-  // 板块随模板：老数据补上（只补空的）
-  `UPDATE blocks SET section = 'beauty' WHERE template_key = 'beauty' AND section IS NULL`,
-  `UPDATE blocks SET section = 'food' WHERE template_key = 'recipe' AND section IS NULL`,
-  `UPDATE blocks SET section = 'travel' WHERE template_key = 'travel' AND section IS NULL`,
-  `UPDATE blocks SET
-     template_key = 'beauty',
-     facet_brand = NULLIF(TRIM(json_extract(product_attrs, '$.brand')), ''),
-     facet_region = NULLIF(TRIM(json_extract(product_attrs, '$.region')), ''),
-     facet_score = CASE
-       WHEN json_extract(product_attrs, '$.rating') IS NOT NULL AND json_extract(product_attrs, '$.bestRating') > 0
-       THEN MIN(1.0, MAX(0.0, CAST(json_extract(product_attrs, '$.rating') AS REAL) / json_extract(product_attrs, '$.bestRating')))
-       ELSE NULL END,
-     facet_category = (
-       SELECT group_concat(seg, '/') FROM (
-         SELECT REPLACE(TRIM(value), '/', '／') AS seg FROM json_each(blocks.product_attrs, '$.categoryPath')
-         WHERE TRIM(value) <> '' ORDER BY key
-       )
-     )
-   WHERE product_attrs IS NOT NULL AND json_valid(product_attrs) AND template_key IS NULL`,
-];
-
-/**
  * 计数缓存幂等回填：以 *_lnk 关系表为准重算 connectionCount。
  * 每次启动执行 —— 同时修复幽灵边清理等场景造成的计数漂移（全表一条 SQL，毫秒级）。
  */
@@ -248,7 +222,20 @@ export default {
   register() {},
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    for (const sql of [...INDEX_STATEMENTS, ...COUNTER_BACKFILL, ...FACET_BACKFILL]) {
+    // 不自动转换来源不明的旧商品。拒绝整库启动，避免从搜索、历史或嵌入旁路发布。
+    for (const table of ['blocks', 'block_revisions']) {
+      const legacy = await strapi.db.connection(table)
+        .whereIn('template_key', ['recipe', 'travel'])
+        .orWhere(q => {
+          // 只检查字段，不因个人正文提到旧来源就停站。
+          for (const key of ['sourceSite', 'rating', 'reviewCount', 'categoryTagIds', 'reviews']) {
+            q.orWhereJsonPath('product_attrs', '$.' + key, 'is not', null);
+          }
+        })
+        .first('id');
+      if (legacy) throw new Error('Legacy catalogue detected. Use a clean beauty.db (docs/beauty-catalog.md).');
+    }
+    for (const sql of [...INDEX_STATEMENTS, ...COUNTER_BACKFILL]) {
       try {
         await strapi.db.connection.raw(sql);
       } catch (err: any) {

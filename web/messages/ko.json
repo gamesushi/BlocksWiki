@@ -12,9 +12,7 @@
     "login": "로그인",
     "signup": "가입",
     "settings": "설정",
-    "beauty": "뷰티",
-    "food": "푸드",
-    "travel": "여행"
+    "beauty": "뷰티"
   },
   "Common": {
     "public": "공개",
@@ -39,7 +37,7 @@
     "saving": "저장 중…",
     "deleting": "삭제 중…",
     "backHome": "← BlocksWiki",
-    "tagline": "블록 기반의 라이프 위키",
+    "tagline": "뷰티 제품 도감",
     "createdOn": "생성일",
     "updatedOn": "수정일",
     "newChannelPlaceholder": "새 채널 이름…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "공동 편집자 제거"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — 나만의 지식 네트워크"
+    "title": "BlocksWiki · 뷰티 제품 도감",
+    "description": "뷰티 제품 도감 · 모두의 후기"
   },
   "Errors": {
     "loginRequiredFields": "사용자 이름과 비밀번호를 입력하세요.",
@@ -156,7 +154,7 @@
     "confirmDelete": "삭제하시겠습니까?",
     "publishedOn": "게시일",
     "connectedBy": "{name}님이 연결",
-    "editorPlaceholder": "삶의 메모를 적어보세요…",
+    "editorPlaceholder": "뷰티 제품 사용 후기를 공유해 주세요…",
     "descPlaceholder": "이 블록에 대한 설명을 추가하세요…",
     "editDesc": "설명 편집",
     "addDesc": "+ 설명 추가",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, number}개",
-    "sortScore": "평점 높은 순",
     "sortNew": "최신순",
     "category": "카테고리",
     "subcategory": "하위 카테고리",
@@ -572,9 +569,7 @@
       "name": "뷰티 제품",
       "title": "뷰티",
       "untitled": "이름 없는 제품",
-      "reviewCount": "리뷰 {count}개",
-      "via": "{site} 출처",
-      "viewSource": "원문 보기",
+      "viewSource": "출처 보기",
       "fields": {
         "brand": "브랜드",
         "name": "제품명",
@@ -586,9 +581,9 @@
         "currency": "통화",
         "volume": "용량",
         "skinTypes": "피부 타입",
-        "ingredients": "성분",
+        "ingredients": "주요 성분",
         "tags": "태그",
-        "productUrl": "제품 링크"
+        "productUrl": "브랜드 공식 제품 URL"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "쉼표로 구분",
         "ingredients": "쉼표로 구분 (예: 나이아신아마이드, 히알루론산)"
       },
-      "scaleHint": "7점 만점 (cosme 기준)",
-      "openLink": "링크 열기"
+      "openLink": "링크 열기",
+      "checkedOn": "확인일 {date}"
     },
     "recipe": {
       "name": "레시피",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "사기 전에,",
-    "heroTitleLine2": "써 본 사람의 이야기부터",
-    "heroSubtitle": "{count, number}개 제품의 평점, 성분, 솔직한 후기를 커뮤니티가 함께 관리합니다.",
-    "browseCta": "뷰티 둘러보기",
-    "joinCta": "함께 쓰기",
-    "categories": "뷰티 카테고리",
-    "allBeauty": "전체 뷰티",
-    "portalTitle": "생활의 모든 것, 써 본 사람에게 먼저",
-    "portalSubtitle": "뷰티, 푸드, 여행. 물건도 요리도 장소도 누군가 먼저 해 보고 적어 두었습니다.",
-    "boards": "보드"
-  },
   "Section": {
     "pick": "보드",
     "categories": "카테고리",
@@ -706,45 +689,15 @@
     "count": "{count, number}개",
     "beauty": {
       "name": "뷰티",
-      "tagline": "평점, 성분, 솔직한 후기",
-      "heroLine1": "사기 전에,",
-      "heroLine2": "써 본 사람의 이야기부터",
-      "subtitle": "{count, number}개 제품의 평점, 성분, 솔직한 후기를 커뮤니티가 함께 관리합니다.",
+      "subtitle": "제품 {count, number}개의 용량, 주요 성분과 출처를 확인하세요.",
       "browseCta": "뷰티 둘러보기",
       "writeCta": "제품 추가",
       "writeNoteCta": "뷰티 후기 쓰기",
-      "featured": "평점 높은 순",
+      "featured": "최근 등록 제품",
       "notes": "모두의 후기",
       "emptyFeatured": "아직 제품이 없습니다.",
-      "emptyNotes": "아직 뷰티 후기가 없습니다. 첫 후기를 써 보세요."
-    },
-    "food": {
-      "name": "푸드",
-      "tagline": "레시피, 만드는 법, 맛집",
-      "heroLine1": "오늘 뭐 먹지,",
-      "heroLine2": "다들 어떻게 만들고 어디서 먹는지",
-      "subtitle": "재료, 분량, 순서가 담긴 레시피 {count, number}개. 누구나 보완할 수 있습니다.",
-      "browseCta": "레시피 보기",
-      "writeCta": "레시피 쓰기",
-      "writeNoteCta": "푸드 후기 쓰기",
-      "featured": "새 레시피",
-      "notes": "모두의 후기",
-      "emptyFeatured": "아직 레시피가 없습니다. 가장 자신 있는 요리를 재료와 순서와 함께 적어 보세요.",
-      "emptyNotes": "아직 푸드 후기가 없습니다. 첫 후기를 써 보세요."
-    },
-    "travel": {
-      "name": "여행",
-      "tagline": "명소, 숙소, 코스",
-      "heroLine1": "떠나기 전에,",
-      "heroLine2": "다녀온 사람의 이야기부터",
-      "subtitle": "운영 시간, 입장료, 가는 법을 한곳에 모은 장소 {count, number}곳. 다녀온 사람이 계속 업데이트합니다.",
-      "browseCta": "장소 보기",
-      "writeCta": "장소 추가",
-      "writeNoteCta": "여행 후기 쓰기",
-      "featured": "새 장소",
-      "notes": "모두의 후기",
-      "emptyFeatured": "아직 장소가 없습니다. 다녀온 곳을 운영 시간, 입장료, 가는 법과 함께 추가해 보세요.",
-      "emptyNotes": "아직 여행 후기가 없습니다. 첫 후기를 써 보세요."
+      "emptyNotes": "아직 뷰티 후기가 없습니다. 첫 후기를 써 보세요.",
+      "headline": "뷰티 제품 도감"
     }
   }
 }

@@ -7,9 +7,8 @@ export const BLOCK_GRID_FIELDS = [
   'commentCount',
   'creatorName',
   'sourceUrl',
-  // 模板单品（美妆）：卡片上显示品牌、评分、末级分类；普通 Block 这三列为空
+  // 模板单品（美妆）：卡片上显示品牌、末级分类；普通 Block 这两列为空
   'facetBrand',
-  'facetScore',
   'facetCategory',
   'templateKey',
   'section',

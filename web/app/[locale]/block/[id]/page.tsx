@@ -35,25 +35,13 @@ import type { Block, Connection } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
-/** 从 Editor.js 内容中提取首张图片 URL（用于产品卡片展示） */
-/**
- * 导入的单品正文是由属性自动生成的（标题、首图、"分类：…""评分：…"等行），
- * 和上方的产品卡完全重复。展示时去掉这些重复部分，只留用户自己写的内容。
- * 只影响展示，不改数据。前缀与 scripts/ingest/ingest.mjs 生成的行一致。
- */
-const ECHO_PREFIXES = ['系列/品线：', '系列：', '分类：', '评分：', '标签：', '地区：', '参考价：'];
-function stripProductEcho(content: Block['content']): Block['content'] {
-  const blocks = content?.blocks ?? [];
-  const kept = blocks.filter((b, i) => {
-    if (i === 0 && b.type === 'header') return false;
-    if (i <= 1 && b.type === 'image') return false;
-    if (b.type === 'paragraph') {
-      const text = String(b.data?.text ?? '');
-      if (ECHO_PREFIXES.some((p) => text.startsWith(p))) return false;
-    }
-    return true;
-  });
-  return { ...content, blocks: kept };
+// 只折叠与字段完全相同的自动摘要，不按标题、段落前缀删除作者正文。
+function isCatalogueSummary(block: Block) {
+  const attrs = block.productAttrs;
+  if (!attrs || block.content?.blocks?.length !== 1) return false;
+  const first = block.content.blocks[0];
+  const summary = [attrs.brand, attrs.name, attrs.volume, attrs.ingredients?.join('、')].join(' · ');
+  return first.type === 'paragraph' && first.data?.text === summary;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Editor.js data 结构不固定
@@ -157,7 +145,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const [embeds, usages] = await Promise.all([fetchEmbeds(collectEmbedIds(block.content)), getBlockUsages(block.documentId)]);
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
-  const isAuthor = me?.username === block.creatorName;
+  const isAuthor = !!me && me.username === block.creatorName;
   const isLocked = !!block.locked;
   // 权限以后端算好的 viewerCan 为准（含分类维护者）；接口没返回时退回旧规则
   const canEdit = block.viewerCan ? block.viewerCan.edit : isLocked ? !!me?.isAdmin : isAuthor;
@@ -234,10 +222,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               imageUrl={extractProductImage(block.content)}
             />
           )}
-          <RenderBlocks
-            content={block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') ? stripProductEcho(block.content) : block.content}
-            embeds={embeds}
-          />
+          {!isCatalogueSummary(block) && <RenderBlocks content={block.content} embeds={embeds} />}
         </article>
 
         {/* ── 右：信息侧栏 ── */}
@@ -261,12 +246,12 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
 
           {/* 元数据 */}
           <div className="space-y-1.5 text-xs bw-muted">
-            <p>
+            {block.creatorName && <p>
               {t('by')}{' '}
               <Link href={`/user/${block.creatorName}`} className="text-base-content/60 hover:text-base-content">
                 {block.creatorName}
               </Link>
-            </p>
+            </p>}
             <p>
               {t('publishedOn')} <TimeAgo date={block.createdAt} />
             </p>

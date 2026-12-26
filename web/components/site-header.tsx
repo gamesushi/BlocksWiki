@@ -20,9 +20,7 @@ export async function SiteHeader() {
   const unread = me ? await getUnreadCount() : 0;
 
   const nav = [
-    { href: '/beauty', label: t('beauty'), also: ['/browse/beauty'] },
-    { href: '/food', label: t('food'), also: ['/browse/recipe'] },
-    { href: '/travel', label: t('travel'), also: ['/browse/travel'] },
+    { href: '/browse/beauty', label: t('beauty') },
     { href: '/wiki', label: t('wiki') },
     { href: '/explore', label: t('explore') },
   ];
@@ -91,7 +89,7 @@ export async function SiteHeader() {
               <Link href="/login" className="bw-nav-link">
                 {t('login')}
               </Link>
-              <Link href="/login?mode=register" className="bw-btn px-3 py-1.5">
+              <Link href="/login?mode=register" className="bw-btn hidden px-3 py-1.5 sm:inline-flex">
                 {t('signup')}
               </Link>
             </>
@@ -101,6 +99,11 @@ export async function SiteHeader() {
       {/* 手机上主导航单独一行，可横向滑动 */}
       <div className="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
         <NavLinks items={nav} />
+        {!me && (
+          <Link href="/login?mode=register" className="bw-btn ml-auto shrink-0 px-3 py-1.5 sm:hidden">
+            {t('signup')}
+          </Link>
+        )}
       </div>
     </header>
   );

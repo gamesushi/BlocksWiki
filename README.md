@@ -108,7 +108,7 @@ Backend (`.env`, copied from `.env.example`):
 | `TRANSFER_TOKEN_SALT` | Transfer token salt                                       |
 | `ENCRYPTION_KEY`     | Data encryption key                                         |
 | `DATABASE_CLIENT`    | `sqlite` (default)                                          |
-| `DATABASE_FILENAME`  | `".tmp/data.db"`                                            |
+| `DATABASE_FILENAME`  | `".tmp/beauty.db"`                                            |
 | `CORS_ORIGINS`       | Comma-separated frontend origin(s), e.g. `https://blockswiki.yourdomain.com` |
 | `BLOCKWIKI_ADMINS`   | Comma-separated usernames promoted to admin on boot (no default; set it explicitly) |
 

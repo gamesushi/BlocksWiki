@@ -12,9 +12,7 @@
     "login": "Iniciar sesión",
     "signup": "Registrarse",
     "settings": "Ajustes",
-    "beauty": "Belleza",
-    "food": "Comida",
-    "travel": "Viajes"
+    "beauty": "Belleza"
   },
   "Common": {
     "public": "Público",
@@ -39,7 +37,7 @@
     "saving": "Guardando…",
     "deleting": "Eliminando…",
     "backHome": "← BlocksWiki",
-    "tagline": "Una wiki de vida basada en bloques",
+    "tagline": "Guía de cosmética",
     "createdOn": "Creado",
     "updatedOn": "Actualizado",
     "newChannelPlaceholder": "Nombre del nuevo canal…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "Quitar colaborador"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — tu red de conocimiento personal"
+    "title": "BlocksWiki · Guía de cosmética",
+    "description": "Guía de cosmética · Opiniones de la comunidad"
   },
   "Errors": {
     "loginRequiredFields": "Introduce tu nombre de usuario y contraseña.",
@@ -156,7 +154,7 @@
     "confirmDelete": "¿Eliminar?",
     "publishedOn": "Publicado",
     "connectedBy": "conectado por {name}",
-    "editorPlaceholder": "Anota un momento de vida…",
+    "editorPlaceholder": "Comparte tu experiencia con un cosmético…",
     "descPlaceholder": "Añade una descripción para este bloque…",
     "editDesc": "Editar descripción",
     "addDesc": "+ Añadir descripción",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, plural, one {# producto} other {# productos}}",
-    "sortScore": "Mejor valorados",
     "sortNew": "Más recientes",
     "category": "Categoría",
     "subcategory": "Subcategorías",
@@ -572,9 +569,7 @@
       "name": "Producto de belleza",
       "title": "Belleza",
       "untitled": "Producto sin nombre",
-      "reviewCount": "{count, plural, one {# reseña} other {# reseñas}}",
-      "via": "vía {site}",
-      "viewSource": "Ver la fuente",
+      "viewSource": "Ver fuente",
       "fields": {
         "brand": "Marca",
         "name": "Nombre",
@@ -586,9 +581,9 @@
         "currency": "Moneda",
         "volume": "Contenido",
         "skinTypes": "Tipos de piel",
-        "ingredients": "Ingredientes",
+        "ingredients": "Ingredientes destacados",
         "tags": "Etiquetas",
-        "productUrl": "Enlace del producto"
+        "productUrl": "URL del producto en la web de la marca"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "Separados por comas",
         "ingredients": "Separados por comas, p. ej. niacinamida, ácido hialurónico"
       },
-      "scaleHint": "sobre 7 (según cosme)",
-      "openLink": "Abrir enlace"
+      "openLink": "Abrir enlace",
+      "checkedOn": "Verificado el {date}"
     },
     "recipe": {
       "name": "Receta",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "Antes de comprar,",
-    "heroTitleLine2": "escucha a quien ya lo usó",
-    "heroSubtitle": "Valoraciones, ingredientes y opiniones sinceras de {count, number} productos, mantenidas por la comunidad.",
-    "browseCta": "Ver belleza",
-    "joinCta": "Únete y escribe",
-    "categories": "Categorías de belleza",
-    "allBeauty": "Toda la belleza",
-    "portalTitle": "Pregunta a quien ya lo probó",
-    "portalSubtitle": "Belleza, comida y viajes: productos, platos y lugares probados y contados por gente como tú.",
-    "boards": "Secciones"
-  },
   "Section": {
     "pick": "Sección",
     "categories": "Categorías",
@@ -706,45 +689,15 @@
     "count": "{count, number} entradas",
     "beauty": {
       "name": "Belleza",
-      "tagline": "Valoraciones, ingredientes y opiniones",
-      "heroLine1": "Antes de comprar,",
-      "heroLine2": "escucha a quien ya lo usó",
-      "subtitle": "Valoraciones, ingredientes y opiniones sinceras de {count, number} productos, mantenidas por la comunidad.",
+      "subtitle": "Consulta formatos, ingredientes destacados y fuentes de {count, number} productos.",
       "browseCta": "Ver belleza",
       "writeCta": "Añadir un producto",
       "writeNoteCta": "Escribir sobre belleza",
-      "featured": "Mejor valorados",
+      "featured": "Novedades",
       "notes": "Opiniones de la comunidad",
       "emptyFeatured": "Aún no hay productos.",
-      "emptyNotes": "Aún no hay opiniones de belleza. Escribe la primera."
-    },
-    "food": {
-      "name": "Comida",
-      "tagline": "Recetas, cómo se hace y dónde comer",
-      "heroLine1": "¿Qué comemos hoy?",
-      "heroLine2": "Mira cómo lo cocinan otros, y dónde",
-      "subtitle": "{count, number} recetas con ingredientes, cantidades y pasos que cualquiera puede mejorar.",
-      "browseCta": "Ver recetas",
-      "writeCta": "Escribir una receta",
-      "writeNoteCta": "Escribir sobre comida",
-      "featured": "Recetas nuevas",
-      "notes": "Opiniones de la comunidad",
-      "emptyFeatured": "Aún no hay recetas. Comparte tu mejor plato con ingredientes y pasos.",
-      "emptyNotes": "Aún no hay opiniones de comida. Escribe la primera."
-    },
-    "travel": {
-      "name": "Viajes",
-      "tagline": "Lugares, alojamientos y rutas",
-      "heroLine1": "Antes de salir,",
-      "heroLine2": "escucha a quien ya fue",
-      "subtitle": "{count, number} lugares con horarios, entradas y cómo llegar en un solo sitio, actualizados por visitantes.",
-      "browseCta": "Ver lugares",
-      "writeCta": "Añadir un lugar",
-      "writeNoteCta": "Escribir sobre un viaje",
-      "featured": "Lugares nuevos",
-      "notes": "Opiniones de la comunidad",
-      "emptyFeatured": "Aún no hay lugares. Añade uno que hayas visitado, con horarios, entradas y cómo llegar.",
-      "emptyNotes": "Aún no hay opiniones de viajes. Escribe la primera."
+      "emptyNotes": "Aún no hay opiniones de belleza. Escribe la primera.",
+      "headline": "Guía de cosmética"
     }
   }
 }

@@ -23,6 +23,7 @@ export function BlockCover({
 }: {
   block: Pick<Block, 'coverImageUrl' | 'content' | 'excerpt' | 'blockType'> & {
     facetBrand?: string | null;
+    facetCategory?: string | null;
     templateKey?: string | null;
   };
   className?: string;
@@ -45,6 +46,49 @@ export function BlockCover({
     return (
       // eslint-disable-next-line @next/next/no-img-element -- 用户题图可能是任意外链
       <img src={block.coverImageUrl} alt="" loading="lazy" className={`object-cover ${className}`} />
+    );
+  }
+
+  // 没有授权照片时使用通用类别图标，不模拟具体品牌的真实包装。
+  if (block.templateKey === 'beauty') {
+    const category = block.facetCategory?.split('/').pop();
+    const tone = ['#a05e61', '#876244', '#497671', '#66618a'][hashString(title) % 4];
+    return (
+      <div className={`grid place-items-center ${plate} ${className}`} aria-hidden="true">
+        <svg className="h-4/5 w-4/5" viewBox="0 0 160 160" stroke={tone} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="white" fillOpacity=".7">
+          <ellipse cx="83" cy="136" rx="46" ry="6" stroke="none" fill={tone} fillOpacity=".14" />
+          {category === '面霜' || category === '卸妆膏' ? (
+            <>
+              <rect x="34" y="76" width="92" height="59" rx="14" />
+              <rect x="33" y="63" width="94" height="21" rx="6" fill={tone} />
+              <path d="M43 89v26q0 9 9 10h50" fill="none" opacity=".35" />
+            </>
+          ) : category === '精华' || category === '眼部精华' ? (
+            <>
+              <path d="M71 48V25a9 9 0 0 1 18 0v23" />
+              <rect x="63" y="40" width="34" height="20" rx="4" fill={tone} />
+              <path d="M65 60h30v6q16 5 16 17v44q0 8-8 8H57q-8 0-8-8V83q0-12 16-17Z" />
+              <path d="M57 87v31m13-71v7m7-7v7m7-7v7m7-7v7" opacity=".45" />
+            </>
+          ) : category === '精华水' || category === '卸妆油' ? (
+            <>
+              <path d="M80 37V22h29" strokeWidth="5" fill="none" />
+              <rect x="66" y="32" width="28" height="21" rx="3" fill={tone} />
+              <rect x="53" y="53" width="54" height="82" rx="10" />
+              <path d="M61 65v57" opacity=".45" />
+            </>
+          ) : (
+            <>
+              <path d="M45 28h70l-14 90H59Z" />
+              <rect x="59" y="117" width="42" height="18" rx="3" fill={tone} />
+              <path d="M47 35h66m-58 7 8 56" opacity=".45" />
+            </>
+          )}
+          <g transform={category === '面霜' || category === '卸妆膏' ? 'translate(80 108)' : category === '洁面' || category === '凝胶' ? 'translate(80 74)' : 'translate(80 97)'}>
+            <path d="M0-11Q2-6 7 0A8 8 0 1 1-7 0Q-2-6 0-11Z" fill={tone} fillOpacity=".25" />
+          </g>
+        </svg>
+      </div>
     );
   }
 

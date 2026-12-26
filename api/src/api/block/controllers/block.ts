@@ -4,7 +4,7 @@
  * content 必须是 Editor.js OutputData 形状的 JSON。
  */
 import { factories } from '@strapi/strapi';
-import { getTemplate, sanitizeAttrs } from '../../../utils/templates';
+import { catalogSummary, getTemplate, sanitizeAttrs } from '../../../utils/templates';
 import { isSection } from '../../../utils/sections';
 import {
   blockPerms,
@@ -94,25 +94,14 @@ async function resolveTagIds(strapi: any, tags: unknown): Promise<number[] | und
   return [...new Set(nums)].slice(0, 50);
 }
 
-/**
- * 模板属性：有 templateKey 时按模板严格校验；
- * 旧调用（导入脚本，只传 productAttrs）仅管理员可用，原样写入并按美妆处理。
- */
+/** 所有写入均按启用的模板校验，不接受旧的任意属性导入。 */
 function prepareTemplateAttrs(
-  ctx: any,
   templateKey: unknown,
   productAttrs: unknown,
   existing?: Record<string, unknown> | null
 ): { ok: true; data: Record<string, unknown> } | { ok: false; error: string } {
   if (templateKey === undefined && productAttrs === undefined) return { ok: true, data: {} };
   if (templateKey === null) return { ok: true, data: { templateKey: null, productAttrs: null } };
-  if (templateKey === undefined) {
-    if (!ctx.state.user?.isAdmin) return { ok: false, error: '缺少 templateKey。' };
-    if (!productAttrs || typeof productAttrs !== 'object' || Array.isArray(productAttrs)) {
-      return { ok: false, error: 'productAttrs 必须是对象。' };
-    }
-    return { ok: true, data: { templateKey: 'beauty', productAttrs } };
-  }
   const tpl = getTemplate(templateKey);
   if (!tpl || !tpl.enabled) return { ok: false, error: '未知或未启用的模板。' };
   const r = sanitizeAttrs(tpl, productAttrs, existing);
@@ -184,7 +173,7 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
     // 来源溯源：仅接受 http(s) 的 sourceUrl，非法则丢弃（不报错，保持创建成功）
     const safeSourceUrl = sanitizeSourceUrl(sourceUrl);
 
-    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs);
+    const tplData = prepareTemplateAttrs(templateKey, productAttrs);
     if (!tplData.ok) return ctx.badRequest(tplData.error);
     const safeTags = await resolveTagIds(strapi, tags);
     const safeCover = sanitizeCoverUrl(coverImageUrl);
@@ -197,8 +186,7 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
         // 反规范化：匿名访客读详情页时 user 关系会被 sanitize 掉
         creatorName: user.username,
         ...(safeSourceUrl ? { sourceUrl: safeSourceUrl } : {}),
-        // 板块：带模板时由 lifecycle 按模板覆盖；普通心得用发布时选的
-        ...(isSection(section) ? { section } : {}),
+        section: 'beauty',
         ...tplData.data,
         ...(safeCover ? { coverImageUrl: safeCover } : {}),
         ...(safeTags && safeTags.length ? { tags: safeTags } : {}),
@@ -244,8 +232,14 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       return ctx.forbidden('只有管理员可以更改内容类型。');
     }
 
-    const tplData = prepareTemplateAttrs(ctx, templateKey, productAttrs, block.productAttrs);
+    const tplData = prepareTemplateAttrs(templateKey, productAttrs, block.productAttrs);
     if (!tplData.ok) return ctx.badRequest(tplData.error);
+    // 仅同步未被作者改写的资料摘要。Wiki 嵌入读取正文，不能残留旧容量和成分。
+    const first = content.blocks[0];
+    if (block.templateKey === 'beauty' && block.productAttrs && tplData.data.templateKey === 'beauty'
+        && first.type === 'paragraph' && first.data?.text === catalogSummary(block.productAttrs)) {
+      first.data.text = catalogSummary(tplData.data.productAttrs as Record<string, unknown>);
+    }
     const safeTags = await resolveTagIds(strapi, tags);
     const safeCover = sanitizeCoverUrl(coverImageUrl);
 
@@ -266,7 +260,7 @@ export default factories.createCoreController('api::block.block', ({ strapi }) =
       data: {
         content,
         ...(blockType ? { blockType } : {}),
-        ...(section !== undefined && !block.templateKey ? { section: section || null } : {}),
+        section: 'beauty',
         ...tplData.data,
         ...(safeCover !== undefined && safeCover !== null ? { coverImageUrl: safeCover } : {}),
         ...(safeTags !== undefined ? { tags: safeTags } : {}),

@@ -45,7 +45,7 @@ export type TemplateFacets = {
   regions: { name: string; count: number }[];
 };
 
-/** 美妆单品属性。新字段（价格币种、容量、肤质、成分）由用户编辑；评分等来自导入数据，只读。 */
+/** 美妆单品属性。新字段（价格币种、容量、肤质、成分）由用户编辑。 */
 export type ProductAttrs = {
   brand: string | null;
   line: string | null;
@@ -53,20 +53,15 @@ export type ProductAttrs = {
   series: string | null;
   /** 分类层级路径，如 ["彩妝", "眉彩", "眉筆"] */
   categoryPath: string[];
-  categoryTagIds: number[];
   tags: string[];
-  rating: number | null;
-  reviewCount: number | null;
-  bestRating: number;
   region: string | null;
   price: number | string | null;
-  sourceSite: string;
+  checkedOn?: string;
   productUrl: string | null;
   currency?: string | null;
   volume?: string | null;
   skinTypes?: string[];
   ingredients?: string[];
-  reviews: Array<{ rating?: number; text: string; author?: string; date?: string }>;
 };
 
 export type Block = StrapiDoc<{
@@ -79,11 +74,10 @@ export type Block = StrapiDoc<{
   productAttrs?: ProductAttrs | null;
   /** 分类模板 key（beauty 等）；为空是普通 Block */
   templateKey?: string | null;
-  /** 板块：beauty / food / travel */
+  /** 当前只开放 beauty */
   section?: string | null;
-  /** 派生筛选列（浏览页网格用来显示品牌和评分） */
+  /** 派生筛选列（浏览页网格用来显示品牌和分类） */
   facetBrand?: string | null;
-  facetScore?: number | null;
   facetCategory?: string | null;
   /** 当前访问者对本 Block 的权限（详情接口返回） */
   viewerCan?: BlockPerms;

@@ -1,7 +1,6 @@
-import { SectionHome } from '@/components/section-home';
+import { redirect } from '@/i18n/navigation';
 
-export const dynamic = 'force-dynamic';
-
-export default function Page() {
-  return <SectionHome section="beauty" />;
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect({ href: '/browse/beauty', locale });
 }

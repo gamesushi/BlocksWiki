@@ -12,9 +12,7 @@
     "login": "登入",
     "signup": "註冊",
     "settings": "設定",
-    "beauty": "美妝",
-    "food": "美食",
-    "travel": "旅遊"
+    "beauty": "美妝"
   },
   "Common": {
     "public": "公開",
@@ -39,7 +37,7 @@
     "saving": "儲存中…",
     "deleting": "刪除中…",
     "backHome": "← BlocksWiki",
-    "tagline": "基於 Block 的生活 Wiki",
+    "tagline": "美妝單品百科",
     "createdOn": "建立於",
     "updatedOn": "更新於",
     "newChannelPlaceholder": "新建頻道名稱…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "移除協作者"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — 個人知識網路"
+    "title": "BlocksWiki · 美妝單品百科",
+    "description": "美妝單品百科 · 大家的心得"
   },
   "Errors": {
     "loginRequiredFields": "請輸入使用者名稱和密碼。",
@@ -156,7 +154,7 @@
     "confirmDelete": "確認刪除？",
     "publishedOn": "釋出於",
     "connectedBy": "由 {name} 連結",
-    "editorPlaceholder": "記錄一條生活心得…",
+    "editorPlaceholder": "分享你的美妝使用心得…",
     "descPlaceholder": "給這個 Block 補充一段說明…",
     "editDesc": "編輯描述",
     "addDesc": "+ 新增描述",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, number} 件",
-    "sortScore": "評分最高",
     "sortNew": "最新",
     "category": "分類",
     "subcategory": "子分類",
@@ -572,9 +569,7 @@
       "name": "美妝單品",
       "title": "美妝",
       "untitled": "未命名單品",
-      "reviewCount": "{count} 篇心得",
-      "via": "來自 {site}",
-      "viewSource": "查看原文",
+      "viewSource": "查看來源",
       "fields": {
         "brand": "品牌",
         "name": "名稱",
@@ -586,9 +581,9 @@
         "currency": "幣別",
         "volume": "容量",
         "skinTypes": "適合膚質",
-        "ingredients": "成分",
+        "ingredients": "部分成分",
         "tags": "標籤",
-        "productUrl": "商品連結"
+        "productUrl": "品牌官網商品連結"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "以逗號分隔",
         "ingredients": "以逗號分隔，如：菸鹼醯胺, 玻尿酸"
       },
-      "scaleHint": "滿分 7 分（來自 cosme）",
-      "openLink": "查看連結"
+      "openLink": "查看連結",
+      "checkedOn": "核對日期 {date}"
     },
     "recipe": {
       "name": "食譜",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "買之前，",
-    "heroTitleLine2": "先看看用過的人怎麼說",
-    "heroSubtitle": "{count, number} 件單品的評分、成分和真實心得，由社群一起維護。",
-    "browseCta": "逛美妝",
-    "joinCta": "加入一起寫",
-    "categories": "美妝分類",
-    "allBeauty": "全部美妝",
-    "portalTitle": "生活裡的事，先問用過的人",
-    "portalSubtitle": "美妝、美食、旅遊：每一件東西、每一道菜、每一個地方，都有人替你試過、寫下來。",
-    "boards": "板塊"
-  },
   "Section": {
     "pick": "板塊",
     "categories": "分類",
@@ -706,45 +689,15 @@
     "count": "{count, number} 則",
     "beauty": {
       "name": "美妝",
-      "tagline": "單品評分、成分和真實心得",
-      "heroLine1": "買之前，",
-      "heroLine2": "先看看用過的人怎麼說",
-      "subtitle": "{count, number} 件單品的評分、成分和真實心得，由社群一起維護。",
+      "subtitle": "收錄 {count, number} 件單品，查規格、看成分，追溯每筆資料的出處。",
       "browseCta": "逛美妝",
       "writeCta": "補充一件單品",
       "writeNoteCta": "寫美妝心得",
-      "featured": "評分最高",
+      "featured": "最近收錄",
       "notes": "大家的心得",
       "emptyFeatured": "還沒有單品。",
-      "emptyNotes": "還沒有人分享美妝心得，來寫第一篇吧。"
-    },
-    "food": {
-      "name": "美食",
-      "tagline": "食譜、做法和吃過的店",
-      "heroLine1": "今天吃什麼，",
-      "heroLine2": "看看大家怎麼做、在哪吃",
-      "subtitle": "{count, number} 份食譜，寫清食材、用量和步驟，人人都能補充修訂。",
-      "browseCta": "看食譜",
-      "writeCta": "寫一份食譜",
-      "writeNoteCta": "寫美食心得",
-      "featured": "最新食譜",
-      "notes": "大家的心得",
-      "emptyFeatured": "還沒有食譜。寫下你最拿手的一道菜，告訴大家食材和步驟。",
-      "emptyNotes": "還沒有人分享美食心得，來寫第一篇吧。"
-    },
-    "travel": {
-      "name": "旅遊",
-      "tagline": "景點、住宿和路線",
-      "heroLine1": "出發之前，",
-      "heroLine2": "先聽去過的人怎麼說",
-      "subtitle": "{count, number} 個地點，開放時間、門票、交通寫在一起，去過的人隨時更新。",
-      "browseCta": "看地點",
-      "writeCta": "新增一個地點",
-      "writeNoteCta": "寫旅行心得",
-      "featured": "最新地點",
-      "notes": "大家的心得",
-      "emptyFeatured": "還沒有地點。新增一個你去過的地方，寫下開放時間、門票和怎麼去。",
-      "emptyNotes": "還沒有人分享旅行心得，來寫第一篇吧。"
+      "emptyNotes": "還沒有人分享美妝心得，來寫第一篇吧。",
+      "headline": "美妝單品百科"
     }
   }
 }

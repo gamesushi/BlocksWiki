@@ -8,7 +8,7 @@
  * 现在它是"模板属性"的通用存放处，templateKey 说明用的是哪个模板。
  *
  * enabled=false 的模板字段已定义好，但前端不展示、后端不接受写入，等要做这个分类时打开即可。
- * 现在三个模板都已启用，分别对应 美妆 / 美食 / 旅游 三个板块（src/utils/sections.ts）。
+ * 目前只开放美妆。
  */
 
 export type FieldType = 'text' | 'longtext' | 'number' | 'enum' | 'multi' | 'tags' | 'path' | 'url';
@@ -51,7 +51,7 @@ export const TEMPLATES: TemplateDef[] = [
       { key: 'line', type: 'text', max: 200 },
       { key: 'series', type: 'text', max: 120 },
       { key: 'categoryPath', type: 'path', max: 4, facet: 'category' },
-      // 存库值沿用导入数据的中文值，避免改 11 万行；展示文案走词典
+      // 地区按品牌归属填写，不代表生产地点。
       { key: 'region', type: 'enum', options: ['日系', '韩系', '台系', '欧美', '国货', '其他'], facet: 'region' },
       { key: 'price', type: 'number', min: 0, max: 10_000_000 },
       { key: 'currency', type: 'enum', options: ['JPY', 'KRW', 'TWD', 'CNY', 'HKD', 'USD', 'EUR'] },
@@ -59,19 +59,12 @@ export const TEMPLATES: TemplateDef[] = [
       { key: 'skinTypes', type: 'multi', options: ['dry', 'oily', 'combination', 'sensitive', 'normal'] },
       { key: 'ingredients', type: 'tags', max: 50 },
       { key: 'tags', type: 'tags', max: 60 },
-      { key: 'productUrl', type: 'url', max: 2048 },
-      // 导入数据（cosme）带来的字段：保留、展示，不可编辑
-      { key: 'rating', type: 'number', readonly: true },
-      { key: 'reviewCount', type: 'number', readonly: true },
-      { key: 'bestRating', type: 'number', readonly: true },
-      { key: 'sourceSite', type: 'text', readonly: true },
-      { key: 'categoryTagIds', type: 'tags', readonly: true },
-      { key: 'reviews', type: 'tags', readonly: true },
+      { key: 'productUrl', type: 'url', required: true, max: 2048 },
     ],
   },
   {
     key: 'recipe',
-    enabled: true,
+    enabled: false,
     categoryHints: ['家常菜', '烘焙甜点', '汤羹', '早餐', '面食', '饮品', '素食', '便当'],
     titleFields: ['dishName'],
     fields: [
@@ -91,7 +84,7 @@ export const TEMPLATES: TemplateDef[] = [
   },
   {
     key: 'travel',
-    enabled: true,
+    enabled: false,
     categoryHints: ['日本', '韩国', '台湾', '东南亚', '欧洲', '美洲', '国内'],
     titleFields: ['placeName'],
     fields: [
@@ -111,7 +104,7 @@ export const TEMPLATES: TemplateDef[] = [
 ];
 
 export function getTemplate(key: unknown): TemplateDef | undefined {
-  return typeof key === 'string' ? TEMPLATES.find((t) => t.key === key) : undefined;
+  return typeof key === 'string' ? TEMPLATES.find((t) => t.enabled && t.key === key) : undefined;
 }
 
 function cleanText(v: unknown, max: number): string | null {
@@ -178,6 +171,10 @@ export function sanitizeAttrs(
         break;
       case 'url':
         val = cleanUrl(v, f.max ?? 2048);
+        if (f.key === 'productUrl' && typeof val === 'string') {
+          const url = new URL(val);
+          if (url.username || url.password || /(^|\.)cosme\.net(\.tw)?\.?$/i.test(url.hostname)) val = null;
+        }
         break;
       case 'number': {
         const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() ? Number(v) : NaN;
@@ -204,6 +201,11 @@ export function sanitizeAttrs(
     if (f.required && empty) return { ok: false, error: `${f.key} 必填。`, field: f.key };
     out[f.key] = val;
   }
+  // 核对日期仅由离线资料包写入，用户不能自签。结构化资料一旦改变就移除旧日期。
+  if (typeof existing?.checkedOn === 'string' &&
+      Object.keys(out).every(key => JSON.stringify(out[key]) === JSON.stringify(existing[key]))) {
+    out.checkedOn = existing.checkedOn;
+  }
   return { ok: true, attrs: out };
 }
 
@@ -217,7 +219,7 @@ export type Facets = {
 /** 分类路径段之间的分隔符。段内若含 "/" 会被替换，保证前缀匹配不串层。 */
 export const PATH_SEP = '/';
 
-/** 从属性派生筛选列。facetScore 是 0–1 归一化评分（导入数据 rating/bestRating）。 */
+/** 从属性派生筛选列。不再使用外部评分。 */
 export function deriveFacets(tpl: TemplateDef | undefined, attrs: Record<string, any> | null | undefined): Facets {
   const empty: Facets = { facetCategory: null, facetBrand: null, facetRegion: null, facetScore: null };
   if (!tpl || !attrs) return empty;
@@ -230,14 +232,13 @@ export function deriveFacets(tpl: TemplateDef | undefined, attrs: Record<string,
   const segs = path.filter((s): s is string => typeof s === 'string' && !!s.trim()).map((s) => s.trim().split(PATH_SEP).join('／'));
   const brand = brandKey && typeof attrs[brandKey] === 'string' ? (attrs[brandKey] as string).trim() : '';
   const region = regionKey && typeof attrs[regionKey] === 'string' ? (attrs[regionKey] as string).trim() : '';
-  const rating = Number(attrs.rating);
-  const best = Number(attrs.bestRating);
+
 
   return {
     facetCategory: segs.length ? segs.join(PATH_SEP) : null,
     facetBrand: brand ? brand.slice(0, 120) : null,
     facetRegion: region ? region.slice(0, 40) : null,
-    facetScore: Number.isFinite(rating) && Number.isFinite(best) && best > 0 ? Math.min(1, Math.max(0, rating / best)) : null,
+    facetScore: null,
   };
 }
 
@@ -246,4 +247,8 @@ export function templateTitle(tpl: TemplateDef | undefined, attrs: Record<string
   if (!tpl || !attrs) return null;
   const parts = tpl.titleFields.map((k) => attrs[k]).filter((v) => typeof v === 'string' && v.trim());
   return parts.length ? parts.join(' ').slice(0, 300) : null;
+}
+
+export function catalogSummary(attrs: Record<string, any>): string {
+  return [attrs.brand, attrs.name, attrs.volume, attrs.ingredients?.join('、')].join(' · ');
 }

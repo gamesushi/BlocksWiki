@@ -28,7 +28,6 @@ function productAttrsSearchText(productAttrs: any): string {
   if (Array.isArray(productAttrs.categoryPath)) parts.push(productAttrs.categoryPath.join(' '));
   if (Array.isArray(productAttrs.tags)) parts.push(productAttrs.tags.join(' '));
   if (Array.isArray(productAttrs.ingredients)) parts.push(productAttrs.ingredients.join(' '));
-  if (Array.isArray(productAttrs.categoryTagIds)) parts.push(productAttrs.categoryTagIds.join(' '));
   return parts.filter(Boolean).join(' ');
 }
 

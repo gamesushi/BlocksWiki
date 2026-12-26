@@ -12,9 +12,7 @@
     "login": "Anmelden",
     "signup": "Registrieren",
     "settings": "Einstellungen",
-    "beauty": "Beauty",
-    "food": "Essen",
-    "travel": "Reisen"
+    "beauty": "Beauty"
   },
   "Common": {
     "public": "Öffentlich",
@@ -39,7 +37,7 @@
     "saving": "Speichern…",
     "deleting": "Löschen…",
     "backHome": "← BlocksWiki",
-    "tagline": "Ein blockbasiertes Lebens-Wiki",
+    "tagline": "Kosmetiklexikon",
     "createdOn": "Erstellt",
     "updatedOn": "Aktualisiert",
     "newChannelPlaceholder": "Neuer Kanalname…",
@@ -85,8 +83,8 @@
     "removeCollaborator": "Mitarbeiter entfernen"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — dein persönliches Wissensnetzwerk"
+    "title": "BlocksWiki · Kosmetiklexikon",
+    "description": "Kosmetiklexikon · Notizen der Community"
   },
   "Errors": {
     "loginRequiredFields": "Bitte Benutzername und Passwort eingeben.",
@@ -156,7 +154,7 @@
     "confirmDelete": "Löschen?",
     "publishedOn": "Veröffentlicht",
     "connectedBy": "verbunden von {name}",
-    "editorPlaceholder": "Schreib eine Notiz zum Leben…",
+    "editorPlaceholder": "Teile deine Erfahrungen mit Kosmetik…",
     "descPlaceholder": "Füge eine Beschreibung für diesen Block hinzu…",
     "editDesc": "Beschreibung bearbeiten",
     "addDesc": "+ Beschreibung hinzufügen",
@@ -554,7 +552,6 @@
   },
   "Browse": {
     "itemCount": "{count, plural, one {# Produkt} other {# Produkte}}",
-    "sortScore": "Bestbewertet",
     "sortNew": "Neueste",
     "category": "Kategorie",
     "subcategory": "Unterkategorien",
@@ -572,9 +569,7 @@
       "name": "Beauty-Produkt",
       "title": "Beauty",
       "untitled": "Unbenanntes Produkt",
-      "reviewCount": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
-      "via": "via {site}",
-      "viewSource": "Quelle ansehen",
+      "viewSource": "Quelle öffnen",
       "fields": {
         "brand": "Marke",
         "name": "Name",
@@ -586,9 +581,9 @@
         "currency": "Währung",
         "volume": "Inhalt",
         "skinTypes": "Hauttypen",
-        "ingredients": "Inhaltsstoffe",
+        "ingredients": "Ausgewählte Inhaltsstoffe",
         "tags": "Tags",
-        "productUrl": "Produktlink"
+        "productUrl": "Produktlink der Marke"
       },
       "options": {
         "region": {
@@ -612,8 +607,8 @@
         "tags": "Durch Kommas getrennt",
         "ingredients": "Durch Kommas getrennt, z. B. Niacinamid, Hyaluronsäure"
       },
-      "scaleHint": "von 7 (laut cosme)",
-      "openLink": "Link öffnen"
+      "openLink": "Link öffnen",
+      "checkedOn": "Geprüft am {date}"
     },
     "recipe": {
       "name": "Rezept",
@@ -686,18 +681,6 @@
       }
     }
   },
-  "Home": {
-    "heroTitleLine1": "Vor dem Kauf:",
-    "heroTitleLine2": "Was sagen andere, die es benutzt haben?",
-    "heroSubtitle": "Bewertungen, Inhaltsstoffe und ehrliche Notizen zu {count, number} Produkten, gepflegt von der Community.",
-    "browseCta": "Beauty entdecken",
-    "joinCta": "Mitschreiben",
-    "categories": "Beauty-Kategorien",
-    "allBeauty": "Alles Beauty",
-    "portalTitle": "Frag die, die es probiert haben",
-    "portalSubtitle": "Beauty, Essen und Reisen: Produkte, Gerichte und Orte, ausprobiert und aufgeschrieben von Leuten wie dir.",
-    "boards": "Bereiche"
-  },
   "Section": {
     "pick": "Bereich",
     "categories": "Kategorien",
@@ -706,45 +689,15 @@
     "count": "{count, number} Einträge",
     "beauty": {
       "name": "Beauty",
-      "tagline": "Bewertungen, Inhaltsstoffe, ehrliche Notizen",
-      "heroLine1": "Vor dem Kauf:",
-      "heroLine2": "Was sagen andere, die es benutzt haben?",
-      "subtitle": "Bewertungen, Inhaltsstoffe und ehrliche Notizen zu {count, number} Produkten, gepflegt von der Community.",
+      "subtitle": "Größen, ausgewählte Inhaltsstoffe und Quellen zu {count, number} Produkten.",
       "browseCta": "Beauty entdecken",
       "writeCta": "Produkt hinzufügen",
       "writeNoteCta": "Beauty-Notiz schreiben",
-      "featured": "Bestbewertet",
+      "featured": "Neu im Katalog",
       "notes": "Notizen der Community",
       "emptyFeatured": "Noch keine Produkte.",
-      "emptyNotes": "Noch keine Beauty-Notizen. Schreib die erste."
-    },
-    "food": {
-      "name": "Essen",
-      "tagline": "Rezepte, Zubereitung, Lokale",
-      "heroLine1": "Was gibt’s heute?",
-      "heroLine2": "So kochen es andere – und hier essen sie",
-      "subtitle": "{count, number} Rezepte mit Zutaten, Mengen und Schritten, die jeder verbessern kann.",
-      "browseCta": "Rezepte ansehen",
-      "writeCta": "Rezept schreiben",
-      "writeNoteCta": "Essens-Notiz schreiben",
-      "featured": "Neue Rezepte",
-      "notes": "Notizen der Community",
-      "emptyFeatured": "Noch keine Rezepte. Teile dein bestes Gericht mit Zutaten und Schritten.",
-      "emptyNotes": "Noch keine Essens-Notizen. Schreib die erste."
-    },
-    "travel": {
-      "name": "Reisen",
-      "tagline": "Sehenswertes, Unterkünfte, Routen",
-      "heroLine1": "Vor der Reise:",
-      "heroLine2": "Was sagen andere, die dort waren?",
-      "subtitle": "{count, number} Orte mit Öffnungszeiten, Eintritt und Anreise an einem Ort, aktualisiert von Besuchern.",
-      "browseCta": "Orte ansehen",
-      "writeCta": "Ort hinzufügen",
-      "writeNoteCta": "Reise-Notiz schreiben",
-      "featured": "Neue Orte",
-      "notes": "Notizen der Community",
-      "emptyFeatured": "Noch keine Orte. Füge einen hinzu, an dem du warst – mit Öffnungszeiten, Eintritt und Anreise.",
-      "emptyNotes": "Noch keine Reise-Notizen. Schreib die erste."
+      "emptyNotes": "Noch keine Beauty-Notizen. Schreib die erste.",
+      "headline": "Kosmetiklexikon"
     }
   }
 }

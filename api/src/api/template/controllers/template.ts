@@ -51,8 +51,8 @@ export default {
 
     const knex = strapi.db.connection;
     const cat = categoryClause(category);
-    // 公开可见的条件：未下架。模板内容（单品词条）本身是客观词条，不按 stance 过滤。
-    const base = `FROM blocks WHERE template_key = ? AND (hidden IS NULL OR hidden = 0)`;
+    // 公开可见的条件：未下架。只有审核为客观词条的单品计入目录。
+    const base = `FROM blocks WHERE template_key = ? AND stance = 'objective' AND (hidden IS NULL OR hidden = 0)`;
     const withFilters = (skip: 'brand' | 'region' | 'category' | null) => {
       let sql = base;
       const params: string[] = [tpl.key];
