@@ -9,8 +9,8 @@ const { getTemplate, sanitizeAttrs, catalogSummary } = require('../dist/src/util
 const { isSection } = require('../dist/src/utils/sections');
 const { products, topics, validateCatalogue } = require('./beauty-catalog.cjs');
 
-test('133 distinct product pages on the matching official domains', () => {
-  assert.equal(products.length, 133);
+test('152 distinct product pages on the matching official domains', () => {
+  assert.equal(products.length, 152);
   assert.equal(new Set(products.map(p => p.brand)).size, 7);
   validateCatalogue(products);
   const [first, second] = products;
@@ -70,7 +70,7 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
     assert(blocks.every(b => b.stance === 'objective' && b.locked && b.section === 'beauty' &&
       !b.creatorName && !b.coverImageUrl && b.productAttrs.checkedOn && b.searchText.includes(b.productAttrs.name)));
     const pages = await app.documents('api::wiki-page.wiki-page').findMany({ limit: -1 });
-    assert.equal(pages.length, 10);
+    assert.equal(pages.length, 11);
     const byId = new Map(blocks.map(b => [b.documentId, b.productAttrs.productUrl]));
     assert.deepEqual(new Set(byId.values()), new Set(products.map(p => p.productUrl)));
     for (const topic of topics) {
@@ -79,7 +79,7 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
       assert.deepEqual(page.items.map(item => byId.get(item.blockId)).sort(),
         products.filter(topic.includes).map(p => p.productUrl).sort());
     }
-    assert.equal(pages.flatMap(p => p.items).length, 157);
+    assert.equal(pages.flatMap(p => p.items).length, 181);
     const target = blocks.find(b => b.productAttrs.name === 'Dynasty Cream');
     assert.equal(pages.filter(p => p.items.some(item => item.blockId === target.documentId)).length, 2);
     const ctx = {
@@ -102,7 +102,7 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
   const db = new SQLite(filename, { fileMustExist: true });
   try {
     assert.equal(db.prepare('SELECT count(*) AS n FROM block_revisions').get().n, products.length + 1);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 10);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 11);
     for (const table of ['block_revisions', 'blocks']) {
       const { id, product_attrs } = db.prepare('SELECT id, product_attrs FROM ' + table + ' LIMIT 1').get();
       const write = db.prepare('UPDATE ' + table + ' SET product_attrs = ? WHERE id = ?');
@@ -120,32 +120,43 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
         WHERE json_extract(value, '$.blockId') IN (SELECT document_id FROM blocks));
       UPDATE wiki_revisions SET items = (SELECT items FROM wiki_pages WHERE document_id = page_document_id);
       UPDATE strapi_core_store_settings SET key = 'core_beauty_initial-catalog-v1', value = '{"count":12}'
-        WHERE key = 'core_beauty_catalog-v3';
+        WHERE key = 'core_beauty_catalog-v4';
       UPDATE wiki_pages SET version = 2 WHERE slug = 'moisturizers';
     `);
     seed(/Original topic changed/);
     assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 12);
     assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 3);
     db.exec("UPDATE wiki_pages SET version = 1 WHERE slug = 'moisturizers'");
-    assert.match(seed(), /121 new products/);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 133);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 13);
-    assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 157);
+    assert.match(seed(), /140 new products/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 152);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 14);
+    assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 181);
     assert.equal(db.prepare("SELECT json_extract(product_attrs, '$.volume') AS size FROM blocks WHERE revision = 2").get().size, '42 mL');
     assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
-    // Reconstruct the 100-product release and upgrade it to the current one.
-    db.exec(`
-      DELETE FROM blocks WHERE id NOT IN (SELECT id FROM blocks ORDER BY id LIMIT 100);
-      DELETE FROM block_revisions WHERE block_document_id NOT IN (SELECT document_id FROM blocks);
-      UPDATE wiki_pages SET items = (SELECT json_group_array(json(value)) FROM json_each(wiki_pages.items)
-        WHERE json_extract(value, '$.blockId') IN (SELECT document_id FROM blocks));
-      UPDATE strapi_core_store_settings SET key = 'core_beauty_catalog-v2', value = '{"count":100,"topics":10}'
-        WHERE key = 'core_beauty_catalog-v3';
-    `);
-    assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 124);
-    assert.match(seed(), /33 new products/);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 133);
-    assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 157);
+    // Reconstruct earlier releases and upgrade each to the current one.
+    for (const [size, key, added] of [[133, 'catalog-v3', 19], [100, 'catalog-v2', 52]]) {
+      db.exec(`
+        DELETE FROM blocks WHERE id NOT IN (SELECT id FROM blocks ORDER BY id LIMIT ${size});
+        DELETE FROM block_revisions WHERE block_document_id NOT IN (SELECT document_id FROM blocks);
+        DELETE FROM wiki_pages WHERE slug = 'sunscreen';
+        DELETE FROM strapi_core_store_settings WHERE key IN ('core_beauty_catalog-v2', 'core_beauty_catalog-v3');
+        DELETE FROM wiki_revisions WHERE page_document_id NOT IN (SELECT document_id FROM wiki_pages);
+        UPDATE wiki_pages SET items = (SELECT json_group_array(json(value)) FROM json_each(wiki_pages.items)
+          WHERE json_extract(value, '$.blockId') IN (SELECT document_id FROM blocks));
+        UPDATE strapi_core_store_settings SET key = 'core_beauty_${key}', value = '{"count":${size},"topics":10}'
+          WHERE key = 'core_beauty_catalog-v4';
+      `);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_pages').get().n, 10);
+      assert.match(seed(), new RegExp(added + ' new products'));
+      assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 152);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_pages').get().n, 11);
+      assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 181);
+    }
+    db.exec("UPDATE strapi_core_store_settings SET value = '{\"count\":99}' WHERE key = 'core_beauty_catalog-v4'");
+    assert.match(seed(), /Already initialized/);
+    db.exec(`UPDATE strapi_core_store_settings SET key = 'core_beauty_catalog-v3' WHERE key = 'core_beauty_catalog-v4'`);
+    seed(/Unexpected catalogue state/);
+    db.exec(`UPDATE strapi_core_store_settings SET key = 'core_beauty_catalog-v4' WHERE key = 'core_beauty_catalog-v3'`);
     assert.match(seed(), /Already initialized/);
     assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
   } finally {

@@ -2,6 +2,7 @@
 const products = require('./beauty.json');
 const v1Size = 12;
 const v2Size = 100;
+const v3Size = 133;
 const hosts = {
   'Beauty of Joseon': 'beautyofjoseon.com',
   'The Ordinary': 'theordinary.com',
@@ -45,6 +46,9 @@ const topics = [
   ['complexion', '底妆、腮红与修容',
     '从润色底妆、粉饼到液体腮红、腮红膏和修容膏，按剂型查找相近的单品。同一系列不同色号可能使用不同色料，摘录成分只供定位产品，完整清单请对照具体色号的官网说明。',
     group('底妆与颊彩')],
+  ['sunscreen', '防晒',
+    '这里收录面部防晒和带防晒值的润色产品。SPF 和 PA 按品牌页面原样记录，不同地区版本的防晒值和配方可能不同。化学防晒和物理防晒的区分请以完整成分表为准。',
+    type('防晒', '润色防晒')],
 ].map(([slug, title, intro, includes]) => ({ slug, title, intro, includes }));
 
 function validateCatalogue(list) {
@@ -66,4 +70,4 @@ function validateCatalogue(list) {
   }
 }
 
-module.exports = { products, v1Size, v2Size, topics, validateCatalogue };
+module.exports = { products, v1Size, v2Size, v3Size, topics, validateCatalogue };

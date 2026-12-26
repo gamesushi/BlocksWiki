@@ -4,7 +4,7 @@ const { createStrapi } = require('@strapi/strapi');
 const { catalogSummary, getTemplate, sanitizeAttrs } = require('../dist/src/utils/templates');
 const { ensureBaseline } = require('../dist/src/utils/block-perms');
 const { writeRevision } = require('../dist/src/api/wiki-page/services/revisions');
-const { products, topics, v1Size, v2Size, validateCatalogue } = require('./beauty-catalog.cjs');
+const { products, topics, v1Size, v2Size, v3Size, validateCatalogue } = require('./beauty-catalog.cjs');
 
 const originalTopics = new Set(['cleansing', 'niacinamide', 'moisturizers']);
 const originalUrls = new Set(products.slice(0, v1Size).map(p => p.productUrl));
@@ -13,21 +13,28 @@ const paragraph = text => ({ blocks: [{ type: 'paragraph', data: { text } }] });
 async function seed(app) {
   validateCatalogue(products);
   const store = key => app.store({ type: 'core', name: 'beauty', key });
-  const marker = store('catalog-v3');
-  const v2marker = store('catalog-v2');
+  const marker = store('catalog-v4');
   const blocks = app.documents('api::block.block');
   const pages = app.documents('api::wiki-page.wiki-page');
   await app.db.transaction(async () => {
     if (await marker.get()) return console.log('Already initialized. No changes.');
-    const v2 = await v2marker.get();
-    if (v2) {
-      // Release 3: append products to the 10 existing topics. Nothing existing is changed or recreated.
-      if (v2.count !== v2Size) throw new Error('Unexpected catalogue state. No changes committed.');
-      const old = await blocks.findMany({ filters: { templateKey: 'beauty' }, fields: ['productAttrs'], limit: -1 });
+    // Releases 2 and 3 left their own markers. Upgrade from either by appending only.
+    let base = null;
+    for (const [key, size] of [['catalog-v3', v3Size], ['catalog-v2', v2Size]]) {
+      const found = await store(key).get();
+      if (!found) continue;
+      if (found.count !== size) throw new Error('Unexpected catalogue state. No changes committed.');
+      base = size;
+      break;
+    }
+    if (base) {
+      const old = await blocks.findMany({
+        filters: { templateKey: 'beauty' }, fields: ['productAttrs', 'stance', 'hidden'], limit: -1,
+      });
       const seen = { names: new Set(old.map(b => b.productAttrs?.brand + '/' + b.productAttrs?.name)),
         urls: new Set(old.map(b => b.productAttrs?.productUrl)) };
       const fresh = [];
-      for (const p of products.slice(v2Size)) {
+      for (const p of products.slice(base)) {
         const result = sanitizeAttrs(getTemplate('beauty'), p);
         if (!result.ok || seen.urls.has(p.productUrl) || seen.names.has(p.brand + '/' + p.name)) {
           throw new Error('Invalid or conflicting product: ' + p.name);
@@ -40,17 +47,23 @@ async function seed(app) {
         await ensureBaseline(app, record);
         fresh.push(record);
       }
+      const ref = b => ({ type: 'block', blockId: b.documentId });
       for (const { slug, title, intro: introText, includes } of topics) {
         const prior = await pages.findFirst({ filters: { slug } });
-        if (!prior || !prior.published || prior.title !== title) throw new Error('Topic changed or missing. No changes committed: ' + slug);
-        const added = fresh.filter(b => includes(b.productAttrs)).map(b => ({ type: 'block', blockId: b.documentId }));
-        const items = [...prior.items, ...added];
-        const version = prior.version + 1;
+        const added = fresh.filter(b => includes(b.productAttrs)).map(ref);
         const intro = paragraph(introText);
-        const page = await pages.update({ documentId: prior.documentId, data: { intro, items, version } });
-        await writeRevision(app, {
-          pageDocumentId: page.documentId, version, action: 'update', title, intro, items, summary: '美妆目录第三版',
-        });
+        if (prior) {
+          if (!prior.published || prior.title !== title) throw new Error('Topic changed or missing. No changes committed: ' + slug);
+          const items = [...prior.items, ...added];
+          const version = prior.version + 1;
+          await pages.update({ documentId: prior.documentId, data: { intro, items, version } });
+          await writeRevision(app, { pageDocumentId: prior.documentId, version, action: 'update', title, intro, items, summary: '美妆目录第四版' });
+        } else {
+          // A new topic may also list visible catalogue entries that already exist.
+          const items = [...old.filter(b => b.stance === 'objective' && !b.hidden && includes(b.productAttrs)).map(ref), ...added];
+          const page = await pages.create({ data: { slug, title, intro, items, published: true, version: 1 } });
+          await writeRevision(app, { pageDocumentId: page.documentId, version: 1, action: 'create', title, intro, items, summary: '美妆目录第四版' });
+        }
       }
       await marker.set({ value: { count: products.length, topics: topics.length } });
       console.log('Beauty catalogue updated:', fresh.length, 'new products,', topics.length, 'topics.');

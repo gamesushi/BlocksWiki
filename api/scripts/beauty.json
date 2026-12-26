@@ -1995,5 +1995,280 @@
     ],
     "productUrl": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
     "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Exosome & NAD+ Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "外泌体",
+      "NAD+"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/exosome-nad-moisturizer",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Exosome Glow Boosting Mist",
+    "categoryPath": [
+      "护肤",
+      "喷雾"
+    ],
+    "volume": "80 mL",
+    "ingredients": [
+      "外泌体"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/exosome-glow-boosting-mist",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Low pH Niacinamide Micellar Cleansing Water",
+    "categoryPath": [
+      "清洁",
+      "卸妆水"
+    ],
+    "volume": "400 / 100 mL",
+    "ingredients": [
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/low-ph-niacinamide-micellar-cleansing-water",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 Peptide B5 Sensitive Repair Salve Lip Balm",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "12 g",
+    "ingredients": [
+      "多肽"
+    ],
+    "productUrl": "https://www.cosrx.com/products/5-peptide-b5-sensitive-repair-salve-lip-balm",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 Peptide Ceramide Barrier Comfort Lip Mask",
+    "categoryPath": [
+      "唇部",
+      "唇膜"
+    ],
+    "volume": "12 g",
+    "ingredients": [
+      "神经酰胺",
+      "多肽"
+    ],
+    "productUrl": "https://www.cosrx.com/products/5-peptide-ceramide-barrier-comfort-lip-mask",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 Peptide Collagen Tinted Lip Fill Treatment",
+    "categoryPath": [
+      "唇部",
+      "润唇精华"
+    ],
+    "volume": "12 g",
+    "ingredients": [
+      "多肽",
+      "胶原蛋白"
+    ],
+    "productUrl": "https://www.cosrx.com/products/5-peptide-collagen-tinted-lip-fill-treatment",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "One Step Original Peptide Collagen Lifting Glow Pad",
+    "categoryPath": [
+      "护肤",
+      "棉片"
+    ],
+    "volume": "300 mL",
+    "ingredients": [
+      "多肽",
+      "胶原蛋白"
+    ],
+    "productUrl": "https://www.cosrx.com/products/one-step-original-peptide-collagen-lifting-glow-pad",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Vitamin E Vitalizing Sunscreen SPF 50+",
+    "categoryPath": [
+      "护肤",
+      "防晒"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "维生素 E"
+    ],
+    "productUrl": "https://www.cosrx.com/products/vitamin-e-vitalizing-sunscreen-spf-50",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Ceramide Skin Barrier Moisturizing Mist",
+    "categoryPath": [
+      "护肤",
+      "喷雾"
+    ],
+    "volume": "120 mL",
+    "ingredients": [
+      "神经酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-the-ceramide-skin-barrier-moisturizing-mist",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The AHA BHA PHA LHA 35 Peel",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "AHA",
+      "BHA",
+      "PHA"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-aha-bha-pha-lha-35-peel",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Lip Sleep Balancium Ceramide Lip Butter Sleeping Mask",
+    "categoryPath": [
+      "唇部",
+      "唇膜"
+    ],
+    "volume": "0.70 fl oz",
+    "ingredients": [
+      "神经酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/lip-sleep-balancium-ceramide-lip-butter-sleeping-mask",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Full Fit Propolis Light Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "65 mL",
+    "ingredients": [
+      "蜂胶"
+    ],
+    "productUrl": "https://www.cosrx.com/products/full-fit-propolis-light-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Hyaluronic Acid Intensive Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "3.52 oz",
+    "ingredients": [
+      "透明质酸"
+    ],
+    "productUrl": "https://www.cosrx.com/products/hyaluronic-acid-intensive-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "The Perfector Salicylic Acid Body Wash",
+    "categoryPath": [
+      "身体护理",
+      "沐浴露"
+    ],
+    "volume": "16.9 fl oz",
+    "ingredients": [
+      "水杨酸"
+    ],
+    "productUrl": "https://naturium.com/products/the-perfector-salicylic-acid-body-wash",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Multi-Peptide Advanced Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "1.0 fl oz",
+    "ingredients": [
+      "多肽"
+    ],
+    "productUrl": "https://naturium.com/products/multi-peptide-advanced-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Niacinamide Serum 12% Plus Zinc 2%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "1.0 fl oz",
+    "ingredients": [
+      "烟酰胺",
+      "锌"
+    ],
+    "productUrl": "https://naturium.com/products/niacinamide-serum-12-plus-zinc-2",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Vitamin C Complex Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "1.0 fl oz",
+    "ingredients": [
+      "维生素 C"
+    ],
+    "productUrl": "https://naturium.com/products/vitamin-c-complex-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Dew-Glow Moisturizer SPF 50",
+    "categoryPath": [
+      "护肤",
+      "防晒"
+    ],
+    "volume": "1.7 fl oz",
+    "ingredients": [
+      "烟酰胺",
+      "乙基抗坏血酸"
+    ],
+    "productUrl": "https://naturium.com/products/dew-glow-moisturizer-spf-50-original",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Dew-Glow Moisturizer Mineral SPF 50",
+    "categoryPath": [
+      "护肤",
+      "防晒"
+    ],
+    "volume": "1.7 fl oz",
+    "ingredients": [
+      "烟酰胺",
+      "乙基抗坏血酸"
+    ],
+    "productUrl": "https://naturium.com/products/dew-glow-moisturizer-mineral-spf-50",
+    "checkedOn": "2026-12-27"
   }
 ]
