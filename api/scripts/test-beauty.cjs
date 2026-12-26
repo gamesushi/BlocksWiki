@@ -7,7 +7,18 @@ const { test } = require('node:test');
 const SQLite = require('better-sqlite3');
 const { getTemplate, sanitizeAttrs, catalogSummary } = require('../dist/src/utils/templates');
 const { isSection } = require('../dist/src/utils/sections');
-const products = require('./beauty.json');
+const { products, topics, validateCatalogue } = require('./beauty-catalog.cjs');
+
+test('100 distinct product pages on the matching official domains', () => {
+  assert.equal(products.length, 100);
+  assert.equal(new Set(products.map(p => p.brand)).size, 7);
+  validateCatalogue(products);
+  const [first, second] = products;
+  assert.throws(() => validateCatalogue([first, { ...second, productUrl: first.productUrl }]));
+  assert.throws(() => validateCatalogue([first, { ...second, name: first.name }]));
+  assert.throws(() => validateCatalogue([{ ...first, productUrl: first.productUrl.replace('.com/', '.com.example.com/') }]));
+  assert.throws(() => validateCatalogue([{ ...first, productUrl: 'https://beautyofjoseon.com/' }]));
+});
 
 test('only sourced beauty products can use the structured template', () => {
   assert.equal(getTemplate('recipe'), undefined);
@@ -39,13 +50,13 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
     DATABASE_CLIENT: 'sqlite', DATABASE_FILENAME: filename, STRAPI_TELEMETRY_DISABLED: 'true',
     BLOCKWIKI_ADMINS: '', BROWSER: 'false',
   });
-  function seed(expectLegacy = false) {
+  function seed(expectedError) {
     const run = spawnSync(process.execPath, ['scripts/seed-beauty.cjs'], { encoding: 'utf8', timeout: 60000 });
     const logs = run.stdout + run.stderr;
     assert.ifError(run.error);
-    if (expectLegacy) {
+    if (expectedError) {
       assert.notEqual(run.status, 0);
-      assert.match(logs, /Legacy catalogue detected/);
+      assert.match(logs, expectedError);
     } else assert.equal(run.status, 0, logs);
     return logs;
   }
@@ -59,7 +70,16 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
     assert(blocks.every(b => b.stance === 'objective' && b.locked && b.section === 'beauty' &&
       !b.creatorName && !b.coverImageUrl && b.productAttrs.checkedOn && b.searchText.includes(b.productAttrs.name)));
     const pages = await app.documents('api::wiki-page.wiki-page').findMany({ limit: -1 });
-    assert.equal(pages.length, 3);
+    assert.equal(pages.length, 10);
+    const byId = new Map(blocks.map(b => [b.documentId, b.productAttrs.productUrl]));
+    assert.deepEqual(new Set(byId.values()), new Set(products.map(p => p.productUrl)));
+    for (const topic of topics) {
+      const page = pages.find(p => p.slug === topic.slug);
+      assert(page.published);
+      assert.deepEqual(page.items.map(item => byId.get(item.blockId)).sort(),
+        products.filter(topic.includes).map(p => p.productUrl).sort());
+    }
+    assert.equal(pages.flatMap(p => p.items).length, 124);
     const target = blocks.find(b => b.productAttrs.name === 'Dynasty Cream');
     assert.equal(pages.filter(p => p.items.some(item => item.blockId === target.documentId)).length, 2);
     const ctx = {
@@ -82,14 +102,36 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
   const db = new SQLite(filename, { fileMustExist: true });
   try {
     assert.equal(db.prepare('SELECT count(*) AS n FROM block_revisions').get().n, products.length + 1);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 3);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 10);
     for (const table of ['block_revisions', 'blocks']) {
       const { id, product_attrs } = db.prepare('SELECT id, product_attrs FROM ' + table + ' LIMIT 1').get();
       const write = db.prepare('UPDATE ' + table + ' SET product_attrs = ? WHERE id = ?');
       write.run(JSON.stringify({ sourceSite: 'legacy', reviewCount: 0 }), id);
-      seed(true);
+      seed(/Legacy catalogue detected/);
       write.run(product_attrs, id);
     }
+    // Reconstruct v1 in this disposable file, retaining the edited Dynasty Cream.
+    db.exec(`
+      DELETE FROM blocks WHERE id NOT IN (SELECT id FROM blocks ORDER BY id LIMIT 12);
+      DELETE FROM block_revisions WHERE block_document_id NOT IN (SELECT document_id FROM blocks);
+      DELETE FROM wiki_pages WHERE slug NOT IN ('cleansing', 'niacinamide', 'moisturizers');
+      DELETE FROM wiki_revisions WHERE page_document_id NOT IN (SELECT document_id FROM wiki_pages);
+      UPDATE wiki_pages SET items = (SELECT json_group_array(json(value)) FROM json_each(wiki_pages.items)
+        WHERE json_extract(value, '$.blockId') IN (SELECT document_id FROM blocks));
+      UPDATE wiki_revisions SET items = (SELECT items FROM wiki_pages WHERE document_id = page_document_id);
+      UPDATE strapi_core_store_settings SET key = 'core_beauty_initial-catalog-v1', value = '{"count":12}'
+        WHERE key = 'core_beauty_catalog-v2';
+      UPDATE wiki_pages SET version = 2 WHERE slug = 'moisturizers';
+    `);
+    seed(/Original topic changed/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 12);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 3);
+    db.exec("UPDATE wiki_pages SET version = 1 WHERE slug = 'moisturizers'");
+    assert.match(seed(), /88 new products/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 100);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM wiki_revisions').get().n, 13);
+    assert.equal(db.prepare('SELECT sum(json_array_length(items)) AS n FROM wiki_pages').get().n, 124);
+    assert.equal(db.prepare("SELECT json_extract(product_attrs, '$.volume') AS size FROM blocks WHERE revision = 2").get().size, '42 mL');
     assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
   } finally {
     db.close();

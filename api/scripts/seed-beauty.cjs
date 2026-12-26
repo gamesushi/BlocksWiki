@@ -1,52 +1,84 @@
-// Explicit, offline, once per database. Never impersonate an author or reload deleted records.
+// Explicit, offline, transactional. Run with Strapi stopped.
 const path = require('node:path');
 const { createStrapi } = require('@strapi/strapi');
 const { catalogSummary, getTemplate, sanitizeAttrs } = require('../dist/src/utils/templates');
 const { ensureBaseline } = require('../dist/src/utils/block-perms');
 const { writeRevision } = require('../dist/src/api/wiki-page/services/revisions');
-const products = require('./beauty.json');
+const { products, topics, v1Size, validateCatalogue } = require('./beauty-catalog.cjs');
+
+const originalTopics = new Set(['cleansing', 'niacinamide', 'moisturizers']);
+const originalUrls = new Set(products.slice(0, v1Size).map(p => p.productUrl));
+const paragraph = text => ({ blocks: [{ type: 'paragraph', data: { text } }] });
+
+async function seed(app) {
+  validateCatalogue(products);
+  const store = key => app.store({ type: 'core', name: 'beauty', key });
+  const marker = store('catalog-v2');
+  const blocks = app.documents('api::block.block');
+  const pages = app.documents('api::wiki-page.wiki-page');
+  await app.db.transaction(async () => {
+    if (await marker.get()) return console.log('Already initialized. No changes.');
+    const previous = await store('initial-catalog-v1').get();
+    if (previous ? previous.count !== v1Size : (await blocks.count()) || (await pages.count())) {
+      throw new Error('Expected an empty database or the original 12-product catalogue.');
+    }
+    // Never recreate deleted v1 records or replace user submissions on a URL/name collision.
+    const additions = products.slice(previous ? v1Size : 0);
+    const existing = previous ? await blocks.findMany({
+      filters: { templateKey: 'beauty' }, fields: ['productAttrs', 'stance', 'hidden'], limit: -1,
+    }) : [];
+    const names = new Set(existing.map(b => b.productAttrs?.brand + '/' + b.productAttrs?.name));
+    const urls = new Set(existing.map(b => b.productAttrs?.productUrl));
+    const records = [];
+    for (const p of additions) {
+      const result = sanitizeAttrs(getTemplate('beauty'), p);
+      if (!result.ok || urls.has(p.productUrl) || names.has(p.brand + '/' + p.name)) {
+        throw new Error('Invalid or conflicting product: ' + p.name);
+      }
+      const record = await blocks.create({ data: {
+        templateKey: 'beauty', stance: 'objective', revision: 1,
+        productAttrs: { ...result.attrs, checkedOn: p.checkedOn },
+        content: paragraph(catalogSummary(p)),
+      } });
+      await ensureBaseline(app, record);
+      records.push(record);
+    }
+
+    for (const topic of topics) {
+      const { slug, title, includes } = topic;
+      const added = records.filter(b => includes(b.productAttrs)).map(b => ({ type: 'block', blockId: b.documentId }));
+      const prior = await pages.findFirst({ filters: { slug } });
+      const upgrading = previous && originalTopics.has(slug);
+      if (upgrading && (!prior || prior.version !== 1 || !prior.published || prior.title !== title)) {
+        throw new Error('Original topic changed or missing. No changes committed: ' + slug);
+      }
+      if (!upgrading && prior) throw new Error('Topic slug already in use: ' + slug);
+      // The new topics also reference original v1 products, such as Revive Eye Serum.
+      const original = previous && !upgrading ? existing.filter(b =>
+        b.stance === 'objective' && !b.hidden && originalUrls.has(b.productAttrs?.productUrl) &&
+        includes(b.productAttrs)
+      ).map(b => ({ type: 'block', blockId: b.documentId })) : [];
+      const items = [...(prior?.items ?? original), ...added];
+      const intro = paragraph(topic.intro);
+      const version = prior ? prior.version + 1 : 1;
+      const page = prior
+        ? await pages.update({ documentId: prior.documentId, data: { intro, items, version } })
+        : await pages.create({ data: { slug, title, intro, items, published: true, version } });
+      await writeRevision(app, {
+        pageDocumentId: page.documentId, version, action: prior ? 'update' : 'create',
+        title, intro, items, summary: '美妆目录第二版',
+      });
+    }
+    await marker.set({ value: { count: products.length, topics: topics.length } });
+    console.log('Beauty catalogue updated:', additions.length, 'new products,', topics.length, 'topics.');
+  });
+}
 
 async function main() {
   const app = createStrapi({ distDir: path.resolve('dist') });
   try {
     await app.load();
-    const marker = app.store({ type: 'core', name: 'beauty', key: 'initial-catalog-v1' });
-    if (await marker.get()) return console.log('Already initialized. No changes.');
-    const blocks = app.documents('api::block.block');
-    const pages = app.documents('api::wiki-page.wiki-page');
-    if ((await blocks.count()) || (await pages.count())) {
-      throw new Error('Seed requires an empty catalogue and wiki. No records replaced.');
-    }
-    const seen = new Set();
-    const paragraph = text => ({ blocks: [{ type: 'paragraph', data: { text } }] });
-    await app.db.transaction(async () => {
-      const records = [];
-      for (const p of products) {
-        const result = sanitizeAttrs(getTemplate('beauty'), p);
-        if (!result.ok || seen.has(p.productUrl)) throw new Error('Invalid or duplicate product: ' + p.name);
-        seen.add(p.productUrl);
-        const record = await blocks.create({ data: {
-          templateKey: 'beauty', stance: 'objective', revision: 1,
-          productAttrs: { ...result.attrs, checkedOn: p.checkedOn },
-          content: paragraph(catalogSummary(p)),
-        } });
-        await ensureBaseline(app, record);
-        records.push(record);
-      }
-      // A real example of reuse: the same product can belong to several independent indexes.
-      for (const [slug, title, text, select] of [
-        ['cleansing', '洁面与卸妆', '按剂型区分洁面、卸妆油和卸妆膏。查看单品详情可核对品牌列出的容量和部分成分。', p => p.categoryPath[0] === '清洁'],
-        ['niacinamide', '含烟酰胺的单品', '这里按成分收录，不按效果排序。未列出浓度时，不能从成分名称推算用量。', p => p.ingredients.includes('烟酰胺')],
-        ['moisturizers', '面霜与保湿凝胶', '这里按产品形态整理保湿单品。不同地区和批次可能有差异，请对照手中包装。', p => p.categoryPath[0] === '保湿'],
-      ]) {
-        const items = records.filter(b => select(b.productAttrs)).map(b => ({ type: 'block', blockId: b.documentId }));
-        const intro = paragraph(text);
-        const page = await pages.create({ data: { slug, title, intro, items, published: true, version: 1 } });
-        await writeRevision(app, { pageDocumentId: page.documentId, version: 1, action: 'create', title, intro, items });
-      }
-      await marker.set({ value: { count: records.length } });
-    });
-    console.log('Beauty catalogue initialized:', products.length, 'products, 3 wiki pages.');
+    await seed(app);
   } finally {
     await app.destroy();
   }

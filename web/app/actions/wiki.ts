@@ -136,7 +136,7 @@ export async function resolveWikiItems(items: WikiItem[], slug?: string): Promis
     fetchByDocumentIds<Block>(
       'blocks',
       blockIds,
-      ['excerpt', 'coverImageUrl', 'creatorName', 'connectionCount', 'sourceUrl'],
+      ['excerpt', 'coverImageUrl', 'creatorName', 'connectionCount', 'sourceUrl', 'productAttrs'],
       true
     ),
     fetchByDocumentIds<Channel>('channels', channelIds, [
@@ -176,15 +176,20 @@ export async function resolveWikiItems(items: WikiItem[], slug?: string): Promis
   return items.map((it, slot): ResolvedItem => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
     if (it.type === 'text') return { type: 'text', content: it.content as any };
-    if (it.type === 'block')
+    if (it.type === 'block') {
+      const record = blockMap.get(it.blockId);
+      // 专题直接链接结构化单品来源，避免把整份配方带入结果。
+      const block = record ? { ...record, sourceUrl: record.productAttrs?.productUrl || record.sourceUrl } : null;
+      if (block) delete block.productAttrs;
       return {
         type: 'block',
         note: it.note,
         blockId: it.blockId,
-        block: blockMap.get(it.blockId) ?? null,
+        block,
         content: contentMap[it.blockId] ?? null,
         own: !!it.own,
       };
+    }
     if (it.type === 'opinions') {
       const got = opinionBySlot.get(slot);
       const topN = Math.min(10, Math.max(1, it.topN ?? 1));

@@ -39,7 +39,7 @@ export default async function HomePage({
   ]);
   const t = await getTranslations('Section.beauty');
   const ts = await getTranslations('Section');
-  const topics = wiki.filter(page => page.published).slice(0, 3);
+  const topics = wiki.filter(page => page.published).slice(0, 10);
   const tw = await getTranslations('Wiki');
   const tc = await getTranslations('Channel');
   const tf = await getTranslations('Feed');
@@ -58,7 +58,7 @@ export default async function HomePage({
           <div className="text-base-content"><SearchBar /></div>
           <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label={ts('categories')}>
             <Link className="font-semibold hover:underline" href="/browse/beauty">{t('browseCta')} →</Link>
-            {facets?.children.slice(0, 6).map(c => (
+            {facets?.children.slice(0, 10).map(c => (
               <Link key={c.path} href={`/browse/beauty?category=${encodeURIComponent(c.path)}`} className="hover:underline">
                 {c.name}
               </Link>
@@ -91,7 +91,7 @@ export default async function HomePage({
       {tab === 'latest' && topics.length > 0 && (
         <section className="mb-10">
           <h2 className="bw-heading mb-4 text-xl"><Link href="/wiki">{tw('homeTitle')} →</Link></h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {topics.map(page => (
               <Link key={page.documentId} href={`/wiki/${page.slug}`}
                 className="bw-card bw-card-hover flex min-w-0 items-center justify-between gap-2 !px-5 !py-4">

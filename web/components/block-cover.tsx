@@ -51,13 +51,48 @@ export function BlockCover({
 
   // 没有授权照片时使用通用类别图标，不模拟具体品牌的真实包装。
   if (block.templateKey === 'beauty') {
-    const category = block.facetCategory?.split('/').pop();
+    const category = block.facetCategory?.split('/').pop() ?? '';
+    const jar = ['面霜', '卸妆膏', '身体霜', '泥膜', '眼膜', '唇膜', '棉片'].includes(category);
+    const compact = ['粉饼', '腮红膏', '修容膏', '腮红粉'].includes(category);
+    const stick = ['唇膏', '颈霜棒', '去角质棒'].includes(category);
+    const wand = ['睫毛膏', '染眉膏', '唇油'].includes(category);
+    const pencil = ['眼影棒', '唇线笔'].includes(category);
     const tone = ['#a05e61', '#876244', '#497671', '#66618a'][hashString(title) % 4];
     return (
       <div className={`grid place-items-center ${plate} ${className}`} aria-hidden="true">
         <svg className="h-4/5 w-4/5" viewBox="0 0 160 160" stroke={tone} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" fill="white" fillOpacity=".7">
           <ellipse cx="83" cy="136" rx="46" ry="6" stroke="none" fill={tone} fillOpacity=".14" />
-          {category === '面霜' || category === '卸妆膏' ? (
+          {compact ? (
+            <>
+              <ellipse cx="80" cy="59" rx="42" ry="37" />
+              <ellipse cx="80" cy="59" rx="35" ry="30" fill={tone} fillOpacity=".10" />
+              <path d="M68 64l18-18m-8 22 12-12" stroke="white" strokeWidth="4" />
+              <path d="M31 107v8a49 20 0 0 0 98 0v-8Z" fill={tone} />
+              <ellipse cx="80" cy="107" rx="49" ry="21" />
+              <ellipse cx="80" cy="107" rx="39" ry="15" fill={tone} fillOpacity=".45" />
+            </>
+          ) : stick ? (
+            <>
+              <path d="M66 70V30q0-8 8-4l16 10q4 3 4 9v25Z" fill={tone} />
+              <rect x="62" y="60" width="36" height="35" rx="3" />
+              <rect x="58" y="86" width="44" height="49" rx="4" fill={tone} />
+              <path d="M66 96v30" stroke="white" opacity=".6" />
+            </>
+          ) : wand ? (
+            <>
+              <rect x="44" y="62" width="31" height="73" rx="5" />
+              <rect x="51" y="51" width="17" height="11" rx="2" fill={tone} />
+              <rect x="90" y="20" width="26" height="47" rx="4" fill={tone} />
+              <path d="M103 67v54" strokeWidth="4" />
+              <rect x="97" y="100" width="12" height="32" rx="6" fill={tone} />
+            </>
+          ) : pencil ? (
+            <g transform="rotate(23 80 80)">
+              <path d="M69 43 80 16l11 27Z" fill={tone} />
+              <rect x="69" y="43" width="22" height="97" rx="2" />
+              <rect x="69" y="112" width="22" height="28" rx="2" fill={tone} />
+            </g>
+          ) : jar ? (
             <>
               <rect x="34" y="76" width="92" height="59" rx="14" />
               <rect x="33" y="63" width="94" height="21" rx="6" fill={tone} />
@@ -70,7 +105,7 @@ export function BlockCover({
               <path d="M65 60h30v6q16 5 16 17v44q0 8-8 8H57q-8 0-8-8V83q0-12 16-17Z" />
               <path d="M57 87v31m13-71v7m7-7v7m7-7v7m7-7v7" opacity=".45" />
             </>
-          ) : category === '精华水' || category === '卸妆油' ? (
+          ) : ['精华水', '卸妆油', '沐浴露', '身体乳', '喷雾', '化妆水'].includes(category) ? (
             <>
               <path d="M80 37V22h29" strokeWidth="5" fill="none" />
               <rect x="66" y="32" width="28" height="21" rx="3" fill={tone} />
@@ -84,9 +119,11 @@ export function BlockCover({
               <path d="M47 35h66m-58 7 8 56" opacity=".45" />
             </>
           )}
-          <g transform={category === '面霜' || category === '卸妆膏' ? 'translate(80 108)' : category === '洁面' || category === '凝胶' ? 'translate(80 74)' : 'translate(80 97)'}>
+          {!compact && !stick && !wand && !pencil && (
+          <g transform={jar ? 'translate(80 108)' : category === '洁面' || category === '凝胶' ? 'translate(80 74)' : 'translate(80 97)'}>
             <path d="M0-11Q2-6 7 0A8 8 0 1 1-7 0Q-2-6 0-11Z" fill={tone} fillOpacity=".25" />
           </g>
+          )}
         </svg>
       </div>
     );
