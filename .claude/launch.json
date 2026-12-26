@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "lifewiki-web",
+      "name": "blockswiki-web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "/Users/hebeihang/DEV/sns/lifewiki/web"],
+      "runtimeArgs": ["run", "dev", "--prefix", "/Users/hebeihang/DEV/sns/blockswiki/web"],
       "port": 3001,
       "autoPort": true
     }

@@ -1,156 +1,254 @@
 @import "tailwindcss";
 
 /*
- * BlocksWiki 自定义主题 —— 受 Are.na / Notion 启发：
- * 默认主题 Mosaic（Logo 蓝绿紫马赛克：浅灰蓝底 + 主蓝 + 绿辅 + 紫强调）；
- * 另有 Blocks（暖米色底 + 珊瑚橙主色 + 薰衣草紫辅色）。
- * 所有颜色通过 oklch 定义，保证感知均匀、暗色模式下自动降级。
+ * BlocksWiki 主题。设计稿：docs/design/mockups.html
+ *
+ *   counter       C · 柜台（默认）：暖白底，单品放在淡色衬板上，圆角卡片，墨色主按钮，玫瑰色点缀。
+ *   counter-dark  C 的深色版（系统为深色时默认）。
+ *   arena         B · Are.na 原味（可切换）：纯白、直角、细灰框、等宽元信息，几乎无色。
+ *
+ * 组件只用主题令牌和下面的 bw-* 类，不写死颜色。两个方向的差别（圆角、衬板、阴影、字体）
+ * 都放在令牌里，所以同一套组件在两个主题下呈现完全不同的样子。
+ * 颜色用 oklch，保证感知均匀。
  */
 @plugin "daisyui" {
-  themes: mosaic --default, blocks, blocks-dark --prefersdark, corporate, cupcake, dracula;
+  themes: counter --default, counter-dark --prefersdark, arena;
 }
 
-/* ═══════════════════════ light: blocks ═══════════════════════ */
-[data-theme=blocks] {
-  color-scheme: light;
-
-  /* 底色：三层递进，从页面底到卡片到输入框 */
-  --color-base-100: oklch(98% .006 80);
-  --color-base-200: oklch(95% .009 80);    /* 页面背景 */
-  --color-base-300: oklch(90% .015 80);      /* 边框 */
-
-  /* 内容文字 */
-  --color-base-content: oklch(28% .02 260);
-
-  /* 主色：珊瑚橙 — 温暖但不刺眼 */
-  --color-primary: oklch(68% .18 40);
-  --color-primary-content: oklch(98% .01 40);
-
-  /* 辅色：薰衣草紫 */
-  --color-secondary: oklch(65% .12 270);
-  --color-secondary-content: oklch(95% .01 270);
-
-  /* 强调：薄荷绿（用于成功态 / 已连接标记等） */
-  --color-accent: oklch(70% .14 165);
-  --color-accent-content: oklch(25% .04 165);
-
-  /* 中性色阶（用于 badge / muted 文本等） */
-  --color-neutral: oklch(20% .015 260);
-  --color-neutral-content: oklch(96% .005 260);
-
-  /* 信息 / 错误 */
-  --color-info: oklch(60% .16 240);
-  --color-info-content: oklch(25% .04 240);
-  --color-success: oklch(65% .16 155);
-  --color-success-content: oklch(25% .03 155);
-  --color-warning: oklch(75% .16 75);
-  --color-warning-content: oklch(25% .04 75);
-  --color-error: oklch(60% .22 25);
-  --color-error-content: oklch(98% .01 25);
-
-  /* 圆角统一 */
-  --rounded-box: .65rem;
-  --rounded-btn: .5rem;
-  --rounded-badge: 1rem;
-
-  /* 阴影：多层叠加，让元素"浮起来" */
-  --shadow-sm: 0 1px 2px oklch(0% 0 0 / .04), 0 1px 3px oklch(0% 0 0 / .06);
-  --shadow-md: 0 4px 8px -2px oklch(0% 0 0 / .07), 0 3px 6px -4px oklch(0% 0 0 / .05);
-  --shadow-lg: 0 10px 20px -4px oklch(0% 0 0 / .08), 0 6px 10px -6px oklch(0% 0 0 / .05);
-
-  /* 边框宽度 */
-  --border-btn: 1px;
-  --border-outline: 1px;
-}
-
-/* ═══════════════════════ dark: blocks-dark ═══════════════════════ */
-[data-theme=blocks-dark] {
-  color-scheme: dark;
-
-  --color-base-100: oklch(18% .015 260);
-  --color-base-200: oklch(15% .018 260);
-  --color-base-300: oklch(22% .02 260);
-  --color-base-content: oklch(92% .01 80);
-
-  --color-primary: oklch(72% .18 35);
-  --color-primary-content: oklch(18% .02 35);
-
-  --color-secondary: oklch(62% .14 275);
-  --color-secondary-content: oklch(92% .01 275);
-
-  --color-accent: oklch(68% .14 165);
-  --color-accent-content: oklch(93% .01 165);
-
-  --color-neutral: oklch(85% .01 80);
-  --color-neutral-content: oklch(20% .015 260);
-
-  --shadow-sm: 0 1px 3px oklch(0% 0 0 / .15);
-  --shadow-md: 0 4px 10px oklch(0% 0 0 / .2);
-  --shadow-lg: 0 10px 24px oklch(0% 0 0 / .25);
-}
-
-/* ═══════════════════════ light: mosaic（默认 · Logo 马赛克蓝绿紫） ═══════════════════════ */
+/* ═══════════════════════ C · 柜台 ═══════════════════════ */
 :root:not([data-theme]),
-[data-theme=mosaic] {
+[data-theme=counter] {
   color-scheme: light;
+  --color-base-100: oklch(100% 0 0);          /* 卡片 */
+  --color-base-200: oklch(98.4% .006 40);     /* 页面：暖白 */
+  --color-base-300: oklch(92.5% .012 40);     /* 分隔线 */
+  --color-base-content: oklch(26% .014 30);   /* 墨色 */
 
-  /* 底色：Logo 背景的浅灰蓝，清爽通透 */
-  --color-base-100: oklch(97% .01 225);
-  --color-base-200: oklch(94% .014 225);
-  --color-base-300: oklch(86% .02 225);
+  --color-primary: oklch(52% .12 5);          /* 玫瑰：链接、选中、强调 */
+  --color-primary-content: oklch(99% 0 0);
+  --color-secondary: oklch(60% .06 140);      /* 鼠尾草绿 */
+  --color-secondary-content: oklch(99% 0 0);
+  --color-accent: oklch(70% .08 75);          /* 沙金 */
+  --color-accent-content: oklch(22% .02 60);
+  --color-neutral: oklch(26% .014 30);        /* 主按钮用墨色，不用彩色 */
+  --color-neutral-content: oklch(99% 0 0);
 
-  /* 内容文字：深蓝灰，呼应 logo 深色方块 */
-  --color-base-content: oklch(28% .045 250);
+  --color-info: oklch(56% .1 240);
+  --color-info-content: oklch(99% 0 0);
+  --color-success: oklch(55% .11 150);
+  --color-success-content: oklch(99% 0 0);
+  --color-warning: oklch(68% .14 65);
+  --color-warning-content: oklch(22% .03 60);
+  --color-error: oklch(55% .19 25);
+  --color-error-content: oklch(99% 0 0);
 
-  /* 主色：Logo 主蓝（偏深） */
-  --color-primary: oklch(55% .15 250);
-  --color-primary-content: oklch(98% .01 250);
+  --radius-selector: .625rem;
+  --radius-field: .625rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 
-  /* 辅色：Logo 绿色方块 */
-  --color-secondary: oklch(68% .12 160);
-  --color-secondary-content: oklch(18% .04 160);
+  /* Tailwind 的 rounded-* 读这些变量：跟着主题走 */
+  --radius-md: .5rem;
+  --radius-lg: .75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
 
-  /* 强调：Logo 紫色方块 */
-  --color-accent: oklch(60% .14 290);
-  --color-accent-content: oklch(98% .02 290);
-
-  /* 中性：接近 logo 深色轮廓 */
-  --color-neutral: oklch(22% .03 250);
-  --color-neutral-content: oklch(96% .005 250);
-
-  /* 信息 / 成功 / 警告 / 错误：在蓝绿基调上做区分 */
-  --color-info: oklch(60% .16 240);
-  --color-info-content: oklch(20% .04 240);
-  --color-success: oklch(65% .16 155);
-  --color-success-content: oklch(18% .04 155);
-  --color-warning: oklch(78% .16 80);
-  --color-warning-content: oklch(25% .04 80);
-  --color-error: oklch(60% .22 25);
-  --color-error-content: oklch(98% .01 25);
-
-  /* 圆角 */
-  --rounded-box: .65rem;
-  --rounded-btn: .5rem;
-  --rounded-badge: 1rem;
-
-  /* 阴影：偏冷的灰蓝阴影 */
-  --shadow-sm: 0 1px 2px oklch(0% 0 0 / .04), 0 1px 3px oklch(0% 0 0 / .06);
-  --shadow-md: 0 4px 8px -2px oklch(0% 0 0 / .07), 0 3px 6px -4px oklch(0% 0 0 / .05);
-  --shadow-lg: 0 10px 20px -4px oklch(0% 0 0 / .08), 0 6px 10px -6px oklch(0% 0 0 / .05);
-
-  --border-btn: 1px;
-  --border-outline: 1px;
+  /* BlocksWiki 自有令牌 */
+  --bw-tint: oklch(94.5% .02 5);              /* 选中态底色（浅玫瑰） */
+  --bw-plate-0: oklch(93.5% .022 30);         /* 单品衬板：裸粉 */
+  --bw-plate-1: oklch(93.5% .018 135);        /* 鼠尾草 */
+  --bw-plate-2: oklch(92.5% .022 80);         /* 沙 */
+  --bw-plate-3: oklch(92.5% .016 265);        /* 雾蓝 */
+  --bw-plate-ink: oklch(26% .014 30);         /* 衬板上的文字色 */
+  --bw-card-bg: var(--color-base-100);
+  --bw-card-pad: .625rem;
+  --bw-thumb-radius: .75rem;
+  --bw-thumb-ring: 0 0 0 0 transparent;
+  --bw-thumb-ring-hover: 0 0 0 0 transparent;
+  --bw-lift: -2px;
+  --bw-hover-shadow: 0 12px 28px -14px oklch(30% .05 20 / .35);
+  --bw-meta-font: var(--font-sans);
+  --bw-title-weight: 600;
+  --bw-heading-weight: 700;
+  --bw-heading-tracking: -.02em;
 }
 
-/* 选中文本也带一点蓝 */
-[data-theme=mosaic] ::selection {
-  background-color: oklch(60% .14 250 / .25);
+/* ═══════════════════════ C · 柜台（深色） ═══════════════════════ */
+[data-theme=counter-dark] {
+  color-scheme: dark;
+  --color-base-100: oklch(22% .01 30);
+  --color-base-200: oklch(17.5% .008 30);
+  --color-base-300: oklch(30% .012 30);
+  --color-base-content: oklch(93% .008 40);
+
+  --color-primary: oklch(76% .1 5);
+  --color-primary-content: oklch(18% .02 5);
+  --color-secondary: oklch(72% .06 140);
+  --color-secondary-content: oklch(18% .02 140);
+  --color-accent: oklch(78% .08 75);
+  --color-accent-content: oklch(20% .02 60);
+  --color-neutral: oklch(93% .008 40);
+  --color-neutral-content: oklch(18% .01 30);
+
+  --color-info: oklch(72% .1 240);
+  --color-info-content: oklch(18% .02 240);
+  --color-success: oklch(72% .11 150);
+  --color-success-content: oklch(18% .02 150);
+  --color-warning: oklch(78% .13 70);
+  --color-warning-content: oklch(20% .03 60);
+  --color-error: oklch(70% .16 25);
+  --color-error-content: oklch(18% .02 25);
+
+  --radius-selector: .625rem;
+  --radius-field: .625rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --radius-md: .5rem;
+  --radius-lg: .75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --bw-tint: oklch(30% .03 5);
+  /* 单品照片多是白底：深色下衬板仍用浅色，配合 multiply 让白底融进衬板 */
+  --bw-plate-0: oklch(86% .02 30);
+  --bw-plate-1: oklch(86% .016 135);
+  --bw-plate-2: oklch(85% .02 80);
+  --bw-plate-3: oklch(85% .015 265);
+  --bw-plate-ink: oklch(24% .014 30);         /* 衬板是浅色，文字仍用深墨 */
+  --bw-card-bg: var(--color-base-100);
+  --bw-card-pad: .625rem;
+  --bw-thumb-radius: .75rem;
+  --bw-thumb-ring: 0 0 0 0 transparent;
+  --bw-thumb-ring-hover: 0 0 0 0 transparent;
+  --bw-lift: -2px;
+  --bw-hover-shadow: 0 12px 28px -14px oklch(0% 0 0 / .6);
+  --bw-meta-font: var(--font-sans);
+  --bw-title-weight: 600;
+  --bw-heading-weight: 700;
+  --bw-heading-tracking: -.02em;
 }
+
+/* ═══════════════════════ B · Are.na 原味 ═══════════════════════ */
+[data-theme=arena] {
+  color-scheme: light;
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(100% 0 0);
+  --color-base-300: oklch(92% 0 0);
+  --color-base-content: oklch(18% 0 0);
+
+  --color-primary: oklch(48% .2 268);         /* 链接蓝，唯一的颜色 */
+  --color-primary-content: oklch(99% 0 0);
+  --color-secondary: oklch(48% .09 145);      /* 频道绿（Are.na 惯例） */
+  --color-secondary-content: oklch(99% 0 0);
+  --color-accent: oklch(48% .2 268);
+  --color-accent-content: oklch(99% 0 0);
+  --color-neutral: oklch(18% 0 0);
+  --color-neutral-content: oklch(99% 0 0);
+
+  --color-info: oklch(48% .2 268);
+  --color-info-content: oklch(99% 0 0);
+  --color-success: oklch(48% .12 150);
+  --color-success-content: oklch(99% 0 0);
+  --color-warning: oklch(60% .13 70);
+  --color-warning-content: oklch(99% 0 0);
+  --color-error: oklch(52% .2 25);
+  --color-error-content: oklch(99% 0 0);
+
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+
+  --bw-tint: oklch(96.5% 0 0);
+  --bw-plate-0: oklch(100% 0 0);
+  --bw-plate-1: oklch(100% 0 0);
+  --bw-plate-2: oklch(100% 0 0);
+  --bw-plate-3: oklch(100% 0 0);
+  --bw-plate-ink: oklch(18% 0 0);
+  --bw-card-bg: transparent;
+  --bw-card-pad: 0;
+  --bw-thumb-radius: 0;
+  --bw-thumb-ring: inset 0 0 0 1px oklch(92% 0 0);
+  --bw-thumb-ring-hover: inset 0 0 0 1px oklch(18% 0 0);
+  --bw-lift: 0;
+  --bw-hover-shadow: none;
+  --bw-meta-font: var(--font-mono);
+  --bw-title-weight: 400;
+  --bw-heading-weight: 400;
+  --bw-heading-tracking: -.01em;
+}
+
+/* ═══════════════════════ 板块配色（柜台主题） ═══════════════════════
+ * 美妆用主题默认（玫瑰 + 裸粉衬板）；美食偏暖（陶土 + 杏、黄油、番茄、罗勒）；旅游偏冷（深青 + 天、海、沙、薄荷）。
+ * 只换主色、选中底色和衬板，其余（圆角、字体、按钮）保持一致，三个板块仍是一个站。 */
+[data-section=food] {
+  --color-primary: oklch(52% .13 45);
+  --bw-tint: oklch(94.5% .028 60);
+  --bw-plate-0: oklch(93.5% .032 65);
+  --bw-plate-1: oklch(94.5% .04 95);
+  --bw-plate-2: oklch(93% .028 30);
+  --bw-plate-3: oklch(93.5% .028 130);
+}
+[data-section=travel] {
+  --color-primary: oklch(47% .08 220);
+  --bw-tint: oklch(94.5% .02 220);
+  --bw-plate-0: oklch(93.5% .022 230);
+  --bw-plate-1: oklch(93% .024 195);
+  --bw-plate-2: oklch(94% .022 85);
+  --bw-plate-3: oklch(93.5% .022 160);
+}
+[data-theme=counter-dark] [data-section=food] {
+  --color-primary: oklch(77% .1 55);
+  --bw-tint: oklch(30% .03 55);
+  --bw-plate-0: oklch(86% .03 65);
+  --bw-plate-1: oklch(87% .035 95);
+  --bw-plate-2: oklch(85.5% .026 30);
+  --bw-plate-3: oklch(86% .026 130);
+}
+[data-theme=counter-dark] [data-section=travel] {
+  --color-primary: oklch(77% .08 215);
+  --bw-tint: oklch(30% .03 215);
+  --bw-plate-0: oklch(86% .02 230);
+  --bw-plate-1: oklch(85.5% .022 195);
+  --bw-plate-2: oklch(86.5% .02 85);
+  --bw-plate-3: oklch(86% .02 160);
+}
+/* Are.na 不分板块配色 */
+[data-theme=arena] [data-section] {
+  --color-primary: oklch(48% .2 268);
+  --bw-tint: oklch(96.5% 0 0);
+  --bw-plate-0: oklch(100% 0 0);
+  --bw-plate-1: oklch(100% 0 0);
+  --bw-plate-2: oklch(100% 0 0);
+  --bw-plate-3: oklch(100% 0 0);
+}
+
+/* Are.na 是直角、无阴影的：把写死在组件里的圆角和阴影一并抹平 */
+[data-theme=arena] .rounded-full:not(.bw-round),
+[data-theme=arena] .rounded,
+[data-theme=arena] .rounded-sm { border-radius: 0; }
+[data-theme=arena] .shadow,
+[data-theme=arena] .shadow-sm,
+[data-theme=arena] .shadow-md,
+[data-theme=arena] .shadow-lg,
+[data-theme=arena] .shadow-xl { box-shadow: none; }
+
+::selection { background-color: color-mix(in oklch, var(--color-primary) 22%, transparent); }
 
 /* ═══════════════════════ 全局排版 ═══════════════════════ */
 @theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 body {
@@ -161,69 +259,184 @@ body {
   line-height: 1.6;
 }
 
-/* 让选择文本也有品牌感 */
-::selection {
-  background-color: oklch(68% .18 40 / .25);
-}
+/* body 是纵向 flex：带 mx-auto 的 main 会失去拉伸、按内容撑宽（手机上撑到 1000+px）。
+   统一给满宽，max-w-* 再负责收窄 */
+body > main { width: 100%; }
 
 /* ═══════════════════════ 复用组件类（主题感知） ═══════════════════════ */
-/* 所有颜色走 DaisyUI 主题令牌：切换 data-theme 时全站整体变色。 */
 @layer components {
+  /* 卡片外壳：C 是白底圆角卡，B 是透明（框画在缩略图上） */
   .bw-card {
-    @apply rounded-xl border border-base-300 bg-base-100 shadow-sm transition duration-200;
+    background: var(--bw-card-bg);
+    border-radius: var(--radius-box);
+    padding: var(--bw-card-pad);
+    transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s cubic-bezier(.2, .8, .2, 1);
   }
-  .bw-card-hover {
-    @apply hover:shadow-md hover:border-primary/40;
+  @media (hover: hover) {
+    .bw-card-hover:hover {
+      transform: translateY(var(--bw-lift));
+      box-shadow: var(--bw-hover-shadow);
+    }
+    .bw-card-hover:hover .bw-thumb::after { box-shadow: var(--bw-thumb-ring-hover); }
   }
-  /* 实心主色按钮（珊瑚/corporate蓝/cupcake粉/dracula紫 随主题变） */
+  /* 缩略图框：C 是衬板上的圆角块，B 是细灰框 */
+  .bw-thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--bw-thumb-radius);
+  }
+  /* 框线画在覆盖层上：子元素（衬板、照片）不会把它盖住 */
+  .bw-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--bw-thumb-ring);
+    pointer-events: none;
+    transition: box-shadow .15s ease-out;
+  }
+  /* 单品白底照片：融进衬板 */
+  .bw-product-img {
+    mix-blend-mode: multiply;
+    object-fit: contain;
+  }
+  .bw-plate-0 { background: var(--bw-plate-0); color: var(--bw-plate-ink); }
+  .bw-plate-1 { background: var(--bw-plate-1); color: var(--bw-plate-ink); }
+  .bw-plate-2 { background: var(--bw-plate-2); color: var(--bw-plate-ink); }
+  .bw-plate-3 { background: var(--bw-plate-3); color: var(--bw-plate-ink); }
+  /* 衬板内的次要文字：在衬板墨色基础上减淡，而不是用页面的 base-content */
+  .bw-on-plate-muted { color: color-mix(in oklch, var(--bw-plate-ink) 70%, transparent); }
+
+  .bw-title { font-weight: var(--bw-title-weight); }
+  .bw-heading { font-weight: var(--bw-heading-weight); letter-spacing: var(--bw-heading-tracking); }
+  .bw-meta { font-family: var(--bw-meta-font); font-variant-numeric: tabular-nums; }
+
+  /* 主按钮：墨色实心（不用彩色，彩色留给选中与链接） */
   .bw-btn {
-    @apply inline-flex items-center justify-center rounded-full bg-primary px-4 py-1.5 text-xs
-      font-medium text-primary-content shadow-sm transition-colors hover:bg-primary/90
-      disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-1.5 bg-neutral px-4 py-2 text-sm font-semibold
+      text-neutral-content transition-[opacity,transform] duration-150 ease-out hover:opacity-90
+      active:scale-[.97] disabled:opacity-40;
+    border-radius: var(--radius-field);
   }
   .bw-btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-base-300 px-4 py-1.5 text-xs
-      font-medium text-base-content/70 transition-colors hover:border-base-content/40 hover:text-base-content
-      disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-1.5 border border-base-300 bg-base-100 px-3.5 py-1.5
+      text-xs font-medium text-base-content/75 transition-[color,border-color,transform] duration-150 ease-out
+      hover:border-base-content/40 hover:text-base-content active:scale-[.97] disabled:opacity-40;
+    border-radius: var(--radius-field);
   }
   .bw-btn-outline {
-    @apply inline-flex items-center justify-center rounded-full border border-base-300 px-3 py-1.5 text-xs
-      font-medium text-base-content/70 transition-colors hover:border-primary hover:text-primary
-      disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-1.5 border border-base-300 bg-base-100 px-3 py-1.5
+      text-xs font-medium text-base-content/75 transition-[color,border-color,transform] duration-150 ease-out
+      hover:border-primary hover:text-primary active:scale-[.97] disabled:opacity-40;
+    border-radius: var(--radius-field);
   }
   .bw-input {
-    @apply w-full rounded-full border border-base-300 bg-base-100 px-4 py-2 text-sm text-base-content
-      outline-none transition focus:border-primary focus:shadow-sm;
+    @apply w-full border border-base-300 bg-base-100 px-3.5 py-2 text-sm text-base-content outline-none
+      transition-[border-color,box-shadow] duration-150 placeholder:text-base-content/40 focus:border-primary;
+    border-radius: var(--radius-field);
   }
+  .bw-input:focus { box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary) 15%, transparent); }
   .bw-textarea {
-    @apply w-full resize-none rounded-xl border border-base-300 bg-base-100 p-3 text-sm text-base-content
-      outline-none transition focus:border-primary;
+    @apply w-full resize-none border border-base-300 bg-base-100 p-3 text-sm text-base-content outline-none
+      transition-[border-color] duration-150 focus:border-primary;
+    border-radius: var(--radius-field);
   }
   .bw-select {
-    @apply rounded-full border border-base-300 bg-base-100 px-3 py-1.5 text-sm text-base-content
-      outline-none transition focus:border-primary;
+    @apply border border-base-300 bg-base-100 px-3 py-1.5 text-sm text-base-content outline-none
+      transition-[border-color] duration-150 focus:border-primary;
+    border-radius: var(--radius-field);
   }
+  /* 筛选 / 标签 chip。选中态：aria-current 或 data-active */
   .bw-badge {
-    @apply inline-flex items-center gap-1 rounded-full border border-base-300 bg-base-100 px-3 py-1
-      text-xs text-base-content/70 transition-colors hover:border-base-content/40 hover:text-base-content;
+    @apply inline-flex items-center gap-1 whitespace-nowrap border border-base-300 bg-base-100 px-3 py-1.5
+      text-sm text-base-content/80 transition-[color,border-color,background-color] duration-150
+      hover:border-base-content/40 hover:text-base-content;
+    border-radius: var(--radius-selector);
   }
-  /* 小标签 / 区块标题（uppercase wide tracking） */
+  .bw-badge[aria-current],
+  .bw-badge[data-active] {
+    @apply border-base-content font-semibold text-base-content;
+  }
+  .bw-count {
+    @apply text-xs font-normal text-base-content/45;
+    font-family: var(--bw-meta-font);
+  }
+  /* 小块分类标签（单品卡右下的"眼唇卸妆"） */
+  .bw-tag {
+    @apply inline-flex items-center px-2 py-0.5 text-xs text-primary;
+    background: var(--bw-tint);
+    border-radius: calc(var(--radius-field) * .6);
+  }
+  /* 顶栏导航 */
+  .bw-nav-link {
+    @apply whitespace-nowrap px-3 py-1.5 text-sm text-base-content/65 transition-colors duration-150 hover:text-base-content;
+    border-radius: var(--radius-field);
+  }
+  .bw-nav-link[aria-current] {
+    @apply font-semibold text-base-content;
+    background: var(--bw-tint);
+  }
+  /* 区块小标题：不用全大写宽字距（中文里很生硬） */
   .bw-sep {
-    @apply text-xs font-medium uppercase tracking-widest text-base-content/40;
+    @apply text-xs font-medium text-base-content/50;
+    font-family: var(--bw-meta-font);
   }
-  .bw-muted {
-    @apply text-base-content/50;
-  }
+  .bw-muted { @apply text-base-content/55; }
 }
 
-/* 主题切换时平滑过渡（仅颜色，不影响布局） */
-html {
-  transition: background-color .25s ease, color .25s ease;
+/* B 主题下 chip 与导航改成文字 + 下划线（Are.na 的做法） */
+[data-theme=arena] .bw-badge {
+  border-color: transparent;
+  background: transparent;
+  padding-left: 0;
+  padding-right: .75rem;
+  font-family: var(--font-mono);
+  font-size: .75rem;
+}
+[data-theme=arena] .bw-badge[aria-current],
+[data-theme=arena] .bw-badge[data-active] {
+  border-color: transparent;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-theme=arena] .bw-nav-link[aria-current] {
+  background: transparent;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+[data-theme=arena] .bw-tag {
+  background: transparent;
+  padding: 0;
+  color: var(--color-base-content);
+  opacity: .55;
+  font-family: var(--font-mono);
+}
+[data-theme=arena] .bw-btn {
+  background: transparent;
+  color: var(--color-base-content);
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-weight: 500;
+}
+
+.bw-hero .bw-btn, .bw-on-plate .bw-btn { background: var(--bw-plate-ink); color: oklch(99% 0 0); }
+.bw-hero .bw-btn-ghost { background: oklch(100% 0 0 / .7); color: var(--bw-plate-ink); border-color: color-mix(in oklch, var(--bw-plate-ink) 20%, transparent); }
+
+/* Are.na 主题：品牌不着色；首页横幅去掉底色块，变成一段大字 */
+[data-theme=arena] .bw-logo-accent { color: inherit; }
+[data-theme=arena] .bw-hero { padding-left: 0; padding-right: 0; border-bottom: 1px solid var(--color-base-300); }
+[data-theme=arena] .bw-hero .bw-btn { background: transparent; color: var(--bw-plate-ink); }
+
+/* 尊重"减少动态效果"：去掉位移与缩放，只保留颜色过渡 */
+@media (prefers-reduced-motion: reduce) {
+  .bw-card, .bw-btn, .bw-btn-ghost, .bw-btn-outline { transition-property: color, background-color, border-color, opacity; }
+  .bw-card-hover:hover { transform: none; }
+  .bw-btn:active, .bw-btn-ghost:active, .bw-btn-outline:active { transform: none; }
 }
 
 /* ═══════════════════════ Editor.js 宽度覆盖 ═══════════════════════ */
-/* Editor.js 默认把内容区限制在 ~650px，导致宽屏下发布页/编辑页中间很窄；
-   让内容区填满父容器，由外层布局控制实际宽度。 */
+/* Editor.js 默认把内容区限制在 ~650px；让内容区填满父容器，由外层布局控制宽度。 */
 #blockwiki-editor .codex-editor__redactor,
 #blockwiki-editor .ce-block__content,
 #blockwiki-editor .ce-toolbar__content {

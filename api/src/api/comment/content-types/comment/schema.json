@@ -24,6 +24,10 @@
       "relation": "manyToOne",
       "target": "api::block.block",
       "inversedBy": "comments"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

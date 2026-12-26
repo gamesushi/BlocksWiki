@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "block_revisions",
+  "info": {
+    "singularName": "block-revision",
+    "pluralName": "block-revisions",
+    "displayName": "BlockRevision",
+    "description": "共管内容（模板单品、锁定词条）的版本快照，只增不改。第一次被编辑时先补一份原始版本。没有对外路由，只经 block 的自定义接口读写。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "blockDocumentId": { "type": "string", "required": true },
+    "version": { "type": "integer", "required": true, "min": 1 },
+    "action": { "type": "enumeration", "enum": ["baseline", "update", "revert"], "required": true },
+    "content": { "type": "json" },
+    "productAttrs": { "type": "json" },
+    "templateKey": { "type": "string" },
+    "summary": { "type": "string", "maxLength": 200 },
+    "editorId": { "type": "integer" },
+    "editorName": { "type": "string" },
+    "revertedFrom": { "type": "integer" }
+  }
+}

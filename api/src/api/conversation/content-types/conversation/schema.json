@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "conversations",
+  "info": {
+    "singularName": "conversation",
+    "pluralName": "conversations",
+    "displayName": "Conversation",
+    "description": "DM 会话（1:1）。参与者以标量 id 存储 + 反规范化用户名，避免触碰 users-permissions 关系导致 API sanitize 问题。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "messages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::message.message",
+      "mappedBy": "conversation"
+    },
+    "participantAId": {
+      "type": "integer",
+      "required": true
+    },
+    "participantBId": {
+      "type": "integer",
+      "required": true
+    },
+    "pairKey": {
+      "type": "string",
+      "required": true
+    },
+    "participantAName": {
+      "type": "string"
+    },
+    "participantBName": {
+      "type": "string"
+    },
+    "lastMessagePreview": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "lastMessageAt": {
+      "type": "datetime"
+    }
+  }
+}

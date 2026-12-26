@@ -6,9 +6,13 @@
     "explore": "Explore",
     "search": "Search",
     "publish": "Publish",
+    "messages": "Messages",
+    "moderation": "Moderation",
     "logout": "Log Out",
     "login": "Log In",
-    "signup": "Sign Up"
+    "signup": "Sign Up",
+    "settings": "Settings",
+    "beauty": "Beauty"
   },
   "Common": {
     "public": "Public",
@@ -33,10 +37,12 @@
     "saving": "Saving…",
     "deleting": "Deleting…",
     "backHome": "← BlocksWiki",
-    "tagline": "A Block-based life Wiki",
+    "tagline": "Beauty product guide",
     "createdOn": "Created",
     "updatedOn": "Updated",
-    "newChannelPlaceholder": "New channel name…"
+    "newChannelPlaceholder": "New channel name…",
+    "emptyStream": "Nothing here yet.",
+    "endOfStream": "You’re all caught up"
   },
   "Channel": {
     "myChannels": "My Channels",
@@ -77,8 +83,8 @@
     "removeCollaborator": "Remove collaborator"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — your personal knowledge network"
+    "title": "BlocksWiki · Beauty product guide",
+    "description": "Beauty product guide · Notes from people"
   },
   "Errors": {
     "loginRequiredFields": "Please enter your username and password.",
@@ -129,7 +135,18 @@
     "addFailedShort": "Failed to add.",
     "deleteFailedShort": "Failed to delete.",
     "publishFailedShort": "Failed to publish.",
-    "actionFailedShort": "Action failed."
+    "actionFailedShort": "Action failed.",
+    "tagNameEmpty": "Tag name cannot be empty.",
+    "emailRequired": "Email is required.",
+    "passwordRequired": "Password is required.",
+    "passwordMismatch": "The two passwords don’t match.",
+    "resetCodeMissing": "This reset link is invalid or expired.",
+    "resetFailed": "Reset failed — request a new reset email.",
+    "changePasswordFailed": "Couldn’t change password — check your current one.",
+    "wikiConflict": "Someone else just edited this page. Copy your changes, reload, then save again.",
+    "wikiNoPermission": "You don’t have permission to make this change.",
+    "templateInvalid": "Product details are invalid. Check the required fields and formats.",
+    "blockConflict": "Someone else just edited this. Copy your changes, reload, then save again."
   },
   "Block": {
     "edit": "Edit",
@@ -137,7 +154,7 @@
     "confirmDelete": "Delete?",
     "publishedOn": "Published",
     "connectedBy": "connected by {name}",
-    "editorPlaceholder": "Jot down a life note…",
+    "editorPlaceholder": "Share your experience with a beauty product…",
     "descPlaceholder": "Add a description for this Block…",
     "editDesc": "Edit description",
     "addDesc": "+ Add description",
@@ -153,16 +170,43 @@
     "editOnly": "Edit only",
     "by": "by",
     "coverUrlLabel": "Cover image URL (optional)",
-    "coverUrlPlaceholder": "https://… leave blank to auto-generate a title cover"
+    "coverUrlPlaceholder": "https://… leave blank to auto-generate a title cover",
+    "historyTitle": "Edit history",
+    "historyEmpty": "No edits yet.",
+    "diffBody": "Body",
+    "connectedToCount": "Connected to {count, plural, one {# channel} other {# channels}}",
+    "linksToCount": "Links to {count, plural, one {# Block} other {# Blocks}}",
+    "linkedFromCount": "Linked from {count, plural, one {# Block} other {# Blocks}}",
+    "untitled": "Untitled",
+    "embedTool": "Embed Block",
+    "embedSearch": "Search for a Block to embed…",
+    "embedNoMatch": "No matching Block",
+    "embedChange": "Change",
+    "embedFrom": "From {name}",
+    "embedOpen": "Open Block",
+    "embedRemoved": "The embedded Block was removed",
+    "usedIn": "Used in {count, plural, one {# place} other {# places}}",
+    "usedInHint": "Edit this and every place below updates with it.",
+    "usedInWiki": "Wiki entries",
+    "usedInBlocks": "Other Blocks",
+    "usedInChannels": "Channels",
+    "usedInHidden": "{count, plural, one {# private place} other {# private places}}",
+    "editSyncNotice": "This Block is used in {count, plural, one {# place} other {# places}}; saving updates all of them."
   },
   "Feed": {
     "title": "Feed",
+    "following": "Following",
+    "forYou": "For You",
+    "forYouTitle": "For You",
+    "forYouEmpty": "No recommendations yet. Explore more channels.",
     "viewHint": "to see the activity you follow.",
     "emptyFollow": "The people and channels you follow have no new activity yet.",
     "noFollow": "You aren't following anyone or any channel yet. Go to <explore>Explore</explore> to follow some.",
     "connected": "connected",
     "connectedChannel": "connected the channel",
-    "to": "to"
+    "to": "to",
+    "latest": "Latest",
+    "connectedTo": "connected to"
   },
   "Notifications": {
     "title": "Notifications",
@@ -177,7 +221,8 @@
     "addCollaborator": "added you as a collaborator to channel \"{ch}\"",
     "commentOnBlock": "commented on your Block",
     "default": "has new activity",
-    "channelFallback": "Channel"
+    "channelFallback": "Channel",
+    "likeBlock": "liked your Block"
   },
   "Comment": {
     "heading": "Comments",
@@ -202,11 +247,16 @@
   },
   "Follow": {
     "following": "Following",
-    "follow": "Follow"
+    "follow": "Follow",
+    "followers": "Followers",
+    "noFollowers": "No followers yet.",
+    "noFollowing": "Not following anyone yet.",
+    "listFollowing": "Following"
   },
   "Explore": {
     "title": "Explore Channels",
-    "empty": "No public channels yet."
+    "empty": "No public channels yet.",
+    "popularTags": "Popular tags"
   },
   "Search": {
     "title": "Search",
@@ -232,7 +282,23 @@
     "signingIn": "Logging in…",
     "signUp": "Sign Up",
     "signingUp": "Signing up…",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "forgotTitle": "Reset your password",
+    "forgotHint": "Enter your email and we’ll send you a reset link.",
+    "forgotSent": "If that email is registered, a reset link is on its way.",
+    "forgotLink": "Forgot password?",
+    "sendResetLink": "Send reset link",
+    "sending": "Sending…",
+    "resetTitle": "Set a new password",
+    "resetHint": "You’ll be signed in automatically once it’s set.",
+    "resetSubmit": "Set password",
+    "resetNoCode": "This link is incomplete. Request a new reset email from “Forgot password”.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "currentPassword": "Current password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password updated",
+    "saving": "Saving…"
   },
   "Wiki": {
     "edit": "Edit",
@@ -272,15 +338,366 @@
     "searching": "Searching…",
     "noMatch": "No matches",
     "titleRequired": "Title is required.",
-    "deletePage": "Delete page"
+    "deletePage": "Delete page",
+    "opinionBadge": "Opinion",
+    "topOpinion": "Top rated",
+    "opinionsHeading": "What people say",
+    "viewFullOpinion": "Read in full",
+    "moreOpinions": "{count} more opinions",
+    "collapseOpinions": "Collapse",
+    "objectiveNotice": "Maintained by the Wiki",
+    "lockedNotice": "Admins and this category’s maintainers can edit",
+    "itemOpinions": "Opinion slot",
+    "addOpinions": "+ Opinion slot",
+    "opinionsHeadingPlaceholder": "Slot heading (blank = default)",
+    "sourceTag": "By tag",
+    "sourceChannel": "By channel",
+    "sourceTagPlaceholder": "Tag slug, e.g. powder",
+    "sourceChannelPlaceholder": "Channel documentId",
+    "topNLabel": "Expanded",
+    "maxLabel": "Max",
+    "promoteToCanonical": "Make canonical",
+    "demoteToOpinion": "Canonical",
+    "promoteHint": "Promote: leaves the feed and locks editing",
+    "demoteHint": "Demote: returns to the feed and unlocks editing",
+    "backlinksHeading": "Referenced by {count}",
+    "backlinksMore": "{count} more",
+    "untitledRef": "(no excerpt)",
+    "history": "History",
+    "historyTitle": "Edit history of “{title}”",
+    "newChildPage": "+ New subpage",
+    "versionLabel": "v{version}",
+    "actionCreate": "Created",
+    "actionUpdate": "Edited",
+    "actionRevert": "Reverted",
+    "actionBaseline": "Initial version",
+    "revertedFrom": "Reverted to v{version}",
+    "unknownEditor": "Unknown",
+    "noSummary": "(no summary)",
+    "currentVersion": "Current",
+    "compareWithPrevious": "Changes from previous version",
+    "firstVersion": "This is the first version; nothing to compare.",
+    "noChanges": "No content changes.",
+    "revertToThis": "Revert to this version",
+    "reverting": "Reverting…",
+    "revertConfirm": "Click again to confirm",
+    "backToHistory": "← Edit history",
+    "snapshot": "Content of this version",
+    "summaryLabel": "Edit summary",
+    "summaryPlaceholder": "Briefly describe what you changed (optional)",
+    "editPolicyLabel": "Who can edit",
+    "editPolicyMaintainers": "Maintainers only",
+    "editPolicyOpen": "All signed-in users",
+    "maintainersLabel": "Maintainers",
+    "maintainersPlaceholder": "Usernames, comma-separated",
+    "adminSettings": "Admin settings",
+    "openEditBadge": "Open editing",
+    "diffTitle": "Title",
+    "diffIntro": "Intro",
+    "newerVersions": "← Newer versions",
+    "olderVersions": "Older versions →",
+    "claimTemplateLabel": "Claim category",
+    "claimTemplateNone": "None",
+    "claimCategoryLabel": "Only this category (optional)",
+    "claimCategoryPlaceholder": "e.g. Skincare; leave empty for the whole category",
+    "claimHint": "Maintainers of this page and its parents can then edit products in this category.",
+    "viewBlock": "Open this Block",
+    "reuseText": "Reuse this"
   },
   "Theme": {
     "ariaLabel": "Switch theme",
     "system": "System",
-    "blocks": "Warm cream · Coral",
-    "corporate": "Corporate · Cool blue",
-    "cupcake": "Sweet · Pastel",
-    "dracula": "Midnight · Purple",
-    "mosaic": "Mosaic · Blue-Green"
+    "counter": "Counter",
+    "counter-dark": "Counter · Dark",
+    "arena": "Are.na"
+  },
+  "DM": {
+    "title": "Messages",
+    "newMessage": "New message",
+    "startPlaceholder": "Enter username…",
+    "startButton": "Start",
+    "noConversations": "No conversations yet. Start one from a user's profile.",
+    "noMessages": "No messages yet. Say hello!",
+    "you": "You",
+    "send": "Send",
+    "sendPlaceholder": "Type a message…",
+    "back": "Back",
+    "notLoggedIn": "Sign in to view messages.",
+    "userNotFound": "User not found"
+  },
+  "Recommend": {
+    "title": "Recommended for you",
+    "usersTitle": "People to follow",
+    "channelsTitle": "Channels to follow",
+    "mutual": "You have {count} mutual follow(s)",
+    "empty": "No recommendations yet",
+    "follow": "Follow",
+    "following": "Following"
+  },
+  "Report": {
+    "title": "Report",
+    "reason": "Reason",
+    "detail": "Details (optional)",
+    "submit": "Submit report",
+    "submitting": "Submitting…",
+    "submitted": "Report submitted. Thank you.",
+    "alreadyReported": "You have already reported this.",
+    "cancel": "Cancel",
+    "reasons": {
+      "spam": "Spam",
+      "abuse": "Abuse",
+      "harassment": "Harassment",
+      "misinformation": "Misinformation",
+      "copyright": "Copyright",
+      "other": "Other"
+    }
+  },
+  "Moderation": {
+    "title": "Moderation Queue",
+    "pending": "Pending",
+    "resolved": "Resolved",
+    "dismissed": "Dismissed",
+    "reviewing": "Reviewing",
+    "empty": "Queue is empty.",
+    "target": "Target",
+    "reason": "Reason",
+    "reporter": "Reporter",
+    "author": "Author",
+    "hide": "Take down",
+    "restore": "Restore",
+    "dismiss": "Dismiss",
+    "note": "Note",
+    "viewTarget": "View",
+    "loginRequired": "Sign in to view.",
+    "adminOnly": "Admins only."
+  },
+  "Tag": {
+    "title": "Tags",
+    "addTags": "Add tags",
+    "tagsLabel": "Tags",
+    "newTagPlaceholder": "Add a tag…",
+    "createFailed": "Could not create tag.",
+    "blocksWithTag": "Blocks",
+    "channelsWithTag": "Channels",
+    "empty": "Nothing tagged with this yet.",
+    "popularTags": "Popular tags",
+    "backToExplore": "Back to explore",
+    "filterHint": "Filter by tag",
+    "trending": "Trending topics"
+  },
+  "Reactions": {
+    "like": "Like",
+    "save": "Save",
+    "loginToReact": "Log in to react"
+  },
+  "Profile": {
+    "title": "Profile settings",
+    "avatar": "Avatar",
+    "changeAvatar": "Change avatar",
+    "removeAvatar": "Remove",
+    "uploading": "Uploading…",
+    "bio": "Bio",
+    "bioPlaceholder": "Tell people a bit about yourself…",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "viewProfile": "View profile",
+    "editProfile": "Edit profile",
+    "tabBlocks": "Blocks",
+    "tabLiked": "Liked",
+    "tabSaved": "Saved",
+    "noBlocks": "No Blocks published yet.",
+    "noLiked": "No liked Blocks yet.",
+    "noSaved": "No saved Blocks yet.",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "Leave blank to show {username}",
+    "displayNameHint": "You can change this anytime. Your username @{username} and profile link stay the same."
+  },
+  "Block2": {
+    "block": "Block",
+    "blockConfirm": "Confirm block",
+    "unblock": "Unblock",
+    "blockHint": "Blocking hides your content from each other and stops DMs and follows",
+    "blockedList": "Blocked users",
+    "noBlocked": "You haven’t blocked anyone."
+  },
+  "Account": {
+    "email": "Email",
+    "saveEmail": "Save email",
+    "emailSaved": "Email updated",
+    "emailNeedsConfirm": "Updated — check the new inbox to confirm",
+    "emailUnconfirmed": "Email not verified. An unverified email can’t be used to recover your account.",
+    "currentPasswordToConfirm": "Current password to confirm",
+    "saving": "Saving…",
+    "notificationPrefs": "Notification preferences",
+    "prefsSaved": "Saved",
+    "dangerZone": "Danger zone",
+    "deleteAccount": "Delete account",
+    "deleteWarning": "This can’t be undone: you’ll lose access immediately, and your profile, DMs and reactions are erased.",
+    "deleteContentNote": "Your posts stay but become anonymous — Wiki entries reference them, and deleting would leave holes.",
+    "typeUsernameToConfirm": "Type {username} to confirm",
+    "deleteConfirm": "Delete permanently",
+    "deleting": "Deleting…",
+    "cancel": "Cancel"
+  },
+  "NotificationTypes": {
+    "connect_block": "My Block gets connected",
+    "connect_to_channel": "Someone adds to my channel",
+    "connect_channel_to_channel": "My channel is nested elsewhere",
+    "follow_user": "Someone follows me",
+    "follow_channel": "Someone follows my channel",
+    "add_collaborator": "Added as a collaborator",
+    "comment_on_block": "Someone comments on my Block",
+    "like_block": "Someone likes my Block"
+  },
+  "Browse": {
+    "itemCount": "{count, plural, one {# item} other {# items}}",
+    "sortNew": "Newest",
+    "category": "Category",
+    "subcategory": "Subcategories",
+    "all": "All",
+    "empty": "No products match these filters.",
+    "structuredInfo": "Structured details",
+    "templateLabel": "Type",
+    "templateNone": "None (plain Block)",
+    "requiredMissing": "Fill in the required fields marked *.",
+    "filters": "Filters",
+    "allItems": "All"
+  },
+  "Template": {
+    "beauty": {
+      "name": "Beauty product",
+      "title": "Beauty",
+      "untitled": "Untitled product",
+      "viewSource": "View source",
+      "fields": {
+        "brand": "Brand",
+        "name": "Name",
+        "line": "Line",
+        "series": "Series",
+        "categoryPath": "Category",
+        "region": "Region",
+        "price": "Price",
+        "currency": "Currency",
+        "volume": "Size",
+        "skinTypes": "Skin types",
+        "ingredients": "Selected ingredients",
+        "tags": "Tags",
+        "productUrl": "Brand product page URL"
+      },
+      "options": {
+        "region": {
+          "日系": "Japanese",
+          "韩系": "Korean",
+          "台系": "Taiwanese",
+          "欧美": "Western",
+          "国货": "Chinese",
+          "其他": "Other"
+        },
+        "skinTypes": {
+          "dry": "Dry",
+          "oily": "Oily",
+          "combination": "Combination",
+          "sensitive": "Sensitive",
+          "normal": "Normal"
+        }
+      },
+      "hints": {
+        "categoryPath": "e.g. Skincare / Serum",
+        "tags": "Comma-separated",
+        "ingredients": "Comma-separated, e.g. niacinamide, hyaluronic acid"
+      },
+      "openLink": "Open link",
+      "checkedOn": "Checked on {date}"
+    },
+    "recipe": {
+      "name": "Recipe",
+      "title": "Food",
+      "openLink": "Open link",
+      "fields": {
+        "dishName": "Dish",
+        "categoryPath": "Category",
+        "cuisine": "Cuisine",
+        "servings": "Servings",
+        "prepMinutes": "Prep (min)",
+        "cookMinutes": "Cook (min)",
+        "difficulty": "Difficulty",
+        "photoTips": "Tips",
+        "ingredients": "Ingredients",
+        "tools": "Tools",
+        "tags": "Tags"
+      },
+      "options": {
+        "cuisine": {
+          "chinese": "Chinese",
+          "japanese": "Japanese",
+          "korean": "Korean",
+          "western": "Western",
+          "southeast_asian": "Southeast Asian",
+          "other": "Other"
+        },
+        "difficulty": {
+          "easy": "Easy",
+          "medium": "Medium",
+          "hard": "Hard"
+        }
+      },
+      "hints": {
+        "categoryPath": "e.g. Home cooking / Quick dinners",
+        "ingredients": "One per item, e.g. 3 eggs; comma-separated",
+        "tools": "Comma-separated, e.g. frying pan, rice cooker",
+        "tags": "Comma-separated"
+      }
+    },
+    "travel": {
+      "name": "Place",
+      "title": "Travel",
+      "openLink": "Open link",
+      "fields": {
+        "placeName": "Place",
+        "categoryPath": "Area",
+        "placeType": "Type",
+        "address": "Address",
+        "openingHours": "Opening hours",
+        "ticketPrice": "Tickets",
+        "transport": "Getting there",
+        "bestSeason": "Best season",
+        "mapUrl": "Map link",
+        "tags": "Tags"
+      },
+      "options": {
+        "placeType": {
+          "sight": "Sight",
+          "food": "Food",
+          "hotel": "Stay",
+          "shop": "Shopping",
+          "transport": "Transport",
+          "other": "Other"
+        }
+      },
+      "hints": {
+        "categoryPath": "e.g. Japan / Kyoto / Higashiyama",
+        "tags": "Comma-separated"
+      }
+    }
+  },
+  "Section": {
+    "pick": "Board",
+    "categories": "Categories",
+    "all": "All",
+    "seeAll": "See all {count, number}",
+    "count": "{count, number} entries",
+    "beauty": {
+      "name": "Beauty",
+      "subtitle": "Explore sizes, selected ingredients and sources for {count, number} products.",
+      "browseCta": "Browse beauty",
+      "writeCta": "Add a product",
+      "writeNoteCta": "Write a beauty note",
+      "featured": "Recently added",
+      "notes": "Notes from people",
+      "emptyFeatured": "No products yet.",
+      "emptyNotes": "No beauty notes yet. Write the first one.",
+      "headline": "Beauty product guide"
+    }
   }
 }

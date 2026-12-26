@@ -24,7 +24,7 @@ export function ConnectionRow({
     return (
       <li className="flex items-center gap-4 py-2.5">
         <Link href={`/channel/${ch.slug}`} className="flex min-w-0 flex-1 items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-base-300 text-[8px] uppercase tracking-wide text-base-content/50">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-base-300 text-[8px] text-base-content/50">
             {t('channel')}
           </span>
           <span className="min-w-0 flex-1 truncate text-sm text-base-content/80 hover:text-base-content/60">

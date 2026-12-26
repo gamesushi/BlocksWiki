@@ -30,9 +30,8 @@ function NavList({ items, activeSlug, depth }: { items: TreeItem[]; activeSlug?:
           <li key={item.documentId} className="py-0.5">
             <Link
               href={`/wiki/${item.slug}`}
-              className={`block truncate rounded px-2 py-1 text-sm ${
-                active ? 'bg-primary text-primary-content' : 'text-base-content/70 hover:bg-base-200'
-              }`}
+              aria-current={active ? 'page' : undefined}
+              className="bw-nav-link block truncate px-2 py-1"
             >
               {item.title}
               {!item.published && <span className="ml-1 text-[10px] text-warning">{t('draft')}</span>}

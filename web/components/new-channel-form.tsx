@@ -3,14 +3,16 @@
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { createChannel } from '@/app/actions/channels';
+import { TagInput } from '@/components/tag-input';
 
 export function NewChannelForm() {
   const t = useTranslations('Channel');
   const tc = useTranslations('Common');
+  const tTag = useTranslations('Tag');
   const [state, action, pending] = useActionState(createChannel, null);
 
   return (
-    <form action={action} className="flex items-center gap-2">
+    <form action={action} className="flex flex-wrap items-end gap-2">
       <input
         name="title"
         placeholder={tc('newChannelPlaceholder')}
@@ -24,6 +26,10 @@ export function NewChannelForm() {
         <option value="public">{t('public')}</option>
         <option value="private">{t('private')}</option>
       </select>
+      <div className="w-full">
+        <label className="mb-1 block text-xs text-base-content/60">{tTag('addTags')}</label>
+        <TagInput name="tags" />
+      </div>
       <button
         type="submit"
         disabled={pending}

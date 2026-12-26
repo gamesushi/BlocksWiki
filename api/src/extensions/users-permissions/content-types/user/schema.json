@@ -19,6 +19,10 @@
       "configurable": false,
       "required": true
     },
+    "displayName": {
+      "type": "string",
+      "maxLength": 40
+    },
     "email": {
       "type": "email",
       "minLength": 6,
@@ -62,6 +66,23 @@
       "type": "boolean",
       "default": false
     },
+    "avatarUrl": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "blockedNames": {
+      "type": "json"
+    },
+    "notificationPrefs": {
+      "type": "json"
+    },
+    "deactivated": {
+      "type": "boolean",
+      "default": false
+    },
     "role": {
       "type": "relation",
       "relation": "manyToOne",
@@ -86,6 +107,12 @@
       "relation": "manyToMany",
       "target": "api::channel.channel",
       "mappedBy": "collaborators"
+    },
+    "maintainedWikiPages": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::wiki-page.wiki-page",
+      "mappedBy": "maintainers"
     },
     "following": {
       "type": "relation",

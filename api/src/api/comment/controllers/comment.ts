@@ -6,6 +6,7 @@
  */
 import { factories } from '@strapi/strapi';
 import { notify } from '../../../utils/notify';
+import { refreshBlockRankScore } from '../../../utils/rank-score';
 
 export default factories.createCoreController('api::comment.comment', ({ strapi }) => ({
   async create(ctx) {
@@ -38,6 +39,7 @@ export default factories.createCoreController('api::comment.comment', ({ strapi 
       documentId: blockId,
       data: { commentCount: (block.commentCount ?? 0) + 1 },
     });
+    await refreshBlockRankScore(strapi, blockId);
 
     await notify(strapi, {
       recipientName: (block as any).creatorName,
@@ -70,6 +72,7 @@ export default factories.createCoreController('api::comment.comment', ({ strapi 
         documentId: comment.block.documentId,
         data: { commentCount: Math.max(0, (comment.block.commentCount ?? 1) - 1) },
       });
+      await refreshBlockRankScore(strapi, comment.block.documentId);
     }
 
     await strapi.documents('api::comment.comment').delete({ documentId });

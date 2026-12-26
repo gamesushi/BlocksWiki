@@ -13,7 +13,7 @@ export function ViewToggle({ slug, current }: { slug: string; current: 'grid' | 
   );
   return (
       <div className="flex items-center gap-3 text-sm">
-      <span className="text-xs uppercase tracking-widest text-base-content/30">View</span>
+      <span className="text-xs text-base-content/30">View</span>
       {item('grid', 'Grid')}
       {item('table', 'Table')}
       {item('read', 'Read')}

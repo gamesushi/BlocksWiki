@@ -75,12 +75,12 @@ export function ConnectionCard({
           onClick={onLinkClick}
           className={`flex aspect-square flex-col justify-between rounded-lg border border-base-300 bg-base-300 p-4 text-base-content transition-opacity hover:opacity-90 ${selectedCls}`}
         >
-          <span className="text-[10px] uppercase tracking-widest text-base-content/50">Channel</span>
+          <span className="text-[10px] text-base-content/50">Channel</span>
           <span className="text-sm font-medium leading-snug">{ch.title}</span>
           <span className="text-[11px] bw-muted">{ch.connectionCount} blocks</span>
         </Link>
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-[11px] bw-muted">{tb.rich('connectedBy', { name: () => conn.connectorName })}</span>
+          <span className="text-[11px] bw-muted">{tb.rich('connectedBy', { name: conn.connectorName ?? '' })}</span>
           {isOwner && !selectMode && <DisconnectButton connectionId={conn.documentId} channelSlug={channelSlug} />}
         </div>
       </li>
@@ -108,7 +108,7 @@ export function ConnectionCard({
       </Link>
       <div className="mt-2 flex items-center justify-between">
         <span className="text-[11px] bw-muted">
-          {tb.rich('connectedBy', { name: () => conn.connectorName })} · {conn.block.connectionCount} {t('references')}
+          {tb.rich('connectedBy', { name: conn.connectorName ?? '' })} · {conn.block.connectionCount} {t('references')}
           {conn.block.sourceUrl &&
             (() => {
               const h = sourceHost(conn.block.sourceUrl);

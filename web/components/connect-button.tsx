@@ -36,6 +36,7 @@ export function ConnectButton({
     const q = query.trim();
     if (timer.current) clearTimeout(timer.current);
     if (!q) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
       setResults([]);
       setSearching(false);
       return;
@@ -92,7 +93,7 @@ export function ConnectButton({
 
           {!query.trim() && (
             <div className="-mt-1 px-4 pb-1 pt-0">
-              <span className="text-[10px] font-medium uppercase tracking-widest text-base-content/30">
+              <span className="text-[10px] font-medium text-base-content/30">
                 {tc('myChannels')}
               </span>
             </div>

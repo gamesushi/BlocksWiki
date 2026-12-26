@@ -1,24 +1,31 @@
 # BlocksWiki
 
-> A block-based personal knowledge wiki. Capture anything, connect it, and grow a network of ideas.
+BlocksWiki is a community-maintained beauty guide. Browse products by brand or category, check the source of a product fact, and share personal experiences separately. A single product can be referenced by several Wiki pages.
 
-BlocksWiki is a personal knowledge-management app built around the idea of **blocks** — small, atomic pieces of content (a note, a quote, an image, a link). Instead of organizing content into folders, you connect blocks into **channels** to form a navigable graph, Are.na-style. It is designed for fast capture and for curating what you collect.
+The current release uses a separate SQLite database and a [source-linked starter catalogue](docs/beauty-catalog.md). Food and travel are paused.
 
 ## Features
 
 - **Blocks** — atomic content units (text / image / link). Create, edit, and delete your own blocks.
 - **Channels** — curated collections of blocks. Connect any block into a channel; reorder the channel's contents.
 - **Connections graph** — blocks and channels are linked through typed edges, forming a personal knowledge graph.
-- **Social layer** — follow users and channels, comment on blocks, receive notifications.
-- **Wiki pages** — admin-authored documentation pages (write access restricted to admins).
-- **Search & Explore** — full-text search across blocks and a public-channel discovery view.
+- **Home feed** — three tabs on the home page (`?tab=`): **Latest** (site-wide newest blocks), **Following** (activity from people/channels you follow, chronological), and **For You** (ranked by graph affinity + recency + engagement). Infinite scroll with a manual fallback.
+- **Reactions** — like and save any block; your liked/saved lists live on your profile.
+- **Profiles** — avatar + bio, editable at `/settings`; avatars appear in the feed, header, comments, and profile pages.
+- **Topics** — flat tags on blocks and channels, a trending-topics bar, and a paginated stream per tag at `/tag/<slug>`.
+- **Wiki entries** — admin-curated pages that hold *objective* content. Blocks can be promoted to `objective`, which takes them out of every feed and locks editing to admins and designated maintainers. See [`docs/wiki-canonical-plan.md`](./docs/wiki-canonical-plan.md).
+- **Opinion slots** — a Wiki page can embed a live, ranked slot of *subjective* opinions drawn from a tag or channel: the highest-ranked one is expanded, the rest collapse behind a click. Every opinion is labelled, attributed, and links back to its source block.
+- **Backlinks** — link to a Wiki entry from any block body (`📘 Wiki` in the editor toolbar) and the entry grows a "referenced by N" section.
+- **Social layer** — follow users and channels, comment on blocks, direct messages, reporting/moderation, receive notifications.
+- **Wiki pages** — versioned pages with admin, maintainer and open editing modes.
+- **Search & Explore** — keyword search across blocks and a public-channel discovery view.
 - **Auth** — email/username + password via Strapi users-permissions (JWT stored in an http-only cookie; the frontend never sees the token).
 
 ## Tech Stack
 
 | Layer        | Technology                                              |
 |--------------|---------------------------------------------------------|
-| Backend      | [Strapi](https://strapi.io/) v5.50 (Node.js, SQLite)    |
+| Backend      | [Strapi](https://strapi.io/) v5.68 (Node.js, SQLite)    |
 | Frontend     | [Next.js](https://nextjs.org/) 16.2 (React 19, Tailwind)|
 | Language     | TypeScript (strict)                                     |
 | Auth         | Strapi users-permissions (JWT, http-only cookie)        |
@@ -62,16 +69,18 @@ blockswiki/
 
 ```bash
 cd api
-cp .env.example .env
+cp -n .env.example .env
 # Fill the secrets in .env (any random strings are fine for local dev):
 #   openssl rand -base64 16   # run once per variable
-npm install
+npm ci
+# Optional on an empty database, before starting the API
+npm run seed:beauty
 npm run develop
 ```
 
 The admin panel is at <http://localhost:1338/admin>. On first boot, `bootstrap` idempotently:
 - creates the users-permissions roles/actions the app needs,
-- promotes the usernames listed in `BLOCKWIKI_ADMINS` (default: `midori`) to admin,
+- promotes the usernames listed in `BLOCKWIKI_ADMINS` (no default: unset means nobody is promoted) to admin,
 - creates indexes and backfills connection counters.
 
 You can register a normal account from the frontend, or log in with the promoted admin account.
@@ -101,9 +110,9 @@ Backend (`.env`, copied from `.env.example`):
 | `TRANSFER_TOKEN_SALT` | Transfer token salt                                       |
 | `ENCRYPTION_KEY`     | Data encryption key                                         |
 | `DATABASE_CLIENT`    | `sqlite` (default)                                          |
-| `DATABASE_FILENAME`  | `".tmp/data.db"`                                            |
+| `DATABASE_FILENAME`  | `".tmp/beauty.db"`                                            |
 | `CORS_ORIGINS`       | Comma-separated frontend origin(s), e.g. `https://blockswiki.yourdomain.com` |
-| `BLOCKWIKI_ADMINS`   | Comma-separated usernames promoted to admin on boot (default `midori`) |
+| `BLOCKWIKI_ADMINS`   | Comma-separated usernames promoted to admin on boot (no default; set it explicitly) |
 
 Frontend (`.env.local`):
 
@@ -117,7 +126,7 @@ The reference setup runs the Strapi backend on a small VM (Oracle Free Tier used
 
 High-level steps:
 
-1. **Backend** — on the VM: `cp .env.example .env`, run `scripts/setup-oracle-vm.sh` (generates secrets + nginx config), then `docker compose up -d --build`. The compose file binds Strapi to `127.0.0.1:1338`; nginx terminates TLS and proxies `/` → `1338`.
+1. **Backend** — on the VM: `cp -n .env.example .env`, run `scripts/setup-oracle-vm.sh` (generates secrets + nginx config), then `docker compose up -d --build`. The compose file binds Strapi to `127.0.0.1:1338`; nginx terminates TLS and proxies `/` → `1338`.
 2. **Frontend** — deploy `web/` to Vercel. Set the `STRAPI_URL` environment variable to your backend's public URL and `CORS_ORIGINS` on the backend to your Vercel domain.
 3. **Go public** — in the GitHub repo Settings, set the repository to **Public**.
 

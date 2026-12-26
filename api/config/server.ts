@@ -42,6 +42,23 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Server =>
           );
         },
       },
+
+      /**
+       * 排序分日重算（Wiki 主观评价槽位的排序依据）。
+       *
+       * 这是必需项不是优化项：rankScore 含随时间连续变化的新鲜度衰减，
+       * 只靠点赞/评论/连结时的写路径增量维护，一条再没人互动过的 Block
+       * 分数会永远停在最后一次互动那天，排序会越来越偏。
+       * 只扫「主观 + 有过互动」的行，十万级的存量绝大多数不参与。
+       */
+      rankScoreRecompute: {
+        options: { rule: '20 4 * * *' },
+        async task({ strapi }: { strapi: Core.Strapi }) {
+          const { recomputeAllRankScores } = await import('../src/utils/rank-score');
+          const updated = await recomputeAllRankScores(strapi);
+          strapi.log.info(`[rankScore] 日重算完成，更新 ${updated} 条`);
+        },
+      },
     },
   },
 });

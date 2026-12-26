@@ -1,0 +1,1528 @@
+[
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Green Plum Refreshing Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "100 / 200 mL",
+    "ingredients": [
+      "青梅水",
+      "绿豆提取物"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/green-plum-refreshing-cleanser",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Radiance Cleansing Balm",
+    "categoryPath": [
+      "清洁",
+      "卸妆膏"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "米提取物"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/radiance-cleansing-balm",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Glow Serum : Propolis + Niacinamide",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "蜂胶提取物",
+      "烟酰胺"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/glow-serum-propolis-niacinamide",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Dynasty Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "30 / 50 / 100 mL",
+    "ingredients": [
+      "米糠水",
+      "人参根水",
+      "角鲨烷",
+      "烟酰胺"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/dynasty-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Ginseng Cleansing Oil",
+    "categoryPath": [
+      "清洁",
+      "卸妆油"
+    ],
+    "volume": "210 mL",
+    "ingredients": [
+      "大豆油",
+      "人参籽油"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/ginseng-cleansing-oil",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Ginseng Essence Water",
+    "categoryPath": [
+      "护肤",
+      "精华水"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "人参根水",
+      "烟酰胺"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/ginseng-essence-water",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Revive Eye Serum : Ginseng + Retinal",
+    "categoryPath": [
+      "眼部护理",
+      "眼部精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "人参根提取物",
+      "视黄醛",
+      "烟酰胺"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/revive-eye-serum-ginseng-retinal",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Red Bean Water Gel",
+    "categoryPath": [
+      "保湿",
+      "凝胶"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "红豆籽提取物",
+      "甘油"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/red-bean-water-gel",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Squalane Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "50 / 150 mL",
+    "ingredients": [
+      "角鲨烷",
+      "蔗糖硬脂酸酯"
+    ],
+    "productUrl": "https://theordinary.com/en-us/squalane-face-cleanser-769915234190.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Niacinamide 10% + Zinc 1%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "烟酰胺",
+      "吡咯烷酮羧酸锌"
+    ],
+    "productUrl": "https://theordinary.com/en-us/niacinamide-10-zinc-1-serum-100436.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Hyaluronic Acid 2% + B5 (with Ceramides)",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "透明质酸",
+      "神经酰胺",
+      "维生素原 B5"
+    ],
+    "productUrl": "https://theordinary.com/en-us/hyaluronic-acid-2-b5-serum-with-ceramides-100637.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Natural Moisturizing Factors + HA",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "30 / 100 mL",
+    "ingredients": [
+      "透明质酸钠",
+      "精氨酸",
+      "乳酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/natural-moisturizing-factors-ha-moisturizer-100435.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Revive Serum : Ginseng + Snail Mucin",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "人参根水",
+      "蜗牛分泌物滤液",
+      "烟酰胺"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/revive-serum-ginseng-snail-mucin",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Light On Serum : Centella + Vita C",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "3-O-乙基抗坏血酸",
+      "泛醇"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/light-on-serum-centella-vita-c",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Red Bean Refreshing Pore Mask",
+    "categoryPath": [
+      "面膜与去角质",
+      "泥膜"
+    ],
+    "volume": "140 mL",
+    "ingredients": [
+      "高岭土",
+      "红豆籽粉"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/red-bean-refreshing-pore-mask",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Ground Rice and Honey Glow Mask",
+    "categoryPath": [
+      "面膜与去角质",
+      "泥膜"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "蜂蜜",
+      "高岭土",
+      "稻壳粉"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/ground-rice-and-honey-glow-mask",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Green Plum Refreshing Toner : AHA + BHA",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "梅果水",
+      "乙醇酸"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/green-plum-refreshing-toner-aha-bha",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Glow Replenishing Rice Milk",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "泛醇",
+      "羟乙基脲"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/glow-replenishing-rice-milk",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Beauty of Joseon",
+    "name": "Apricot Blossom Peeling Gel",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质凝胶"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "纤维素",
+      "精氨酸",
+      "尿囊素"
+    ],
+    "productUrl": "https://beautyofjoseon.com/products/apricot-blossom-peeling-gel",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Blue Peptide Bakuchiol Plump Glow Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "补骨脂酚",
+      "三肽-1 铜",
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-the-blue-peptide-bakuchiol-plump-glow-serum",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Blue Peptide Bakuchiol Plump Bounce Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "补骨脂酚",
+      "角鲨烷",
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-blue-peptide-bakuchiol-plump-bounce-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Blue Peptide Bakuchiol Hydra Plump Boosting Mist",
+    "categoryPath": [
+      "护肤",
+      "喷雾"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "补骨脂酚",
+      "烟酰胺",
+      "甜菜碱"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-the-blue-peptide-bakuchiol-hydra-plump-boosting-mist-bundle",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The 6 Peptide Skin Booster Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "乙酰基六肽-8",
+      "三肽-1 铜",
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-6-peptide-skin-booster-serum-bundle",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Ceramide Skin Barrier Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "80 mL",
+    "ingredients": [
+      "神经酰胺 NP",
+      "角鲨烷"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-ceramide-skin-barrier-moisturizer",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "The Peptide Collagen Hydrogel Eye Patch",
+    "categoryPath": [
+      "眼部护理",
+      "眼膜"
+    ],
+    "volume": "60 片 / 85 g",
+    "ingredients": [
+      "咖啡因",
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.cosrx.com/products/the-peptide-collagen-hydrogel-eye-patch",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Full fit Propolis Light Ampoule",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "蜂胶提取物",
+      "甜菜碱",
+      "透明质酸钠"
+    ],
+    "productUrl": "https://www.cosrx.com/products/full-fit-propolis-light-ampoule-copy",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "AHA/BHA Clarifying Treatment Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "白柳树皮水",
+      "乙醇酸"
+    ],
+    "productUrl": "https://www.cosrx.com/products/aha-bha-clarifying-treatment-toner-new",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "AHA 7 Whitehead Power Liquid",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "乙醇酸",
+      "烟酰胺",
+      "泛醇"
+    ],
+    "productUrl": "https://www.cosrx.com/products/aha-7-whitehead-power-liquid-copy",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Azelaic Acid 10 B5 Redness Soothing Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "壬二酸",
+      "泛醇"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-azelaic-acid10-b5-redness-soothing-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 PDRN Collagen Intense Vitalizing Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "50 / 100 mL",
+    "ingredients": [
+      "泛醇",
+      "烟酰胺",
+      "甜菜碱"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-5-pdrn-collagen-intense-vitalizing-serum",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 PDRN Hyaluronic Acid Vital Hydrating Hydrogel Mask",
+    "categoryPath": [
+      "面膜与去角质",
+      "凝胶面膜"
+    ],
+    "volume": "1 / 3 片",
+    "ingredients": [
+      "烟酰胺",
+      "琼脂"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-5-pdrn-hyaluronic-acid-vital-hydrating-hydrogel-mask",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "5 PDRN B5 Vital Soothing Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "80 / 280 mL",
+    "ingredients": [
+      "甘油",
+      "烟酰胺",
+      "甜菜碱"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-5-pdrn-b5-vital-soothing-toner",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Advanced Snail Mucin Gel Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "50 / 150 mL",
+    "ingredients": [
+      "蜗牛分泌物滤液",
+      "椰油基葡糖苷"
+    ],
+    "productUrl": "https://www.cosrx.com/products/advanced-snail-mucin-gel-cleanser",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "RED RICE INOSITOL Exfoliating Care Pore Wash-Off Peel Serum",
+    "categoryPath": [
+      "面膜与去角质",
+      "洗去式精华"
+    ],
+    "volume": "80 mL",
+    "ingredients": [
+      "纤维素",
+      "甘油"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-red-rice-inositol-exfoliating-care-pore-peel-serum",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "RED RICE INOSITOL Pore Clarifying Deep Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "椰油酰甘氨酸钠",
+      "高岭土"
+    ],
+    "productUrl": "https://www.cosrx.com/products/cosrx-red-rice-inositol-pore-clarifying-deep-cleanser",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Low pH Good Morning Gel Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "50 / 150 mL",
+    "ingredients": [
+      "椰油酰胺丙基甜菜碱",
+      "氯化钠"
+    ],
+    "productUrl": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "One Step Original Blemish Pore Clear Pad",
+    "categoryPath": [
+      "护肤",
+      "棉片"
+    ],
+    "volume": "100 片 / 300 mL",
+    "ingredients": [
+      "白柳树皮水",
+      "水杨酸甜菜碱"
+    ],
+    "productUrl": "https://www.cosrx.com/products/one-step-original-blemish-pore-clear-pad",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Exosome Hydro-Glow Complex",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "依克多因",
+      "尿囊素",
+      "透明质酸钠"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/exosome-hydro-glow-complex",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Bio-Active Ceramide Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "乳木果脂",
+      "神经酰胺 NP"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/bio-active-ceramide-moisturizer",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Glycolic Acid Exfoliating Body Stick",
+    "categoryPath": [
+      "身体护理",
+      "去角质棒"
+    ],
+    "volume": "45 g",
+    "ingredients": [
+      "乙醇酸",
+      "乳木果脂"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/glycolic-acid-exfoliating-body-stick",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "PHA Body Water Cream",
+    "categoryPath": [
+      "身体护理",
+      "身体乳"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "葡糖酸内酯",
+      "甘油硬脂酸酯"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/pha-body-water-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Zinc PCA Blemish Control Face Mist",
+    "categoryPath": [
+      "护肤",
+      "喷雾"
+    ],
+    "volume": "75 mL",
+    "ingredients": [
+      "吡咯烷酮羧酸锌",
+      "尿素",
+      "泛醇"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/zinc-pca-blemish-control-face-mist",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Bio-Active Ceramide Neck Stick",
+    "categoryPath": [
+      "身体护理",
+      "颈霜棒"
+    ],
+    "volume": "20 g",
+    "ingredients": [
+      "肉豆蔻酸异丙酯",
+      "向日葵籽蜡"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/bio-active-ceramide-neck-stick",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Advanced 0.2% Retinal Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "视黄醛",
+      "甘油"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/advanced-retinal",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "15% Vitamin C + EGF Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "抗坏血酸葡糖苷",
+      "丁二醇"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/15-vitamin-c-egf-serum",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Caffeine Eye Cream",
+    "categoryPath": [
+      "眼部护理",
+      "眼霜"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "咖啡因",
+      "角鲨烷"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/caffeine-eye-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Niacinamide Cleansing Gelée 3%",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "210 mL",
+    "ingredients": [
+      "烟酰胺",
+      "透明质酸钠",
+      "癸基葡糖苷"
+    ],
+    "productUrl": "https://naturium.com/products/niacinamide-cleansing-gelee-3",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Bio-Lipid Restoring Body Lotion",
+    "categoryPath": [
+      "身体护理",
+      "身体乳"
+    ],
+    "volume": "414 mL",
+    "ingredients": [
+      "红花籽油",
+      "乳木果脂"
+    ],
+    "productUrl": "https://naturium.com/products/bio-lipid-restoring-body-lotion",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Multi-Peptide Moisturizer",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 g",
+    "ingredients": [
+      "角鲨烷",
+      "霍霍巴籽油",
+      "烟酰胺"
+    ],
+    "productUrl": "https://naturium.com/products/multi-peptide-moisturizer",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Vitamin C Super Serum Plus",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "抗坏血酸",
+      "谷胱甘肽",
+      "烟酰胺"
+    ],
+    "productUrl": "https://naturium.com/products/vitamin-c-super-serum-plus",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "BHA Liquid Exfoliant 2%",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "120 mL",
+    "ingredients": [
+      "水杨酸",
+      "柠檬酸"
+    ],
+    "productUrl": "https://naturium.com/products/bha-liquid-exfoliant-2",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Azelaic Acid Derivative Complex 10%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "壬二酰二甘氨酸钾",
+      "烟酰胺"
+    ],
+    "productUrl": "https://naturium.com/products/azelaic-acid-derivative-complex-10",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Purple Ginseng Cleansing Balm",
+    "categoryPath": [
+      "清洁",
+      "卸妆膏"
+    ],
+    "volume": "88 mL",
+    "ingredients": [
+      "棕榈酸乙基己酯",
+      "合成蜡"
+    ],
+    "productUrl": "https://naturium.com/products/purple-ginseng-cleansing-balm",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Multi-Peptide Eye Cream",
+    "categoryPath": [
+      "眼部护理",
+      "眼霜"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "乙酰基六肽-8",
+      "角鲨烷",
+      "棕榈酰四肽-7"
+    ],
+    "productUrl": "https://naturium.com/products/multi-peptide-eye-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Retinol Complex Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "视黄醇",
+      "补骨脂酚"
+    ],
+    "productUrl": "https://naturium.com/products/retinol-complex-serum",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Quadruple Hyaluronic Acid Serum 5%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "水解透明质酸",
+      "透明质酸钠"
+    ],
+    "productUrl": "https://naturium.com/products/quadruple-hyaluronic-acid-serum-5",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Intense Overnight Sleeping Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 g",
+    "ingredients": [
+      "甘油",
+      "角鲨烷"
+    ],
+    "productUrl": "https://naturium.com/products/intense-overnight-sleeping-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Azelaic Acid Emulsion 10%",
+    "categoryPath": [
+      "护肤",
+      "乳液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "壬二酸",
+      "丁二醇"
+    ],
+    "productUrl": "https://naturium.com/products/azelaic-acid-emulsion-10",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "The Glow Getter Multi-Oil Body Butter",
+    "categoryPath": [
+      "身体护理",
+      "身体霜"
+    ],
+    "volume": "232 mL",
+    "ingredients": [
+      "米糠油",
+      "椰子油"
+    ],
+    "productUrl": "https://naturium.com/products/the-glow-getter-multi-oil-body-butter",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Tranexamic Topical Acid 5%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "传明酸",
+      "曲酸",
+      "烟酰胺"
+    ],
+    "productUrl": "https://naturium.com/products/tranexamic-topical-acid-5",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Vitamin Bright Illuminating Eye Cream",
+    "categoryPath": [
+      "眼部护理",
+      "眼霜"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "乳木果脂",
+      "甘油"
+    ],
+    "productUrl": "https://naturium.com/products/vitamin-bright-illuminating-eye-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "KP Body Scrub & Mask",
+    "categoryPath": [
+      "身体护理",
+      "身体磨砂膏"
+    ],
+    "volume": "226 g",
+    "ingredients": [
+      "浮石",
+      "乙醇酸",
+      "葡糖酸内酯"
+    ],
+    "productUrl": "https://naturium.com/products/kp-body-scrub-mask",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Retinol Complex Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "视黄醇",
+      "乳木果脂"
+    ],
+    "productUrl": "https://naturium.com/products/retinol-complex-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Skin-Renewing Retinol Body Lotion",
+    "categoryPath": [
+      "身体护理",
+      "身体乳"
+    ],
+    "volume": "234 mL",
+    "ingredients": [
+      "红花籽油",
+      "乳木果脂"
+    ],
+    "productUrl": "https://naturium.com/products/skin-renewing-retinol-body-lotion",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Niacinamide Gel Cream 5%",
+    "categoryPath": [
+      "保湿",
+      "凝胶"
+    ],
+    "volume": "50 g",
+    "ingredients": [
+      "烟酰胺",
+      "椰子果汁"
+    ],
+    "productUrl": "https://naturium.com/products/niacinamide-gel-cream-5",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Fermented Camellia Creamy Cleansing Oil",
+    "categoryPath": [
+      "清洁",
+      "卸妆油"
+    ],
+    "volume": "103.5 mL",
+    "ingredients": [
+      "霍霍巴籽油",
+      "蔗糖月桂酸酯"
+    ],
+    "productUrl": "https://naturium.com/products/fermented-camellia-creamy-cleansing-oil",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "Phyto-Glow Lip Mask",
+    "categoryPath": [
+      "唇部",
+      "唇膜"
+    ],
+    "volume": "15 g",
+    "ingredients": [
+      "聚丁烯",
+      "苹果酸二异硬脂醇酯"
+    ],
+    "productUrl": "https://naturium.com/products/phyto-glow-lip-mask",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "The Multi-Vitamin Daily Nutrients Body Wash",
+    "categoryPath": [
+      "身体护理",
+      "沐浴露"
+    ],
+    "volume": "500 mL",
+    "ingredients": [
+      "烟酰胺",
+      "泛醇"
+    ],
+    "productUrl": "https://naturium.com/products/the-multi-vitamin-daily-nutrients-body-wash",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "LipSoftie Lip Treatment",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "11 g",
+    "ingredients": [
+      "氢化聚异丁烯",
+      "乳木果脂"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/lipsoftie-lip-treatment",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "SOS Rescue + Relief Body Wash Treatment",
+    "categoryPath": [
+      "身体护理",
+      "沐浴露"
+    ],
+    "volume": "250 mL",
+    "ingredients": [
+      "甘油",
+      "椰油酰谷氨酸钠"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/sos-rescue-relief-body-wash-treatment",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "SunnyDays Tinted SPF 30",
+    "categoryPath": [
+      "底妆与颊彩",
+      "润色防晒"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "氧化锌",
+      "异壬酸异壬酯"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/sunnydays-tinted-spf",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "GetSet Pressed Powder",
+    "categoryPath": [
+      "底妆与颊彩",
+      "粉饼"
+    ],
+    "volume": "10 g",
+    "ingredients": [
+      "云母",
+      "高岭土",
+      "二氧化硅"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/getset-blur-set-pressed-powder",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "SOS Recovery Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "55 mL",
+    "ingredients": [
+      "甘油",
+      "甘油硬脂酸酯"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/sos-daily-barrier-recovery-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "SOS Gel Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "癸基葡糖苷",
+      "库拉索芦荟叶汁",
+      "烟酰胺"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/sos-gel-cleanser",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "GoGo Cooling Shimmer Eyeshadow",
+    "categoryPath": [
+      "眼妆",
+      "眼影棒"
+    ],
+    "volume": "2.8 g",
+    "ingredients": [
+      "合成氟金云母",
+      "Propanediol"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/gogo-shimmer-eyeshadow-stick",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "ShineOn Lip Oil Jelly",
+    "categoryPath": [
+      "唇部",
+      "唇油"
+    ],
+    "volume": "3.9 mL",
+    "ingredients": [
+      "聚丁烯",
+      "杏核油"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/shine-on-lip-gloss-jelly",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "OneLiner Lip Liner",
+    "categoryPath": [
+      "唇部",
+      "唇线笔"
+    ],
+    "volume": "1.14 g",
+    "ingredients": [
+      "氢化霍霍巴油",
+      "云母"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/oneliner-multi-liner",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "GetSet Matte Powder Blush",
+    "categoryPath": [
+      "底妆与颊彩",
+      "腮红粉"
+    ],
+    "volume": "4 g",
+    "ingredients": [
+      "云母",
+      "高岭土",
+      "二氧化硅"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/getset-blur-set-matte-powder-blush",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "Sculptino Cream Contour",
+    "categoryPath": [
+      "底妆与颊彩",
+      "修容膏"
+    ],
+    "volume": "4.5 g",
+    "ingredients": [
+      "蓖麻籽油",
+      "向日葵籽蜡"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/sculptino-soft-cream-contour",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "SOS Rescue Spray",
+    "categoryPath": [
+      "护肤",
+      "喷雾"
+    ],
+    "volume": "120 mL",
+    "ingredients": [
+      "次氯酸",
+      "氯化钠"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/try-sos-daily-rescue-facial-spray",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Retinol 0.3% Emulsion",
+    "categoryPath": [
+      "护肤",
+      "乳液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "视黄醇",
+      "红没药醇"
+    ],
+    "productUrl": "https://theordinary.com/en-us/retinol-03-emulsion-100751.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "HA + Asiaticoside Lip Treatment",
+    "categoryPath": [
+      "唇部",
+      "润唇精华"
+    ],
+    "volume": "10 mL",
+    "ingredients": [
+      "透明质酸",
+      "积雪草苷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/ha-asiaticoside-lip-plumping-treatment-100750.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Glycolic Acid 7% Exfoliating Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "100 / 240 mL",
+    "ingredients": [
+      "乙醇酸",
+      "人参根提取物"
+    ],
+    "productUrl": "https://theordinary.com/en-us/glycolic-acid-7-exfoliating-toner-100418.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Caffeine Solution 5% + EGCG Eye Serum",
+    "categoryPath": [
+      "眼部护理",
+      "眼部精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "咖啡因",
+      "Epigallocatechin Gallatyl Glucoside"
+    ],
+    "productUrl": "https://theordinary.com/en-us/caffeine-solution-5-egcg-eye-serum-100412.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Caffeine 3% + Escin 1% Face Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "咖啡因",
+      "七叶皂苷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/caffeine-escin-energizing-face-serum-100743.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Volufiline 92% + Pal-Isoleucine 1%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "棕榈酰异亮氨酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/volufiline-92-pal-isoleucine-1pct-plumping-serum-100724.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Glucoside Foaming Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "50 / 150 mL",
+    "ingredients": [
+      "癸基葡糖苷",
+      "椰油基葡糖苷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/glucoside-foaming-face-cleanser-100616.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Cloud Paint Plush Blush",
+    "categoryPath": [
+      "底妆与颊彩",
+      "腮红粉"
+    ],
+    "volume": "6 g",
+    "ingredients": [
+      "聚二甲基硅氧烷",
+      "云母"
+    ],
+    "productUrl": "https://www.glossier.com/products/cloud-paint-plush-blush",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Boy Brow",
+    "categoryPath": [
+      "眼妆",
+      "染眉膏"
+    ],
+    "volume": "3.8 g",
+    "ingredients": [
+      "蜂蜡",
+      "巴西棕榈树蜡"
+    ],
+    "productUrl": "https://www.glossier.com/products/boy-brow",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Lip Line",
+    "categoryPath": [
+      "唇部",
+      "唇线笔"
+    ],
+    "volume": "1.2 g",
+    "ingredients": [
+      "异十二烷",
+      "合成蜡"
+    ],
+    "productUrl": "https://www.glossier.com/products/lip-line",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Balm Dotcom",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "矿脂",
+      "蓖麻籽油"
+    ],
+    "productUrl": "https://www.glossier.com/products/balm-dotcom",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Lash Slick",
+    "categoryPath": [
+      "眼妆",
+      "睫毛膏"
+    ],
+    "volume": "8.5 g",
+    "ingredients": [
+      "普鲁兰多糖",
+      "高岭土"
+    ],
+    "productUrl": "https://www.glossier.com/products/lash-slick",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Perfecting Skin Tint",
+    "categoryPath": [
+      "底妆与颊彩",
+      "润色底妆"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "环五聚二甲基硅氧烷",
+      "甘油"
+    ],
+    "productUrl": "https://www.glossier.com/products/perfecting-skin-tint",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Cloud Paint",
+    "categoryPath": [
+      "底妆与颊彩",
+      "液体腮红"
+    ],
+    "volume": "10 mL",
+    "ingredients": [
+      "云母",
+      "丁二醇"
+    ],
+    "productUrl": "https://www.glossier.com/products/cloud-paint",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Naturium",
+    "name": "The Brightener Vitamin C Brightening Body Wash",
+    "categoryPath": [
+      "身体护理",
+      "沐浴露"
+    ],
+    "volume": "500 mL",
+    "ingredients": [
+      "抗坏血酸葡糖苷",
+      "烟酰胺",
+      "木瓜蛋白酶"
+    ],
+    "productUrl": "https://naturium.com/products/the-brightener-vitamin-c-brightening-body-wash",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "COSRX",
+    "name": "Advanced Snail 92 All in One Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 / 100 g",
+    "ingredients": [
+      "蜗牛分泌物滤液",
+      "甜菜碱"
+    ],
+    "productUrl": "https://www.cosrx.com/products/advanced-snail-92-all-in-one-cream",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide + Copper Peptides 1% Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "三肽-1 铜",
+      "乙酰基六肽-8"
+    ],
+    "productUrl": "https://theordinary.com/en-us/multi-peptide-copper-peptides-1-serum-100625.html",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Glossier",
+    "name": "Ultralip",
+    "categoryPath": [
+      "唇部",
+      "唇膏"
+    ],
+    "volume": "3.0 g",
+    "ingredients": [
+      "聚丁烯",
+      "霍霍巴籽油"
+    ],
+    "productUrl": "https://www.glossier.com/products/ultralip",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "The INKEY List",
+    "name": "Oat Cleansing Balm",
+    "categoryPath": [
+      "清洁",
+      "卸妆膏"
+    ],
+    "volume": "150 mL",
+    "ingredients": [
+      "甜扁桃油",
+      "燕麦仁油"
+    ],
+    "productUrl": "https://www.theinkeylist.com/products/oat-cleansing-balm-150ml",
+    "checkedOn": "2026-12-26"
+  },
+  {
+    "brand": "Tower 28 Beauty",
+    "name": "BeachPlease Cream Blush",
+    "categoryPath": [
+      "底妆与颊彩",
+      "腮红膏"
+    ],
+    "volume": "4.5 g",
+    "ingredients": [
+      "玉米淀粉",
+      "蓖麻籽油"
+    ],
+    "productUrl": "https://www.tower28beauty.com/products/beachplease-luminous-tinted-balm-blush",
+    "checkedOn": "2026-12-26"
+  }
+]

@@ -44,3 +44,8 @@ Thumbs.db
 coverage/
 .vscode/
 .idea/
+
+# ---- local runtime / scratch ----
+.logs/
+.pids/
+out.json

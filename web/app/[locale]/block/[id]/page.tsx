@@ -11,17 +11,49 @@ import { TimeAgo } from '@/components/time-ago';
 import { getSession } from '@/app/actions/auth';
 import { deleteBlock } from '@/app/actions/blocks';
 import { getComments } from '@/app/actions/comments';
+import { getMyReactionState } from '@/app/actions/reactions';
+import { getAvatarMap } from '@/app/actions/profile';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
 import { RenderBlocks } from '@/lib/render-blocks';
+import { collectEmbedIds, fetchEmbeds } from '@/lib/embeds';
+import { getBlockUsages } from '@/app/actions/blocks';
+import { BlockUsages } from '@/components/block-usages';
 import { sourceHost } from '@/lib/markdown';
 import { ConnectButton } from '@/components/connect-button';
 import { DeleteButton } from '@/components/delete-button';
 import { BlockDescription } from '@/components/block-description';
 import { BlockCover } from '@/components/block-cover';
 import { CommentSection } from '@/components/comment-section';
+import { ReactionBar } from '@/components/reaction-bar';
+import { StanceToggle } from '@/components/stance-toggle';
+import { ReportButton } from '@/components/report-button';
+import { TagChips } from '@/components/tag-chips';
+import { ProductCard } from '@/components/product-card';
+import { TemplateCard } from '@/components/template-card';
+import { getTemplate } from '@/app/actions/templates';
 import type { Block, Connection } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
+
+// 只折叠与字段完全相同的自动摘要，不按标题、段落前缀删除作者正文。
+function isCatalogueSummary(block: Block) {
+  const attrs = block.productAttrs;
+  if (!attrs || block.content?.blocks?.length !== 1) return false;
+  const first = block.content.blocks[0];
+  const summary = [attrs.brand, attrs.name, attrs.volume, attrs.ingredients?.join('、')].join(' · ');
+  return first.type === 'paragraph' && first.data?.text === summary;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- Editor.js data 结构不固定
+function extractProductImage(content: { blocks?: Array<{ type: string; data?: Record<string, any> }> } | null | undefined): string | null {
+  if (!content?.blocks) return null;
+  for (const block of content.blocks) {
+    if (block.type === 'image') {
+      return block.data?.file?.url ?? block.data?.url ?? null;
+    }
+  }
+  return null;
+}
 
 export async function generateMetadata({
   params,
@@ -43,14 +75,18 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const t = await getTranslations('Block');
   const tc = await getTranslations('Common');
+  const tw = await getTranslations('Wiki');
 
   let block: Block;
   try {
     block = (
-      await strapiFetch<StrapiResponse<Block>>(`/blocks/${id}`, {
-        tags: [`block:${id}`],
-        revalidate: 300,
-      })
+      await strapiFetch<StrapiResponse<Block>>(
+        `/blocks/${id}?populate[tags][fields][0]=name&populate[tags][fields][1]=slug&populate[tags][fields][2]=color`,
+        {
+          tags: [`block:${id}`],
+          revalidate: 300,
+        }
+      )
     ).data;
   } catch {
     notFound();
@@ -85,7 +121,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     'populate[block][fields][2]': 'blockType',
   });
 
-  const [connectionsRes, outgoingRes, incomingRes, session, comments] = await Promise.all([
+  const [connectionsRes, outgoingRes, incomingRes, session, comments, myReaction] = await Promise.all([
     strapiFetch<StrapiResponse<Connection[]>>(`/connections?${connQs}`, {
       tags: [`block:${id}`],
       revalidate: 300,
@@ -100,21 +136,32 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     }),
     getSession(),
     getComments(id),
+    getMyReactionState(id),
   ]);
   const connections = connectionsRes.data;
   const outgoingLinks = outgoingRes.data;
   const incomingLinks = incomingRes.data;
+  const tpl = block.templateKey && block.templateKey !== 'beauty' ? await getTemplate(block.templateKey) : null;
+  const [embeds, usages] = await Promise.all([fetchEmbeds(collectEmbedIds(block.content)), getBlockUsages(block.documentId)]);
   const me = session?.me ?? null;
   const myChannels = session?.channels ?? [];
-  const isAuthor = me?.username === block.creatorName;
+  const isAuthor = !!me && me.username === block.creatorName;
+  const isLocked = !!block.locked;
+  // 权限以后端算好的 viewerCan 为准（含分类维护者）；接口没返回时退回旧规则
+  const canEdit = block.viewerCan ? block.viewerCan.edit : isLocked ? !!me?.isAdmin : isAuthor;
+  const canDelete = block.viewerCan ? block.viewerCan.delete : canEdit;
+  // 评论区头像：评论量小，等评论取回后再补一次批量查询，不拖慢上面的并发
+  const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
 
   return (
-    <main className="px-6 py-10">
+    <main data-section={block.section ?? undefined} className="px-6 py-10">
       {/* 顶栏 */}
       <div className="mx-auto mb-8 flex max-w-screen-xl items-center justify-between">
         <Link href="/" className="text-sm bw-muted hover:text-base-content">{tc('backHome')}</Link>
         <span className="flex items-center gap-2">
-          {isAuthor && (
+          {/* 锁定后编辑权收归管理员：作者本人也看不到编辑/删除入口，
+              而不是让他点了才吃一个 403 */}
+          {canEdit ? (
             <>
               <Link
                 href={`/block/${block.documentId}/edit`}
@@ -122,47 +169,89 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               >
                 {t('edit')}
               </Link>
-              <DeleteButton
-                label={t('delete')}
-                confirmLabel={t('confirmDelete')}
-                action={deleteBlock.bind(null, block.documentId)}
-                redirectTo="/"
-              />
+              {canDelete && (
+                <DeleteButton
+                  label={t('delete')}
+                  confirmLabel={t('confirmDelete')}
+                  action={deleteBlock.bind(null, block.documentId)}
+                  redirectTo="/"
+                />
+              )}
             </>
+          ) : (
+            !isAuthor && <ReportButton type="block" id={block.documentId} />
+          )}
+          {block.coManaged && (
+            <Link href={`/block/${block.documentId}/history`} className="bw-btn-ghost text-xs">
+              {tw('history')}
+            </Link>
+          )}
+          {me?.isAdmin && (
+            <StanceToggle
+              blockId={block.documentId}
+              initialStance={block.stance === 'objective' ? 'objective' : 'subjective'}
+            />
           )}
         </span>
       </div>
 
       {/* 题图 hero：有 coverImageUrl 显示真图，否则按标题自动生成美术字题图 */}
-      <BlockCover
-        block={block}
-        className="mb-8 h-52 w-full rounded-xl shadow-sm"
-      />
+      {/* 单品已在产品卡里展示原图，不再重复一张放大模糊的横幅 */}
+      {/* 只有真的有题图才显示横幅；纯文字 Block 的横幅只会把正文再重复一遍 */}
+      {!block.templateKey && !block.productAttrs && block.coverImageUrl && (
+        <div className="bw-thumb mx-auto mb-8 h-52 max-w-screen-xl">
+          <BlockCover block={block} size="hero" className="h-full w-full" />
+        </div>
+      )}
 
       {/* 双栏主体 */}
       <div className="mx-auto grid max-w-screen-xl gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* ── 左：内容区 ── */}
         <article className="min-w-0">
-          <RenderBlocks content={block.content} />
+          {/* 产品卡片：有结构化属性时优先展示 */}
+          {block.templateKey && block.templateKey !== 'beauty' && tpl && block.productAttrs && (
+            <TemplateCard
+              template={tpl}
+              attrs={block.productAttrs as unknown as Record<string, unknown>}
+              imageUrl={block.coverImageUrl}
+            />
+          )}
+          {block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') && (
+            <ProductCard
+              attrs={block.productAttrs}
+              imageUrl={extractProductImage(block.content)}
+            />
+          )}
+          {!isCatalogueSummary(block) && <RenderBlocks content={block.content} embeds={embeds} />}
         </article>
 
         {/* ── 右：信息侧栏 ── */}
         <aside className="min-w-0 space-y-8">
           {/* 描述 */}
+          {/* 锁定后描述也归管理员改 —— 用 canEdit 而不是 isAuthor，
+              否则会出现"输入框在、保存报 403"的假入口 */}
           <BlockDescription
             blockId={block.documentId}
             initialDescription={block.description ?? ''}
-            isAuthor={isAuthor}
+            isAuthor={canEdit}
           />
+
+          {/* 客观词条的身份说明：读者要知道这不是某个人的看法，而且为什么改不了 */}
+          {block.stance === 'objective' && (
+            <div className="rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-xs text-base-content/70">
+              <p className="font-medium text-primary">{tw('objectiveNotice')}</p>
+              {isLocked && <p className="mt-0.5 text-base-content/50">{tw('lockedNotice')}</p>}
+            </div>
+          )}
 
           {/* 元数据 */}
           <div className="space-y-1.5 text-xs bw-muted">
-            <p>
+            {block.creatorName && <p>
               {t('by')}{' '}
               <Link href={`/user/${block.creatorName}`} className="text-base-content/60 hover:text-base-content">
                 {block.creatorName}
               </Link>
-            </p>
+            </p>}
             <p>
               {t('publishedOn')} <TimeAgo date={block.createdAt} />
             </p>
@@ -180,6 +269,20 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
               })()}
           </div>
 
+          {/* 标签 */}
+          <TagChips tags={block.tags} />
+
+          {/* 互动：点赞 / 收藏 */}
+          <ReactionBar
+            blockId={block.documentId}
+            initialLikeCount={block.likeCount ?? 0}
+            initialSaveCount={block.saveCount ?? 0}
+            initialLiked={myReaction.liked}
+            initialSaved={myReaction.saved}
+            canReact={!!me}
+            size="md"
+          />
+
           {/* Connect 按钮 */}
           {me && (
             <ConnectButton blockId={block.documentId} myChannels={myChannels} />
@@ -191,7 +294,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {/* 关联频道 */}
           <div>
             <h2 className="mb-3 bw-sep">
-              Connected to {connections.length} channel{connections.length !== 1 ? 's' : ''}
+              {t('connectedToCount', { count: connections.length })}
             </h2>
             <ul className="space-y-2">
               {connections.map((conn) =>
@@ -199,7 +302,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
                   <li key={conn.documentId}>
                     <Link
                       href={`/channel/${conn.channel.slug}`}
-                      className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                      className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                     >
                       {conn.channel.title}
                       <span className="mt-0.5 block text-[11px] bw-muted">
@@ -212,58 +315,62 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
             </ul>
           </div>
 
-          {/* block→block 出链 */}
+          {/* block→block 出链：没有就不显示，避免一列"0 个"的空区块 */}
+          {outgoingLinks.length > 0 && (
           <div>
             <h2 className="mb-3 bw-sep">
-              Links to {outgoingLinks.length} block{outgoingLinks.length !== 1 ? 's' : ''}
+              {t('linksToCount', { count: outgoingLinks.length })}
             </h2>
-            {outgoingLinks.length === 0 ? (
-              <p className="text-xs text-base-content/30">—</p>
-            ) : (
               <ul className="space-y-2">
                 {outgoingLinks.map((conn) =>
                   conn.targetBlock ? (
                     <li key={conn.documentId}>
                       <Link
                         href={`/block/${conn.targetBlock.documentId}`}
-                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                       >
-                        {conn.targetBlock.excerpt || 'Untitled block'}
+                        {conn.targetBlock.excerpt || t('untitled')}
                       </Link>
                     </li>
                   ) : null
                 )}
               </ul>
-            )}
           </div>
+          )}
 
-          {/* block→block 反链 */}
+          {/* block→block 反链：没有就不显示，避免一列"0 个"的空区块 */}
+          {incomingLinks.length > 0 && (
           <div>
             <h2 className="mb-3 bw-sep">
-              Linked from {incomingLinks.length} block{incomingLinks.length !== 1 ? 's' : ''}
+              {t('linkedFromCount', { count: incomingLinks.length })}
             </h2>
-            {incomingLinks.length === 0 ? (
-              <p className="text-xs text-base-content/30">—</p>
-            ) : (
               <ul className="space-y-2">
                 {incomingLinks.map((conn) =>
                   conn.block ? (
                     <li key={conn.documentId}>
                       <Link
                         href={`/block/${conn.block.documentId}`}
-                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors hover:border-primary/40"
+                        className="block rounded-lg border border-base-300 bg-base-100 px-3 py-2 text-sm text-base-content/80 transition-colors duration-150 hover:border-base-content/40"
                       >
-                        {conn.block.excerpt || 'Untitled block'}
+                        {conn.block.excerpt || t('untitled')}
                       </Link>
                     </li>
                   ) : null
                 )}
               </ul>
-            )}
           </div>
+          )}
+
+          {/* 用在哪里：改这个 Block，这些地方一起更新 */}
+          {usages && usages.total > 0 && <BlockUsages usages={usages} />}
 
           {/* 评论 */}
-          <CommentSection blockId={block.documentId} initialComments={comments} me={me?.username ?? null} />
+          <CommentSection
+            blockId={block.documentId}
+            initialComments={comments}
+            me={me?.username ?? null}
+            avatars={commentAvatars}
+          />
         </aside>
       </div>
     </main>

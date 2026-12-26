@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "messages",
+  "info": {
+    "singularName": "message",
+    "pluralName": "messages",
+    "displayName": "Message",
+    "description": "DM 单条消息。sender/recipient 以标量 id + 反规范化用户名存储。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "conversation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::conversation.conversation",
+      "inversedBy": "messages"
+    },
+    "senderId": {
+      "type": "integer",
+      "required": true
+    },
+    "senderName": {
+      "type": "string"
+    },
+    "recipientId": {
+      "type": "integer",
+      "required": true
+    },
+    "recipientName": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text",
+      "required": true,
+      "maxLength": 4000
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

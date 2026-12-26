@@ -6,9 +6,13 @@
     "explore": "探索",
     "search": "搜索",
     "publish": "发布",
+    "messages": "消息",
+    "moderation": "审核",
     "logout": "退出",
-    "login": "Log In",
-    "signup": "Sign Up"
+    "login": "登录",
+    "signup": "注册",
+    "settings": "设置",
+    "beauty": "美妆"
   },
   "Common": {
     "public": "公开",
@@ -16,7 +20,7 @@
     "creating": "创建中…",
     "create": "+ 创建",
     "emptyBlock": "(空白 Block)",
-    "references": "处引用",
+    "references": "次收录",
     "ref": "引用",
     "comments": "评论",
     "source": "来源",
@@ -33,10 +37,12 @@
     "saving": "保存中…",
     "deleting": "删除中…",
     "backHome": "← BlocksWiki",
-    "tagline": "基于 Block 的生活 Wiki",
+    "tagline": "美妆单品百科",
     "createdOn": "创建于",
     "updatedOn": "更新于",
-    "newChannelPlaceholder": "新建频道名称…"
+    "newChannelPlaceholder": "新建频道名称…",
+    "emptyStream": "这里还没有内容。",
+    "endOfStream": "没有更多了"
   },
   "Channel": {
     "myChannels": "我的频道",
@@ -77,8 +83,8 @@
     "removeCollaborator": "移除协作者"
   },
   "Metadata": {
-    "title": "BlocksWiki",
-    "description": "BlocksWiki — 个人知识网络"
+    "title": "BlocksWiki · 美妆单品百科",
+    "description": "美妆单品百科 · 大家的心得"
   },
   "Errors": {
     "loginRequiredFields": "请输入用户名和密码。",
@@ -129,7 +135,18 @@
     "addFailedShort": "添加失败。",
     "deleteFailedShort": "删除失败。",
     "publishFailedShort": "发布失败。",
-    "actionFailedShort": "操作失败。"
+    "actionFailedShort": "操作失败。",
+    "tagNameEmpty": "Tag name cannot be empty.",
+    "emailRequired": "请填写邮箱。",
+    "passwordRequired": "请填写密码。",
+    "passwordMismatch": "两次输入的密码不一致。",
+    "resetCodeMissing": "重置链接无效或已过期。",
+    "resetFailed": "重置失败，请重新申请一封重置邮件。",
+    "changePasswordFailed": "修改失败，请检查当前密码是否正确。",
+    "wikiConflict": "这个页面刚被别人改过。请先复制你的修改，刷新页面后再保存。",
+    "wikiNoPermission": "你没有权限做这个修改。",
+    "templateInvalid": "单品信息有误，请检查必填项和格式。",
+    "blockConflict": "这条内容刚被别人改过。请先复制你的修改，刷新页面后再保存。"
   },
   "Block": {
     "edit": "编辑",
@@ -137,7 +154,7 @@
     "confirmDelete": "确认删除？",
     "publishedOn": "发布于",
     "connectedBy": "由 {name} 连结",
-    "editorPlaceholder": "记录一条生活心得…",
+    "editorPlaceholder": "分享你的美妆使用心得…",
     "descPlaceholder": "给这个 Block 补充一段说明…",
     "editDesc": "编辑描述",
     "addDesc": "+ 添加描述",
@@ -153,16 +170,43 @@
     "editOnly": "✎ 仅编辑",
     "by": "由",
     "coverUrlLabel": "题图 URL（可选）",
-    "coverUrlPlaceholder": "https://… 留空则按标题自动生成美术字题图"
+    "coverUrlPlaceholder": "https://… 留空则按标题自动生成美术字题图",
+    "historyTitle": "修改历史",
+    "historyEmpty": "还没有修改记录。",
+    "diffBody": "正文",
+    "connectedToCount": "收录在 {count} 个频道",
+    "linksToCount": "链接到 {count} 个 Block",
+    "linkedFromCount": "被 {count} 个 Block 链接",
+    "untitled": "（无标题）",
+    "embedTool": "引用 Block",
+    "embedSearch": "搜索要引用的 Block…",
+    "embedNoMatch": "没有匹配的 Block",
+    "embedChange": "换一个",
+    "embedFrom": "引用自 {name}",
+    "embedOpen": "查看原 Block",
+    "embedRemoved": "引用的 Block 已被移除",
+    "usedIn": "用在 {count} 个地方",
+    "usedInHint": "修改这里，下面这些地方会一起更新。",
+    "usedInWiki": "Wiki 词条",
+    "usedInBlocks": "其他 Block",
+    "usedInChannels": "频道",
+    "usedInHidden": "另有 {count} 处不公开",
+    "editSyncNotice": "这个 Block 被用在 {count} 个地方，保存后会一起更新。"
   },
   "Feed": {
     "title": "动态",
+    "following": "关注",
+    "forYou": "推荐",
+    "forYouTitle": "推荐流",
+    "forYouEmpty": "暂无推荐内容，去探索更多频道吧。",
     "viewHint": "后查看你关注的动态。",
     "emptyFollow": "关注的用户与频道还没有新动态。",
     "noFollow": "还没有关注任何人或频道。去 <explore>探索</explore> 关注一些吧。",
     "connected": "连结了",
     "connectedChannel": "把频道",
-    "to": "到"
+    "to": "到",
+    "latest": "最新",
+    "connectedTo": "连结到"
   },
   "Notifications": {
     "title": "通知",
@@ -177,7 +221,8 @@
     "addCollaborator": "把你加为频道「{ch}」的协作者",
     "commentOnBlock": "评论了你的 Block",
     "default": "有新动态",
-    "channelFallback": "频道"
+    "channelFallback": "频道",
+    "likeBlock": "赞了你的 Block"
   },
   "Comment": {
     "heading": "评论",
@@ -202,16 +247,21 @@
   },
   "Follow": {
     "following": "已关注",
-    "follow": "关注"
+    "follow": "关注",
+    "followers": "关注者",
+    "noFollowers": "还没有关注者。",
+    "noFollowing": "还没有关注任何人。",
+    "listFollowing": "正在关注"
   },
   "Explore": {
     "title": "探索频道",
-    "empty": "还没有公开频道。"
+    "empty": "还没有公开频道。",
+    "popularTags": "热门标签"
   },
   "Search": {
     "title": "搜索",
-    "hint": "输入关键词搜索生活 Block 与频道。",
-    "placeholder": "搜索 Block 与频道…",
+    "hint": "输入关键词，搜索单品、心得和频道。",
+    "placeholder": "搜索单品、心得和频道…",
     "searching": "搜索中…",
     "noBlockMatch": "没有匹配「{query}」的 Block。"
   },
@@ -232,16 +282,32 @@
     "signingIn": "Log In…",
     "signUp": "Sign Up",
     "signingUp": "Sign Up…",
-    "loading": "加载中…"
+    "loading": "加载中…",
+    "forgotTitle": "找回密码",
+    "forgotHint": "输入注册邮箱，我们会发一封重置链接给你。",
+    "forgotSent": "如果该邮箱已注册，重置链接已经发出，请查收邮件。",
+    "forgotLink": "忘记密码？",
+    "sendResetLink": "发送重置链接",
+    "sending": "发送中…",
+    "resetTitle": "设置新密码",
+    "resetHint": "设置完成后会自动登录。",
+    "resetSubmit": "设置新密码",
+    "resetNoCode": "这个链接不完整。请回到「忘记密码」重新获取重置邮件。",
+    "newPassword": "新密码",
+    "confirmPassword": "再输一次新密码",
+    "currentPassword": "当前密码",
+    "changePassword": "修改密码",
+    "passwordChanged": "密码已更新",
+    "saving": "保存中…"
   },
   "Wiki": {
     "edit": "编辑",
     "draft": "草稿",
     "curatedBy": "由 {name} 编排",
     "empty": "这个页面还没有内容。",
-    "homeTitle": "生活百科 Wiki",
+    "homeTitle": "美妆百科",
     "newPage": "+ 新建页面",
-    "intro": "由管理员从平台的 Block 与频道精选、编排而成的知识库。",
+    "intro": "从成分和品类出发查找单品。打开单品详情，可以核对资料来源和修改记录。",
     "noPages": "还没有页面。",
     "noPagesOwner": "还没有页面，点右上角新建。",
     "removedBlock": "(已移除的 Block)",
@@ -272,15 +338,366 @@
     "searching": "搜索中…",
     "noMatch": "没有匹配",
     "titleRequired": "标题必填。",
-    "deletePage": "删除页面"
+    "deletePage": "删除页面",
+    "opinionBadge": "主观评价",
+    "topOpinion": "最高赞",
+    "opinionsHeading": "用过的人怎么说",
+    "viewFullOpinion": "看完整评价",
+    "moreOpinions": "另有 {count} 条评价",
+    "collapseOpinions": "收起",
+    "objectiveNotice": "此内容由 Wiki 维护",
+    "lockedNotice": "管理员和该分类的维护者可以编辑",
+    "itemOpinions": "评价槽位",
+    "addOpinions": "+ 评价槽位",
+    "opinionsHeadingPlaceholder": "槽位标题（留空用默认）",
+    "sourceTag": "按标签",
+    "sourceChannel": "按频道",
+    "sourceTagPlaceholder": "标签 slug，如 蜜粉",
+    "sourceChannelPlaceholder": "频道 documentId",
+    "topNLabel": "直接展开",
+    "maxLabel": "最多纳入",
+    "promoteToCanonical": "设为客观词条",
+    "demoteToOpinion": "客观词条",
+    "promoteHint": "提升为客观词条：退出信息流并锁定编辑",
+    "demoteHint": "降回主观内容：重新进入信息流并解锁编辑",
+    "backlinksHeading": "被 {count} 条内容引用",
+    "backlinksMore": "还有 {count} 条",
+    "untitledRef": "（无摘要）",
+    "history": "历史",
+    "historyTitle": "「{title}」的修改历史",
+    "newChildPage": "+ 新建子页",
+    "versionLabel": "第 {version} 版",
+    "actionCreate": "创建",
+    "actionUpdate": "编辑",
+    "actionRevert": "回滚",
+    "actionBaseline": "初始版本",
+    "revertedFrom": "回滚自第 {version} 版",
+    "unknownEditor": "未知",
+    "noSummary": "（无说明）",
+    "currentVersion": "当前版本",
+    "compareWithPrevious": "与上一版对比",
+    "firstVersion": "这是第一版，没有可对比的内容。",
+    "noChanges": "内容没有变化。",
+    "revertToThis": "回滚到这一版",
+    "reverting": "回滚中…",
+    "revertConfirm": "再点一次确认回滚",
+    "backToHistory": "← 修改历史",
+    "snapshot": "这一版的内容",
+    "summaryLabel": "修改说明",
+    "summaryPlaceholder": "简单说说改了什么（可选）",
+    "editPolicyLabel": "谁可以编辑",
+    "editPolicyMaintainers": "仅维护者",
+    "editPolicyOpen": "所有登录用户",
+    "maintainersLabel": "维护者",
+    "maintainersPlaceholder": "用户名，用逗号分隔",
+    "adminSettings": "管理设置",
+    "openEditBadge": "开放编辑",
+    "diffTitle": "标题",
+    "diffIntro": "引言",
+    "newerVersions": "← 更新的版本",
+    "olderVersions": "更早的版本 →",
+    "claimTemplateLabel": "认领分类",
+    "claimTemplateNone": "不认领",
+    "claimCategoryLabel": "只认领这个分类（可选）",
+    "claimCategoryPlaceholder": "如：基础保养，留空表示整个分类",
+    "claimHint": "认领后，本页和上级页面的维护者可以编辑这个分类下的单品。",
+    "viewBlock": "查看这个 Block",
+    "reuseText": "复用这段"
   },
   "Theme": {
     "ariaLabel": "切换风格",
     "system": "跟随系统",
-    "blocks": "暖白·珊瑚",
-    "corporate": "商务·冷蓝",
-    "cupcake": "甜美·粉彩",
-    "dracula": "暗夜·紫",
-    "mosaic": "蓝绿·马赛克"
+    "counter": "柜台",
+    "counter-dark": "柜台 · 深色",
+    "arena": "Are.na"
+  },
+  "DM": {
+    "title": "私信",
+    "newMessage": "发起私信",
+    "startPlaceholder": "输入用户名…",
+    "startButton": "开始",
+    "noConversations": "还没有会话，去用户主页发起私信吧。",
+    "noMessages": "还没有消息，发送第一条吧。",
+    "you": "你",
+    "send": "发送",
+    "sendPlaceholder": "输入消息…",
+    "back": "返回",
+    "notLoggedIn": "登录后查看私信。",
+    "userNotFound": "用户不存在"
+  },
+  "Recommend": {
+    "title": "为你推荐",
+    "usersTitle": "推荐关注的人",
+    "channelsTitle": "推荐关注的频道",
+    "mutual": "你们有 {count} 位共同关注",
+    "empty": "暂无推荐",
+    "follow": "关注",
+    "following": "已关注"
+  },
+  "Report": {
+    "title": "举报",
+    "reason": "举报原因",
+    "detail": "补充说明（选填）",
+    "submit": "提交举报",
+    "submitting": "提交中…",
+    "submitted": "举报已提交，感谢反馈。",
+    "alreadyReported": "你已经举报过该内容。",
+    "cancel": "取消",
+    "reasons": {
+      "spam": "垃圾信息",
+      "abuse": "辱骂",
+      "harassment": "骚扰",
+      "misinformation": "虚假信息",
+      "copyright": "侵权",
+      "other": "其他"
+    }
+  },
+  "Moderation": {
+    "title": "审核队列",
+    "pending": "待处理",
+    "resolved": "已处理",
+    "dismissed": "已驳回",
+    "reviewing": "审核中",
+    "empty": "队列为空。",
+    "target": "举报对象",
+    "reason": "原因",
+    "reporter": "举报人",
+    "author": "作者",
+    "hide": "下架",
+    "restore": "恢复",
+    "dismiss": "驳回",
+    "note": "处理备注",
+    "viewTarget": "查看",
+    "loginRequired": "请登录后查看。",
+    "adminOnly": "仅管理员可访问。"
+  },
+  "Tag": {
+    "title": "标签",
+    "addTags": "添加标签",
+    "tagsLabel": "标签",
+    "newTagPlaceholder": "添加标签…",
+    "createFailed": "无法创建标签。",
+    "blocksWithTag": "内容块",
+    "channelsWithTag": "频道",
+    "empty": "还没有内容被打上这个标签。",
+    "popularTags": "热门标签",
+    "backToExplore": "返回探索",
+    "filterHint": "按标签筛选",
+    "trending": "热门话题"
+  },
+  "Reactions": {
+    "like": "点赞",
+    "save": "收藏",
+    "loginToReact": "登录后可互动"
+  },
+  "Profile": {
+    "title": "个人设置",
+    "avatar": "头像",
+    "changeAvatar": "更换头像",
+    "removeAvatar": "移除",
+    "uploading": "上传中…",
+    "bio": "简介",
+    "bioPlaceholder": "介绍一下你自己…",
+    "save": "保存",
+    "saving": "保存中…",
+    "saved": "已保存",
+    "viewProfile": "查看主页",
+    "editProfile": "编辑资料",
+    "tabBlocks": "发布",
+    "tabLiked": "赞过",
+    "tabSaved": "收藏",
+    "noBlocks": "还没有发布任何 Block。",
+    "noLiked": "还没有赞过任何 Block。",
+    "noSaved": "还没有收藏任何 Block。",
+    "displayName": "昵称",
+    "displayNamePlaceholder": "留空则显示 {username}",
+    "displayNameHint": "昵称可随时更改；用户名 @{username} 与你的主页链接不变。"
+  },
+  "Block2": {
+    "block": "屏蔽",
+    "blockConfirm": "确认屏蔽",
+    "unblock": "取消屏蔽",
+    "blockHint": "屏蔽后：双方互相看不到内容，无法私信与关注",
+    "blockedList": "屏蔽名单",
+    "noBlocked": "还没有屏蔽任何人。"
+  },
+  "Account": {
+    "email": "邮箱",
+    "saveEmail": "保存邮箱",
+    "emailSaved": "邮箱已更新",
+    "emailNeedsConfirm": "已更新，请到新邮箱点击验证链接",
+    "emailUnconfirmed": "邮箱尚未验证。未验证的邮箱无法用于找回密码。",
+    "currentPasswordToConfirm": "输入当前密码以确认",
+    "saving": "保存中…",
+    "notificationPrefs": "通知偏好",
+    "prefsSaved": "已保存",
+    "dangerZone": "危险操作",
+    "deleteAccount": "注销账号",
+    "deleteWarning": "注销不可撤销：你将立即失去登录权限，个人资料、私信与互动记录会被清除。",
+    "deleteContentNote": "你发布的内容会保留但转为匿名 —— 它们被 Wiki 词条引用着，删掉会让词条出现空洞。",
+    "typeUsernameToConfirm": "输入 {username} 以确认",
+    "deleteConfirm": "永久注销",
+    "deleting": "注销中…",
+    "cancel": "取消"
+  },
+  "NotificationTypes": {
+    "connect_block": "我的 Block 被连结",
+    "connect_to_channel": "有人向我的频道添加内容",
+    "connect_channel_to_channel": "我的频道被收进别的频道",
+    "follow_user": "有人关注我",
+    "follow_channel": "有人关注我的频道",
+    "add_collaborator": "被邀请为协作者",
+    "comment_on_block": "有人评论我的 Block",
+    "like_block": "有人赞我的 Block"
+  },
+  "Browse": {
+    "itemCount": "{count, number} 件",
+    "sortNew": "最新",
+    "category": "分类",
+    "subcategory": "子分类",
+    "all": "全部",
+    "empty": "没有符合条件的单品。",
+    "structuredInfo": "结构化信息",
+    "templateLabel": "类型",
+    "templateNone": "无（普通 Block）",
+    "requiredMissing": "请先填好带 * 的必填项。",
+    "filters": "筛选",
+    "allItems": "全部"
+  },
+  "Template": {
+    "beauty": {
+      "name": "美妆单品",
+      "title": "美妆",
+      "untitled": "未命名单品",
+      "viewSource": "查看来源",
+      "fields": {
+        "brand": "品牌",
+        "name": "名称",
+        "line": "品线",
+        "series": "系列",
+        "categoryPath": "分类",
+        "region": "地区",
+        "price": "价格",
+        "currency": "币种",
+        "volume": "容量",
+        "skinTypes": "适合肤质",
+        "ingredients": "部分成分",
+        "tags": "标签",
+        "productUrl": "品牌官网单品链接"
+      },
+      "options": {
+        "region": {
+          "日系": "日系",
+          "韩系": "韩系",
+          "台系": "台系",
+          "欧美": "欧美",
+          "国货": "国货",
+          "其他": "其他"
+        },
+        "skinTypes": {
+          "dry": "干性",
+          "oily": "油性",
+          "combination": "混合性",
+          "sensitive": "敏感肌",
+          "normal": "中性"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：基础保养 / 精华",
+        "tags": "用逗号分隔",
+        "ingredients": "用逗号分隔，如：烟酰胺, 玻尿酸"
+      },
+      "openLink": "查看链接",
+      "checkedOn": "核对日期 {date}"
+    },
+    "recipe": {
+      "name": "菜谱",
+      "title": "美食",
+      "openLink": "查看链接",
+      "fields": {
+        "dishName": "菜名",
+        "categoryPath": "分类",
+        "cuisine": "菜系",
+        "servings": "份量（人）",
+        "prepMinutes": "准备（分钟）",
+        "cookMinutes": "烹饪（分钟）",
+        "difficulty": "难度",
+        "photoTips": "小贴士",
+        "ingredients": "食材与用量",
+        "tools": "厨具",
+        "tags": "标签"
+      },
+      "options": {
+        "cuisine": {
+          "chinese": "中式",
+          "japanese": "日式",
+          "korean": "韩式",
+          "western": "西式",
+          "southeast_asian": "东南亚",
+          "other": "其他"
+        },
+        "difficulty": {
+          "easy": "简单",
+          "medium": "中等",
+          "hard": "较难"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：家常菜 / 下饭菜",
+        "ingredients": "每行一样，如：鸡蛋 3 个，用逗号分隔",
+        "tools": "用逗号分隔，如：平底锅, 电饭煲",
+        "tags": "用逗号分隔"
+      }
+    },
+    "travel": {
+      "name": "地点",
+      "title": "旅游",
+      "openLink": "查看链接",
+      "fields": {
+        "placeName": "地点名",
+        "categoryPath": "地区",
+        "placeType": "类型",
+        "address": "地址",
+        "openingHours": "开放时间",
+        "ticketPrice": "门票",
+        "transport": "交通",
+        "bestSeason": "最佳季节",
+        "mapUrl": "地图链接",
+        "tags": "标签"
+      },
+      "options": {
+        "placeType": {
+          "sight": "景点",
+          "food": "美食",
+          "hotel": "住宿",
+          "shop": "购物",
+          "transport": "交通",
+          "other": "其他"
+        }
+      },
+      "hints": {
+        "categoryPath": "如：日本 / 京都 / 东山",
+        "tags": "用逗号分隔"
+      }
+    }
+  },
+  "Section": {
+    "pick": "板块",
+    "categories": "分类",
+    "all": "全部",
+    "seeAll": "查看全部 {count, number} 件",
+    "count": "{count, number} 条",
+    "beauty": {
+      "name": "美妆",
+      "subtitle": "收录 {count, number} 件单品，查规格、看成分，追溯每条资料的出处。",
+      "browseCta": "逛美妆",
+      "writeCta": "补充一件单品",
+      "writeNoteCta": "写美妆心得",
+      "featured": "最近收录",
+      "notes": "大家的心得",
+      "emptyFeatured": "还没有单品。",
+      "emptyNotes": "还没有人分享美妆心得，来写第一篇吧。",
+      "headline": "美妆单品百科"
+    }
   }
 }

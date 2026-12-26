@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reactions",
+  "info": {
+    "singularName": "reaction",
+    "pluralName": "reactions",
+    "displayName": "Reaction",
+    "description": "轻量互动：对 Block 的点赞（like）与收藏（save）。userId/userName 反规范化（user 关系 API 会被 sanitize）；pairKey 唯一约束是并发重复点赞的数据库级兜底。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "kind": {
+      "type": "enumeration",
+      "enum": ["like", "save"],
+      "required": true
+    },
+    "userId": {
+      "type": "integer",
+      "required": true
+    },
+    "userName": {
+      "type": "string"
+    },
+    "block": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::block.block",
+      "inversedBy": "reactions"
+    },
+    "blockDocumentId": {
+      "type": "string"
+    },
+    "pairKey": {
+      "type": "string",
+      "unique": true
+    }
+  }
+}

@@ -495,6 +495,7 @@ export interface ApiBlockBlock extends Struct.CollectionTypeSchema {
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 240;
       }>;
+    hidden: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     incomingLinkCount: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {
@@ -506,9 +507,18 @@ export interface ApiBlockBlock extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::connection.connection'
     >;
+    likeCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::block.block'> &
       Schema.Attribute.Private;
+    locked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     outgoingLinkCount: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
         {
@@ -516,9 +526,30 @@ export interface ApiBlockBlock extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    productAttrs: Schema.Attribute.JSON;
     publishedAt: Schema.Attribute.DateTime;
+    rankScore: Schema.Attribute.Float &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    reactions: Schema.Attribute.Relation<'oneToMany', 'api::reaction.reaction'>;
+    saveCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     searchText: Schema.Attribute.Text;
     sourceUrl: Schema.Attribute.String;
+    stance: Schema.Attribute.Enumeration<['subjective', 'objective']> &
+      Schema.Attribute.DefaultTo<'subjective'>;
+    tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -577,6 +608,7 @@ export interface ApiChannelChannel extends Struct.CollectionTypeSchema {
         number
       > &
       Schema.Attribute.DefaultTo<0>;
+    hidden: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -590,6 +622,7 @@ export interface ApiChannelChannel extends Struct.CollectionTypeSchema {
     ownerName: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'>;
     title: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -626,6 +659,7 @@ export interface ApiCommentComment extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    hidden: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -684,6 +718,88 @@ export interface ApiConnectionConnection extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiConversationConversation
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'conversations';
+  info: {
+    description: 'DM \u4F1A\u8BDD\uFF081:1\uFF09\u3002\u53C2\u4E0E\u8005\u4EE5\u6807\u91CF id \u5B58\u50A8 + \u53CD\u89C4\u8303\u5316\u7528\u6237\u540D\uFF0C\u907F\u514D\u89E6\u78B0 users-permissions \u5173\u7CFB\u5BFC\u81F4 API sanitize \u95EE\u9898\u3002';
+    displayName: 'Conversation';
+    pluralName: 'conversations';
+    singularName: 'conversation';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    lastMessageAt: Schema.Attribute.DateTime;
+    lastMessagePreview: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::conversation.conversation'
+    > &
+      Schema.Attribute.Private;
+    messages: Schema.Attribute.Relation<'oneToMany', 'api::message.message'>;
+    pairKey: Schema.Attribute.String & Schema.Attribute.Required;
+    participantAId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    participantAName: Schema.Attribute.String;
+    participantBId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    participantBName: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMessageMessage extends Struct.CollectionTypeSchema {
+  collectionName: 'messages';
+  info: {
+    description: 'DM \u5355\u6761\u6D88\u606F\u3002sender/recipient \u4EE5\u6807\u91CF id + \u53CD\u89C4\u8303\u5316\u7528\u6237\u540D\u5B58\u50A8\u3002';
+    displayName: 'Message';
+    pluralName: 'messages';
+    singularName: 'message';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    body: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 4000;
+      }>;
+    conversation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::conversation.conversation'
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::message.message'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    read: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    recipientId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    recipientName: Schema.Attribute.String;
+    senderId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    senderName: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiNotificationNotification
   extends Struct.CollectionTypeSchema {
   collectionName: 'notifications';
@@ -722,9 +838,177 @@ export interface ApiNotificationNotification
         'follow_channel',
         'add_collaborator',
         'comment_on_block',
+        'like_block',
       ]
     > &
       Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiReactionReaction extends Struct.CollectionTypeSchema {
+  collectionName: 'reactions';
+  info: {
+    description: '\u8F7B\u91CF\u4E92\u52A8\uFF1A\u5BF9 Block \u7684\u70B9\u8D5E\uFF08like\uFF09\u4E0E\u6536\u85CF\uFF08save\uFF09\u3002userId/userName \u53CD\u89C4\u8303\u5316\uFF08user \u5173\u7CFB API \u4F1A\u88AB sanitize\uFF09\uFF1BpairKey \u552F\u4E00\u7EA6\u675F\u662F\u5E76\u53D1\u91CD\u590D\u70B9\u8D5E\u7684\u6570\u636E\u5E93\u7EA7\u515C\u5E95\u3002';
+    displayName: 'Reaction';
+    pluralName: 'reactions';
+    singularName: 'reaction';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    block: Schema.Attribute.Relation<'manyToOne', 'api::block.block'>;
+    blockDocumentId: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    kind: Schema.Attribute.Enumeration<['like', 'save']> &
+      Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::reaction.reaction'
+    > &
+      Schema.Attribute.Private;
+    pairKey: Schema.Attribute.String & Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    userId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    userName: Schema.Attribute.String;
+  };
+}
+
+export interface ApiReportReport extends Struct.CollectionTypeSchema {
+  collectionName: 'reports';
+  info: {
+    description: '\u7528\u6237\u4E3E\u62A5\uFF08block / channel / comment / user\uFF09\u3002\u5BA1\u6838\u5458\uFF08isAdmin\uFF09\u5728\u961F\u5217\u4E2D\u590D\u6838\u5E76\u4E0B\u67B6/\u6062\u590D\u3002';
+    displayName: 'Report';
+    pluralName: 'reports';
+    singularName: 'report';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    detail: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    handledAt: Schema.Attribute.DateTime;
+    handledByName: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::report.report'
+    > &
+      Schema.Attribute.Private;
+    note: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2000;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    reason: Schema.Attribute.Enumeration<
+      ['spam', 'abuse', 'harassment', 'misinformation', 'copyright', 'other']
+    > &
+      Schema.Attribute.Required;
+    reporterId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    reporterName: Schema.Attribute.String;
+    status: Schema.Attribute.Enumeration<
+      ['pending', 'reviewing', 'resolved', 'dismissed']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pending'>;
+    targetAuthorName: Schema.Attribute.String;
+    targetId: Schema.Attribute.String & Schema.Attribute.Required;
+    targetType: Schema.Attribute.Enumeration<
+      ['block', 'channel', 'comment', 'user']
+    > &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTagTag extends Struct.CollectionTypeSchema {
+  collectionName: 'tags';
+  info: {
+    description: '\u6241\u5E73\u5206\u7C7B\u6807\u7B7E\uFF0C\u53EF\u6302\u8F7D\u5230 Block \u4E0E Channel\uFF0C\u7528\u4E8E\u8DE8\u9891\u9053\u5F52\u7C7B\u4E0E\u53D1\u73B0\u3002name \u5168\u5C40\u552F\u4E00\uFF0Cslug \u7528\u4E8E URL\u3002';
+    displayName: 'Tag';
+    pluralName: 'tags';
+    singularName: 'tag';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    blockCount: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    blocks: Schema.Attribute.Relation<'manyToMany', 'api::block.block'>;
+    channels: Schema.Attribute.Relation<'manyToMany', 'api::channel.channel'>;
+    color: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 280;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::tag.tag'> &
+      Schema.Attribute.Private;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiUserBlockUserBlock extends Struct.CollectionTypeSchema {
+  collectionName: 'user_blocks';
+  info: {
+    description: '\u62C9\u9ED1\u5173\u7CFB\uFF1Ablocker \u5C4F\u853D\u4E86 blocked\u3002\u6CE8\u610F\u672C\u7AD9\u7684\u300CBlock\u300D\u662F\u5185\u5BB9\u5355\u5143\uFF0C\u8FD9\u91CC\u8BF4\u7684\u662F\u300C\u5C4F\u853D\u7528\u6237\u300D\uFF0C\u4E24\u8005\u65E0\u5173\u3002\u5168\u53CD\u89C4\u8303\u5316\uFF08id + name \u90FD\u5B58\uFF09\uFF0C\u6267\u884C\u4FA7\u67E5\u8BE2\u96F6 join\u3002';
+    displayName: 'UserBlock';
+    pluralName: 'user-blocks';
+    singularName: 'user-block';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    blockedId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    blockedName: Schema.Attribute.String;
+    blockerId: Schema.Attribute.Integer & Schema.Attribute.Required;
+    blockerName: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::user-block.user-block'
+    > &
+      Schema.Attribute.Private;
+    pairKey: Schema.Attribute.String & Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -772,6 +1056,39 @@ export interface ApiWikiPageWikiPage extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiWikiRefWikiRef extends Struct.CollectionTypeSchema {
+  collectionName: 'wiki_refs';
+  info: {
+    description: 'Block \u6B63\u6587\u91CC\u6307\u5411 Wiki \u9875\u7684\u5F15\u7528\uFF08\u53CD\u94FE\u7D22\u5F15\uFF09\u3002\u5168\u53CD\u89C4\u8303\u5316\uFF1AwikiSlug \u4E0E block \u7684\u5C55\u793A\u5B57\u6BB5\u90FD\u5E73\u94FA\u5728\u884C\u4E0A\uFF0CWiki \u9875\u5C3E\u5217\u53CD\u94FE\u65F6\u96F6 join\u3001\u96F6 populate\u3002\u7531 block \u4FDD\u5B58\u65F6\u7684 reconcileWikiRefs \u7EF4\u62A4\u3002';
+    displayName: 'WikiRef';
+    pluralName: 'wiki-refs';
+    singularName: 'wiki-ref';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    blockDocumentId: Schema.Attribute.String & Schema.Attribute.Required;
+    blockExcerpt: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    creatorName: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::wiki-ref.wiki-ref'
+    > &
+      Schema.Attribute.Private;
+    pairKey: Schema.Attribute.String & Schema.Attribute.Unique;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    wikiSlug: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -1234,7 +1551,13 @@ export interface PluginUsersPermissionsUser
     timestamps: true;
   };
   attributes: {
+    avatarUrl: Schema.Attribute.String;
+    bio: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 280;
+      }>;
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    blockedNames: Schema.Attribute.JSON;
     blocks: Schema.Attribute.Relation<'oneToMany', 'api::block.block'>;
     channels: Schema.Attribute.Relation<'oneToMany', 'api::channel.channel'>;
     collaboratingChannels: Schema.Attribute.Relation<
@@ -1246,6 +1569,11 @@ export interface PluginUsersPermissionsUser
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    deactivated: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    displayName: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
     email: Schema.Attribute.Email &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -1279,6 +1607,7 @@ export interface PluginUsersPermissionsUser
       'plugin::users-permissions.user'
     > &
       Schema.Attribute.Private;
+    notificationPrefs: Schema.Attribute.JSON;
     password: Schema.Attribute.Password &
       Schema.Attribute.Private &
       Schema.Attribute.SetMinMaxLength<{
@@ -1318,8 +1647,15 @@ declare module '@strapi/strapi' {
       'api::channel.channel': ApiChannelChannel;
       'api::comment.comment': ApiCommentComment;
       'api::connection.connection': ApiConnectionConnection;
+      'api::conversation.conversation': ApiConversationConversation;
+      'api::message.message': ApiMessageMessage;
       'api::notification.notification': ApiNotificationNotification;
+      'api::reaction.reaction': ApiReactionReaction;
+      'api::report.report': ApiReportReport;
+      'api::tag.tag': ApiTagTag;
+      'api::user-block.user-block': ApiUserBlockUserBlock;
       'api::wiki-page.wiki-page': ApiWikiPageWikiPage;
+      'api::wiki-ref.wiki-ref': ApiWikiRefWikiRef;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

@@ -81,7 +81,7 @@ JWT_SECRET=$(gen)
 TRANSFER_TOKEN_SALT=$(gen)
 ENCRYPTION_KEY=$(gen)
 DATABASE_CLIENT=sqlite
-DATABASE_FILENAME=.tmp/data.db
+DATABASE_FILENAME=.tmp/beauty.db
 CORS_ORIGINS=$CORS_ORIGINS
 EOF
 echo "    .env written (gitignored, contains random secrets)"
