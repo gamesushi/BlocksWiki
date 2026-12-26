@@ -4,6 +4,7 @@
   "private": true,
   "description": "A Strapi application",
   "scripts": {
+    "test:beauty": "tsc && node --test scripts/test-beauty.cjs",
     "seed:beauty": "tsc && node scripts/seed-beauty.cjs",
     "build": "strapi build",
     "console": "strapi console",

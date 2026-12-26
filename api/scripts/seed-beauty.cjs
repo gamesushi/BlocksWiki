@@ -7,8 +7,9 @@ const { writeRevision } = require('../dist/src/api/wiki-page/services/revisions'
 const products = require('./beauty.json');
 
 async function main() {
-  const app = await createStrapi({ distDir: path.resolve('dist') }).load();
+  const app = createStrapi({ distDir: path.resolve('dist') });
   try {
+    await app.load();
     const marker = app.store({ type: 'core', name: 'beauty', key: 'initial-catalog-v1' });
     if (await marker.get()) return console.log('Already initialized. No changes.');
     const blocks = app.documents('api::block.block');

@@ -1,6 +1,8 @@
 # BlocksWiki 项目介绍（供评审）
 日期：2026-12-26　仓库：[gamesushi/BlocksWiki](https://github.com/gamesushi/BlocksWiki)　合并请求：[PR #1](https://github.com/gamesushi/BlocksWiki/pull/1)
 
+> **首发决定（2026-12-26）**　首发聚焦美妆，暂停美食与旅游。新目录独立整理品牌公开资料，首批 12 件单品、3 个 Wiki 专题。详见[美妆目录与资料来源](beauty-catalog.md)。下文保留决策前的评审材料，原始数量和待办不代表目前状态。
+
 ## 一句话
 一个由社区共同维护的生活知识库：**美妆、美食、旅游**三个板块，内容是一小段一小段的 Block，可以被多处引用，改一处全站生效。
 

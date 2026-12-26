@@ -229,7 +229,10 @@ export default {
         .orWhere(q => {
           // 只检查字段，不因个人正文提到旧来源就停站。
           for (const key of ['sourceSite', 'rating', 'reviewCount', 'categoryTagIds', 'reviews']) {
-            q.orWhereJsonPath('product_attrs', '$.' + key, 'is not', null);
+            const dialect = strapi.db.connection.client.dialect;
+            if (dialect === 'postgresql') q.orWhereRaw('jsonb_exists(product_attrs::jsonb, ?)', [key]);
+            else if (dialect === 'mysql') q.orWhereRaw("JSON_CONTAINS_PATH(product_attrs, 'one', ?)", ['$.' + key]);
+            else q.orWhereRaw('json_type(product_attrs, ?) IS NOT NULL', ['$.' + key]);
           }
         })
         .first('id');
