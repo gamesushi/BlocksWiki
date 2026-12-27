@@ -2555,5 +2555,282 @@
     ],
     "productUrl": "https://theordinary.com/en-us/uv-filters-spf-45-serum-100720.html",
     "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Oil La La",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "45 mL",
+    "ingredients": [
+      "亚油酸"
+    ],
+    "productUrl": "https://kravebeauty.com/products/oil-la-la",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Lip Barrier Relief",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "10 mL",
+    "ingredients": [
+      "杏仁壳提取物"
+    ],
+    "productUrl": "https://kravebeauty.com/products/limited-lip-barrier-relief",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "24 Carrot Retinal",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "视黄醛"
+    ],
+    "productUrl": "https://kravebeauty.com/products/24-carrot-retinal",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Beet The Sun SPF 40 PA+++",
+    "categoryPath": [
+      "护肤",
+      "防晒"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "甜菜根提取物"
+    ],
+    "productUrl": "https://kravebeauty.com/products/beet-the-sun-spf-40-sunscreen",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Makeup Re-Wined",
+    "categoryPath": [
+      "清洁",
+      "卸妆油"
+    ],
+    "volume": "100 mL",
+    "ingredients": [
+      "葡萄籽油"
+    ],
+    "productUrl": "https://kravebeauty.com/products/makeup-rewined",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Great Body Relief",
+    "categoryPath": [
+      "身体护理",
+      "身体乳"
+    ],
+    "volume": "200 mL",
+    "ingredients": [
+      "琼崖海棠油",
+      "神经酰胺"
+    ],
+    "productUrl": "https://kravebeauty.com/products/great-body-relief",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Oat So Simple Water Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "80 mL",
+    "ingredients": [
+      "燕麦"
+    ],
+    "productUrl": "https://kravebeauty.com/products/oat-so-simple-water-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Great Barrier Relief",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "45 / 100 mL",
+    "ingredients": [
+      "琼崖海棠油"
+    ],
+    "productUrl": "https://kravebeauty.com/products/great-barrier-relief",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Matcha Hemp Hydrating Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "120 mL",
+    "ingredients": [
+      "抹茶",
+      "大麻籽油"
+    ],
+    "productUrl": "https://kravebeauty.com/products/matcha-hemp-hydrating-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "KraveBeauty",
+    "name": "Kale-Lalu-yAHA",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "200 mL",
+    "ingredients": [
+      "羽衣甘蓝",
+      "AHA"
+    ],
+    "productUrl": "https://kravebeauty.com/products/kale-lalu-yaha",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Milky Moisture Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "175 mL",
+    "ingredients": [
+      "神经酰胺",
+      "胆固醇"
+    ],
+    "productUrl": "https://byoma.com/products/milky-moisture-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Foaming Rice Deep Cleanser",
+    "categoryPath": [
+      "清洁",
+      "洁面"
+    ],
+    "volume": "175 mL",
+    "ingredients": [
+      "大米"
+    ],
+    "productUrl": "https://byoma.com/products/foaming-rice-deep-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Melting Balm Cleanser",
+    "categoryPath": [
+      "清洁",
+      "卸妆膏"
+    ],
+    "volume": "60 g",
+    "ingredients": [
+      "橄榄果油",
+      "沙棘油"
+    ],
+    "productUrl": "https://byoma.com/products/melting-balm-cleanser",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Hydrating Milky Moisturizer",
+    "categoryPath": [
+      "护肤",
+      "乳液"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "泛醇",
+      "腺苷"
+    ],
+    "productUrl": "https://byoma.com/products/hydrating-milky-moisturizer",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Moisturising Rich Cream",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "50 mL",
+    "ingredients": [
+      "神经酰胺",
+      "补骨脂酚"
+    ],
+    "productUrl": "https://byoma.com/products/moisturizing-rich-cream",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Clarifying Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "蓝艾菊"
+    ],
+    "productUrl": "https://byoma.com/products/clarifying-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Brightening Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "神经酰胺",
+      "烟酰胺",
+      "透明质酸"
+    ],
+    "productUrl": "https://byoma.com/products/brightening-serum",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Liptide Lip Oil",
+    "categoryPath": [
+      "唇部",
+      "唇油"
+    ],
+    "volume": "5 mL",
+    "ingredients": [
+      "多肽",
+      "牛油果油"
+    ],
+    "productUrl": "https://byoma.com/products/liptide-lip-oil",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "BYOMA",
+    "name": "Liptide Lip Mask",
+    "categoryPath": [
+      "唇部",
+      "唇膜"
+    ],
+    "volume": "5 mL",
+    "ingredients": [
+      "多肽",
+      "巴巴苏油"
+    ],
+    "productUrl": "https://byoma.com/products/liptide-lip-mask",
+    "checkedOn": "2026-12-27"
   }
 ]

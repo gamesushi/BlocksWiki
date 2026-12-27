@@ -4,6 +4,7 @@ const v1Size = 12;
 const v2Size = 100;
 const v3Size = 133;
 const v4Size = 152;
+const v5Size = 171;
 const hosts = {
   'Beauty of Joseon': 'beautyofjoseon.com',
   'The Ordinary': 'theordinary.com',
@@ -12,6 +13,8 @@ const hosts = {
   Naturium: 'naturium.com',
   'Tower 28 Beauty': 'www.tower28beauty.com',
   Glossier: 'www.glossier.com',
+  KraveBeauty: 'kravebeauty.com',
+  BYOMA: 'byoma.com',
 };
 
 const group = (...parents) => p => parents.includes(p.categoryPath[0]);
@@ -71,4 +74,4 @@ function validateCatalogue(list) {
   }
 }
 
-module.exports = { products, v1Size, v2Size, v3Size, v4Size, topics, validateCatalogue };
+module.exports = { products, v1Size, v2Size, v3Size, v4Size, v5Size, topics, validateCatalogue };
