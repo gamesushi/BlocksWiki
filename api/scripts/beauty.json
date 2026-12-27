@@ -2270,5 +2270,290 @@
     ],
     "productUrl": "https://naturium.com/products/dew-glow-moisturizer-mineral-spf-50",
     "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "100% L-Ascorbic Acid Powder",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "20 g",
+    "ingredients": [
+      "抗坏血酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/100-l-ascorbic-acid-powder-vitamin-c-100390.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "AHA 30% + BHA 2% Peeling Solution",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "乙醇酸",
+      "乳酸",
+      "水杨酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/aha-30-bha-2-peeling-solution-exfoliator-100400.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Argireline Solution 10%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "乙酰基六肽-8"
+    ],
+    "productUrl": "https://theordinary.com/en-us/argireline-solution-10-serum-100403.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Azelaic Acid Suspension 10%",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 100 mL",
+    "ingredients": [
+      "壬二酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/azelaic-acid-suspension-10-exfoliator-100407.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Lactic Acid 10% + HA",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "乳酸",
+      "交联透明质酸钠"
+    ],
+    "productUrl": "https://theordinary.com/en-us/lactic-acid-10-ha-exfoliator-100426.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Lactic Acid 5% + HA",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "乳酸",
+      "交联透明质酸钠"
+    ],
+    "productUrl": "https://theordinary.com/en-us/lactic-acid-5-ha-exfoliator-100427.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Mandelic Acid 10% + HA",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "杏仁酸",
+      "交联透明质酸钠"
+    ],
+    "productUrl": "https://theordinary.com/en-us/mandelic-acid-10-ha-exfoliator-100429.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Matrixyl 10% + HA",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "棕榈酰三肽-1",
+      "棕榈酰四肽-7"
+    ],
+    "productUrl": "https://theordinary.com/en-us/matrixyl-10-ha-serum-100431.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Multi-Peptide + HA Serum",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 / 60 mL",
+    "ingredients": [
+      "乙酰基六肽-8",
+      "棕榈酰三肽-1"
+    ],
+    "productUrl": "https://theordinary.com/en-us/multi-peptide-ha-serum-100613.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Natural Moisturizing Factors + Beta Glucan",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "30 / 100 mL",
+    "ingredients": [
+      "氨基酸",
+      "神经酰胺",
+      "β-葡聚糖"
+    ],
+    "productUrl": "https://theordinary.com/en-us/natural-moisturizing-factors-beta-glucan-moisturizer-100612.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Natural Moisturizing Factors + PhytoCeramides",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "30 / 100 mL",
+    "ingredients": [
+      "鞘糖脂",
+      "尿素",
+      "透明质酸钠"
+    ],
+    "productUrl": "https://theordinary.com/en-us/natural-moisturizing-factors-phytoceramides-moisturizer-100610.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "PHA 5% Exfoliating Lip Serum",
+    "categoryPath": [
+      "唇部",
+      "润唇精华"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "葡糖酸内酯",
+      "依克多因"
+    ],
+    "productUrl": "https://theordinary.com/en-us/pha-5-exfoliating-lip-serum-100721.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Retinol 1% in Squalane",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "视黄醇",
+      "角鲨烷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/retinol-1-in-squalane-serum-100441.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Rice Lipids + Ectoin Microemulsion",
+    "categoryPath": [
+      "保湿",
+      "面霜"
+    ],
+    "volume": "60 / 120 mL",
+    "ingredients": [
+      "大米脂质",
+      "依克多因"
+    ],
+    "productUrl": "https://theordinary.com/en-us/rice-lipids-ectoin-microemulsion-moisturizer-100739.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Saccharomyces Ferment 30% Milky Toner",
+    "categoryPath": [
+      "护肤",
+      "化妆水"
+    ],
+    "volume": "100 / 240 mL",
+    "ingredients": [
+      "酵母发酵产物",
+      "角鲨烷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/saccharomyces-ferment-30-milky-toner-100647.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Salicylic Acid 2% Anhydrous Solution",
+    "categoryPath": [
+      "面膜与去角质",
+      "去角质液"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "水杨酸",
+      "角鲨烷"
+    ],
+    "productUrl": "https://theordinary.com/en-us/salicylic-acid-2-anhydrous-solution-exfoliator-100442.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Salicylic Acid 2% Solution",
+    "categoryPath": [
+      "护肤",
+      "精华"
+    ],
+    "volume": "30 mL",
+    "ingredients": [
+      "水杨酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/salicylic-acid-2-solution-acne-control-100098.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "Squalane + Amino Acids Lip Balm",
+    "categoryPath": [
+      "唇部",
+      "润唇膏"
+    ],
+    "volume": "15 mL",
+    "ingredients": [
+      "角鲨烷",
+      "氨基酸"
+    ],
+    "productUrl": "https://theordinary.com/en-us/squalane-amino-acids-lip-balm-100657.html",
+    "checkedOn": "2026-12-27"
+  },
+  {
+    "brand": "The Ordinary",
+    "name": "UV Filters SPF 45 Serum",
+    "categoryPath": [
+      "护肤",
+      "防晒"
+    ],
+    "volume": "60 mL",
+    "ingredients": [
+      "胡莫柳酯",
+      "阿伏苯宗",
+      "神经酰胺"
+    ],
+    "productUrl": "https://theordinary.com/en-us/uv-filters-spf-45-serum-100720.html",
+    "checkedOn": "2026-12-27"
   }
 ]

@@ -3,6 +3,7 @@ const products = require('./beauty.json');
 const v1Size = 12;
 const v2Size = 100;
 const v3Size = 133;
+const v4Size = 152;
 const hosts = {
   'Beauty of Joseon': 'beautyofjoseon.com',
   'The Ordinary': 'theordinary.com',
@@ -70,4 +71,4 @@ function validateCatalogue(list) {
   }
 }
 
-module.exports = { products, v1Size, v2Size, v3Size, topics, validateCatalogue };
+module.exports = { products, v1Size, v2Size, v3Size, v4Size, topics, validateCatalogue };

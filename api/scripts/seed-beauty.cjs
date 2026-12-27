@@ -4,7 +4,7 @@ const { createStrapi } = require('@strapi/strapi');
 const { catalogSummary, getTemplate, sanitizeAttrs } = require('../dist/src/utils/templates');
 const { ensureBaseline } = require('../dist/src/utils/block-perms');
 const { writeRevision } = require('../dist/src/api/wiki-page/services/revisions');
-const { products, topics, v1Size, v2Size, v3Size, validateCatalogue } = require('./beauty-catalog.cjs');
+const { products, topics, v1Size, v2Size, v3Size, v4Size, validateCatalogue } = require('./beauty-catalog.cjs');
 
 const originalTopics = new Set(['cleansing', 'niacinamide', 'moisturizers']);
 const originalUrls = new Set(products.slice(0, v1Size).map(p => p.productUrl));
@@ -13,14 +13,14 @@ const paragraph = text => ({ blocks: [{ type: 'paragraph', data: { text } }] });
 async function seed(app) {
   validateCatalogue(products);
   const store = key => app.store({ type: 'core', name: 'beauty', key });
-  const marker = store('catalog-v4');
+  const marker = store('catalog-v5');
   const blocks = app.documents('api::block.block');
   const pages = app.documents('api::wiki-page.wiki-page');
   await app.db.transaction(async () => {
     if (await marker.get()) return console.log('Already initialized. No changes.');
-    // Releases 2 and 3 left their own markers. Upgrade from either by appending only.
+    // Releases 2 to 4 left their own markers. Upgrade from either by appending only.
     let base = null;
-    for (const [key, size] of [['catalog-v3', v3Size], ['catalog-v2', v2Size]]) {
+    for (const [key, size] of [['catalog-v4', v4Size], ['catalog-v3', v3Size], ['catalog-v2', v2Size]]) {
       const found = await store(key).get();
       if (!found) continue;
       if (found.count !== size) throw new Error('Unexpected catalogue state. No changes committed.');
@@ -57,12 +57,12 @@ async function seed(app) {
           const items = [...prior.items, ...added];
           const version = prior.version + 1;
           await pages.update({ documentId: prior.documentId, data: { intro, items, version } });
-          await writeRevision(app, { pageDocumentId: prior.documentId, version, action: 'update', title, intro, items, summary: '美妆目录第四版' });
+          await writeRevision(app, { pageDocumentId: prior.documentId, version, action: 'update', title, intro, items, summary: '美妆目录第五版' });
         } else {
           // A new topic may also list visible catalogue entries that already exist.
           const items = [...old.filter(b => b.stance === 'objective' && !b.hidden && includes(b.productAttrs)).map(ref), ...added];
           const page = await pages.create({ data: { slug, title, intro, items, published: true, version: 1 } });
-          await writeRevision(app, { pageDocumentId: page.documentId, version: 1, action: 'create', title, intro, items, summary: '美妆目录第四版' });
+          await writeRevision(app, { pageDocumentId: page.documentId, version: 1, action: 'create', title, intro, items, summary: '美妆目录第五版' });
         }
       }
       await marker.set({ value: { count: products.length, topics: topics.length } });
