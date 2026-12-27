@@ -2,7 +2,7 @@
 
 BlocksWiki is a community-maintained beauty guide. Browse products by brand or category, check the source of a product fact, and share personal experiences separately. A single product can be referenced by several Wiki pages.
 
-The current release uses a separate SQLite database and a [source-linked starter catalogue](docs/beauty-catalog.md). Food and travel are paused.
+The [Japan and Korea edition](docs/beauty-jpkr.md) features 100 products and 10 themed guides. Each entry links to an official product page. It uses a separate SQLite database and leaves the [multi-region catalogue](docs/beauty-catalog.md) intact. Food and travel are paused.
 
 ## Features
 

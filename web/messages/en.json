@@ -697,6 +697,8 @@
       "notes": "Notes from people",
       "emptyFeatured": "No products yet.",
       "emptyNotes": "No beauty notes yet. Write the first one.",
+      "jpkrHeadline": "Japanese & Korean beauty",
+      "jpkrSubtitle": "Explore {count, number} editor picks with sizes, selected ingredients and links to official product pages.",
       "headline": "Beauty product guide"
     }
   }

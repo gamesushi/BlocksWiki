@@ -697,6 +697,8 @@
       "notes": "Opiniones de la comunidad",
       "emptyFeatured": "Aún no hay productos.",
       "emptyNotes": "Aún no hay opiniones de belleza. Escribe la primera.",
+      "jpkrHeadline": "Belleza japonesa y coreana",
+      "jpkrSubtitle": "Descubre {count, number} productos seleccionados por la redacción con sus tamaños, algunos ingredientes y enlaces oficiales.",
       "headline": "Guía de cosmética"
     }
   }

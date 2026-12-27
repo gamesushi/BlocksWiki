@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const SQLite = require('better-sqlite3');
+const seedTimeout = 180_000; // Includes cold Strapi startup and SQLite migrations.
 const { getTemplate, sanitizeAttrs, catalogSummary } = require('../dist/src/utils/templates');
 const { isSection } = require('../dist/src/utils/sections');
 const { products, topics, validateCatalogue } = require('./beauty-catalog.cjs');
@@ -51,7 +52,7 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
     BLOCKWIKI_ADMINS: '', BROWSER: 'false',
   });
   function seed(expectedError) {
-    const run = spawnSync(process.execPath, ['scripts/seed-beauty.cjs'], { encoding: 'utf8', timeout: 60000 });
+    const run = spawnSync(process.execPath, ['scripts/seed-beauty.cjs'], { encoding: 'utf8', timeout: seedTimeout });
     const logs = run.stdout + run.stderr;
     assert.ifError(run.error);
     if (expectedError) {
@@ -158,6 +159,63 @@ test('offline seed, reuse, edits, idempotence and refusal of legacy data', async
     seed(/Unexpected catalogue state/);
     db.exec(`UPDATE strapi_core_store_settings SET key = 'core_beauty_catalog-v6' WHERE key = 'core_beauty_catalog-v5'`);
     assert.match(seed(), /Already initialized/);
+    assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
+  } finally {
+    db.close();
+  }
+});
+
+test('Japan and Korea edition has an independent store and verifiable topic links', t => {
+  const edition = require('./beauty-jpkr.cjs');
+  const [a, b] = edition.products;
+  edition.validateCatalogue(edition.products);
+  assert.throws(() => edition.validateCatalogue([a, { ...b, productUrl: a.productUrl }]));
+  assert.throws(() => edition.validateCatalogue([{ ...a, region: '日系' }]));
+  const kate = edition.products.find(p => p.brand === 'KATE');
+  assert.throws(() => edition.validateCatalogue([{ ...kate, brand: 'Curél' }]));
+  assert.throws(() => edition.validateCatalogue([{ ...kate, productUrl: kate.productUrl + '?tracking=test' }]));
+
+  fs.mkdirSync('.tmp', { recursive: true });
+  const dir = fs.mkdtempSync('.tmp/test-jpkr-');
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filename = path.join(dir, 'edition.db');
+  const seed = () => spawnSync(process.execPath, ['scripts/seed-beauty.cjs', '--jpkr'], {
+    encoding: 'utf8', timeout: seedTimeout,
+    env: { ...process.env, JPKR_DATABASE_FILENAME: filename, STRAPI_TELEMETRY_DISABLED: 'true',
+      BLOCKWIKI_ADMINS: '', BROWSER: 'false' },
+  });
+  const result = seed();
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(seed().stdout, /Already initialized/);
+  const db = new SQLite(filename, { fileMustExist: true });
+  try {
+    const rows = db.prepare('SELECT document_id, facet_region, product_attrs FROM blocks').all();
+    assert.equal(rows.length, 100);
+    assert.equal(rows.filter(b => b.facet_region === '日系').length, 39);
+    assert.equal(rows.filter(b => b.facet_region === '韩系').length, 61);
+    const expected = new Map(edition.products.map(p => [p.productUrl, p]));
+    assert.equal(expected.size, 100);
+    const byId = new Map();
+    for (const row of rows) {
+      const attrs = JSON.parse(row.product_attrs);
+      const source = expected.get(attrs.productUrl);
+      assert(source);
+      for (const [key, value] of Object.entries(source)) assert.deepEqual(attrs[key], value);
+      byId.set(row.document_id, attrs.productUrl);
+    }
+    const pages = db.prepare('SELECT slug, items FROM wiki_pages WHERE published = 1').all();
+    assert.equal(pages.length, 10);
+    for (const topic of edition.topics) {
+      const page = pages.find(p => p.slug === topic.slug);
+      const urls = JSON.parse(page.items).map(item => byId.get(item.blockId));
+      assert(urls.length > 0);
+      assert.deepEqual(urls, edition.products.filter(topic.includes).map(p => p.productUrl));
+    }
+    db.exec("DELETE FROM strapi_core_store_settings WHERE key = 'core_beauty_jpkr-v1'");
+    const collision = seed();
+    assert.notEqual(collision.status, 0);
+    assert.match(collision.stderr, /Expected an empty database/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks').get().n, 100);
     assert.equal(db.pragma('integrity_check', { simple: true }), 'ok');
   } finally {
     db.close();

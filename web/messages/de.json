@@ -697,6 +697,8 @@
       "notes": "Notizen der Community",
       "emptyFeatured": "Noch keine Produkte.",
       "emptyNotes": "Noch keine Beauty-Notizen. Schreib die erste.",
+      "jpkrHeadline": "Kosmetik aus Japan und Korea",
+      "jpkrSubtitle": "Unsere Redaktion hat {count, number} Produkte mit Größen, ausgewählten Inhaltsstoffen und Links zu den Herstellerseiten zusammengestellt.",
       "headline": "Kosmetiklexikon"
     }
   }

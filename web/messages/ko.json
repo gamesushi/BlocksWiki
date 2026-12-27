@@ -697,6 +697,8 @@
       "notes": "모두의 후기",
       "emptyFeatured": "아직 제품이 없습니다.",
       "emptyNotes": "아직 뷰티 후기가 없습니다. 첫 후기를 써 보세요.",
+      "jpkrHeadline": "일본과 한국의 뷰티 제품",
+      "jpkrSubtitle": "편집팀이 고른 제품 {count, number}개의 용량과 주요 성분을 확인하고 브랜드 공식 페이지를 방문해 보세요.",
       "headline": "뷰티 제품 도감"
     }
   }

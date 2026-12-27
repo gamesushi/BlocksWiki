@@ -697,6 +697,8 @@
       "notes": "みんなの感想",
       "emptyFeatured": "まだ商品がありません。",
       "emptyNotes": "コスメの感想はまだありません。最初の一件を書きましょう。",
+      "jpkrHeadline": "日本と韓国のコスメ図鑑",
+      "jpkrSubtitle": "編集部が選んだ{count, number}点の容量や主な成分を掲載。各商品の公式ページも確認できます。",
       "headline": "コスメ図鑑"
     }
   }

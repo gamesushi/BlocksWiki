@@ -697,6 +697,8 @@
       "notes": "Note della community",
       "emptyFeatured": "Ancora nessun prodotto.",
       "emptyNotes": "Ancora nessuna nota beauty. Scrivi la prima.",
+      "jpkrHeadline": "Cosmetici giapponesi e coreani",
+      "jpkrSubtitle": "Scopri i {count, number} prodotti scelti dalla redazione con formati, alcuni ingredienti e link alle pagine ufficiali.",
       "headline": "Guida ai cosmetici"
     }
   }

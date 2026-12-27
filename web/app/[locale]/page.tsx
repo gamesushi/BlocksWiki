@@ -39,6 +39,10 @@ export default async function HomePage({
   ]);
   const t = await getTranslations('Section.beauty');
   const ts = await getTranslations('Section');
+  const regionLabel = await getTranslations('Template.beauty.options.region');
+  const regions = facets?.regions ?? [];
+  const jpkr = regions.length === 2 && regions.every(r => ['日系', '韩系'].includes(r.name))
+    && regions.reduce((sum, r) => sum + r.count, 0) === products.total;
   const topics = wiki.filter(page => page.published).slice(0, 10);
   const tw = await getTranslations('Wiki');
   const tc = await getTranslations('Channel');
@@ -51,8 +55,18 @@ export default async function HomePage({
     <main className="mx-auto max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8">
       <section className="bw-hero bw-plate-0 mb-6 grid items-center gap-6 rounded-2xl p-6 sm:p-10 lg:grid-cols-2">
         <div>
-          <h1 className="bw-heading text-3xl leading-tight sm:text-[40px]">{t('headline')}</h1>
-          <p className="bw-on-plate-muted mt-3 max-w-md">{t('subtitle', { count: products.total })}</p>
+          <h1 className="bw-heading text-3xl leading-tight sm:text-[40px]">{t(jpkr ? 'jpkrHeadline' : 'headline')}</h1>
+          <p className="bw-on-plate-muted mt-3 max-w-md">{t(jpkr ? 'jpkrSubtitle' : 'subtitle', { count: products.total })}</p>
+          {jpkr && (
+            <div className="mt-4 flex flex-wrap gap-3">
+              {regions.map(({ name, count }) => (
+                <Link key={name} href={`/browse/beauty?region=${encodeURIComponent(name)}`}
+                  className="bw-badge hover:underline">
+                  {regionLabel(name)} · {count} →
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
         <div>
           <div className="text-base-content"><SearchBar /></div>

@@ -697,6 +697,8 @@
       "notes": "大家的心得",
       "emptyFeatured": "還沒有單品。",
       "emptyNotes": "還沒有人分享美妝心得，來寫第一篇吧。",
+      "jpkrHeadline": "日韓美妝單品百科",
+      "jpkrSubtitle": "編輯精選 {count, number} 件單品，可用中日英品名查詢規格、成分和品牌官網。",
       "headline": "美妝單品百科"
     }
   }

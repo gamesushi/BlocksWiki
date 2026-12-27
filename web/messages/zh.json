@@ -697,6 +697,8 @@
       "notes": "大家的心得",
       "emptyFeatured": "还没有单品。",
       "emptyNotes": "还没有人分享美妆心得，来写第一篇吧。",
+      "jpkrHeadline": "日韩美妆单品百科",
+      "jpkrSubtitle": "编辑精选 {count, number} 件单品，按中日英品名查找规格、成分和品牌官网。",
       "headline": "美妆单品百科"
     }
   }

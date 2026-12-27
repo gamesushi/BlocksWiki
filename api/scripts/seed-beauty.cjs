@@ -1,26 +1,37 @@
 // Explicit, offline, transactional. Run with Strapi stopped.
 const path = require('node:path');
+const jpkr = process.argv.includes('--jpkr');
+if (jpkr) {
+  // Keep the curated snapshot separate even when .env points at an existing catalogue.
+  process.env.DATABASE_CLIENT = 'sqlite';
+  process.env.DATABASE_FILENAME = process.env.JPKR_DATABASE_FILENAME || '.tmp/beauty-jpkr.db';
+}
 const { createStrapi } = require('@strapi/strapi');
 const { catalogSummary, getTemplate, sanitizeAttrs } = require('../dist/src/utils/templates');
 const { ensureBaseline } = require('../dist/src/utils/block-perms');
 const { writeRevision } = require('../dist/src/api/wiki-page/services/revisions');
-const { products, topics, v1Size, v2Size, v3Size, v4Size, v5Size, validateCatalogue } = require('./beauty-catalog.cjs');
+const legacy = require('./beauty-catalog.cjs');
+const { v1Size, v2Size, v3Size, v4Size, v5Size } = legacy;
+const { products, topics, validateCatalogue } = jpkr ? require('./beauty-jpkr.cjs') : legacy;
 
 const originalTopics = new Set(['cleansing', 'niacinamide', 'moisturizers']);
-const originalUrls = new Set(products.slice(0, v1Size).map(p => p.productUrl));
+const originalUrls = new Set(legacy.products.slice(0, v1Size).map(p => p.productUrl));
 const paragraph = text => ({ blocks: [{ type: 'paragraph', data: { text } }] });
 
 async function seed(app) {
   validateCatalogue(products);
   const store = key => app.store({ type: 'core', name: 'beauty', key });
-  const marker = store('catalog-v6');
+  const marker = store(jpkr ? 'jpkr-v1' : 'catalog-v6');
   const blocks = app.documents('api::block.block');
   const pages = app.documents('api::wiki-page.wiki-page');
   await app.db.transaction(async () => {
     if (await marker.get()) return console.log('Already initialized. No changes.');
-    // Releases 2 to 5 left their own markers. Upgrade from either by appending only.
+    if (jpkr && ((await blocks.count()) || (await pages.count()) || (await store('catalog-v6').get()))) {
+      throw new Error('Expected an empty database for the Japan and Korea edition.');
+    }
+    // Earlier multi-region editions only. Never apply their offsets to the curated list.
     let base = null;
-    for (const [key, size] of [['catalog-v5', v5Size], ['catalog-v4', v4Size], ['catalog-v3', v3Size], ['catalog-v2', v2Size]]) {
+    for (const [key, size] of jpkr ? [] : [['catalog-v5', v5Size], ['catalog-v4', v4Size], ['catalog-v3', v3Size], ['catalog-v2', v2Size]]) {
       const found = await store(key).get();
       if (!found) continue;
       if (found.count !== size) throw new Error('Unexpected catalogue state. No changes committed.');
@@ -69,7 +80,7 @@ async function seed(app) {
       console.log('Beauty catalogue updated:', fresh.length, 'new products,', topics.length, 'topics.');
       return;
     }
-    const previous = await store('initial-catalog-v1').get();
+    const previous = !jpkr && await store('initial-catalog-v1').get();
     if (previous ? previous.count !== v1Size : (await blocks.count()) || (await pages.count())) {
       throw new Error('Expected an empty database or the original 12-product catalogue.');
     }
@@ -117,7 +128,7 @@ async function seed(app) {
         : await pages.create({ data: { slug, title, intro, items, published: true, version } });
       await writeRevision(app, {
         pageDocumentId: page.documentId, version, action: prior ? 'update' : 'create',
-        title, intro, items, summary: '美妆目录第二版',
+        title, intro, items, summary: jpkr ? '日韩美妆精选第一版' : '美妆目录第二版',
       });
     }
     await marker.set({ value: { count: products.length, topics: topics.length } });
