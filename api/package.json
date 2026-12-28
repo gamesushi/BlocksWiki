@@ -6,6 +6,7 @@
   "scripts": {
     "test:beauty": "tsc && node --test scripts/test-beauty.cjs scripts/test-jpkr-trends.cjs",
     "seed:jpkr": "tsc && node scripts/seed-beauty.cjs --jpkr",
+    "enrich:jpkr": "tsc && node scripts/enrich-jpkr.cjs",
     "start:jpkr": "DATABASE_CLIENT=sqlite DATABASE_FILENAME=.tmp/beauty-jpkr.db HOST=127.0.0.1 PORT=1339 strapi start",
     "seed:beauty": "tsc && node scripts/seed-beauty.cjs",
     "build": "strapi build",

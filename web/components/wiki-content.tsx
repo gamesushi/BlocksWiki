@@ -173,9 +173,26 @@ export async function WikiContent({
             );
           }
           return (
-            <figure key={si} className="bw-card group p-5">
+            <figure key={si} className="bw-card group p-5 [overflow-wrap:anywhere]">
               {item.note && <figcaption className="mb-3 bw-sep">{item.note}</figcaption>}
-              {item.content?.blocks?.length ? (
+              {item.product && item.block.coverImageUrl ? (
+                <div className="flex items-start gap-4">
+                  <Link href={`/block/${item.block.documentId}`} className="shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Brand-hosted product image */}
+                    <img src={item.block.coverImageUrl} alt={item.block.excerpt} loading="lazy" referrerPolicy="no-referrer"
+                      className="size-20 rounded-lg bg-white object-contain sm:size-28" />
+                  </Link>
+                  <div className="min-w-0 space-y-2 text-sm">
+                    <Link href={`/block/${item.block.documentId}`} className="bw-title text-base hover:underline">
+                      {item.block.excerpt}
+                    </Link>
+                    {item.product.volume && <p className="bw-muted">{item.product.volume}</p>}
+                    {item.content && <RenderBlocks content={{
+                      blocks: item.content.blocks.filter(b => b.type === 'paragraph').slice(0, 1),
+                    }} />}
+                  </div>
+                </div>
+              ) : item.content?.blocks?.length ? (
                 <div className="text-[15px]">
                   <RenderBlocks content={item.content} />
                 </div>

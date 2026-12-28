@@ -152,6 +152,15 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   const canDelete = block.viewerCan ? block.viewerCan.delete : canEdit;
   // 评论区头像：评论量小，等评论取回后再补一次批量查询，不拖慢上面的并发
   const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
+  const productImage = block.productAttrs && (!block.templateKey || block.templateKey === 'beauty')
+    ? block.coverImageUrl || extractProductImage(block.content)
+    : null;
+  // The first image also lives in revision history. Only omit an uncaptioned duplicate of the card photo.
+  const first = block.content?.blocks?.[0];
+  const body = productImage && first?.type === 'image' && !first.data.caption &&
+    (first.data.file?.url ?? first.data.url) === productImage
+    ? { ...block.content, blocks: block.content.blocks.slice(1) }
+    : block.content;
 
   return (
     <main data-section={block.section ?? undefined} className="px-6 py-10">
@@ -219,10 +228,10 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {block.productAttrs && (!block.templateKey || block.templateKey === 'beauty') && (
             <ProductCard
               attrs={block.productAttrs}
-              imageUrl={extractProductImage(block.content)}
+              imageUrl={productImage}
             />
           )}
-          {!isCatalogueSummary(block) && <RenderBlocks content={block.content} embeds={embeds} />}
+          {!isCatalogueSummary(block) && <RenderBlocks content={body} embeds={embeds} />}
         </article>
 
         {/* ── 右：信息侧栏 ── */}

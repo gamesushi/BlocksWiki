@@ -191,3 +191,19 @@ npm run start:jpkr
 | 多肽胶原水凝眼膜 | [The Peptide Collagen Hydrogel Eye Patch](https://www.cosrx.com/products/the-peptide-collagen-hydrogel-eye-patch) | 60 片 / 85 g | 2026-12-26 |
 | 维生素C23精华 | [The Vitamin C 23 Serum](https://www.cosrx.com/products/the-vitamin-c-23-serum) | 20 mL | 2026-12-27 |
 | 维生素E防晒乳 | [Vitamin E Vitalizing Sunscreen SPF 50+](https://www.cosrx.com/products/vitamin-e-vitalizing-sunscreen-spf-50) | 50 mL | 2026-12-27 |
+
+## 在本地恢复审核过的图文资料
+
+基础目录只含名称、分类、规格、部分成分和来源。需要完整图文时，先把本地保存的资料包放在 `api/.local/jpkr-details.json`。该目录不随 Git 分发，备份时应和 SQLite 文件一并保存。资料包仅引用品牌商品图片，未获授权的图片与本地资料不随公开部署发布。
+
+停止日韩版 API，在 api 目录运行以下命令。初次建库需先执行 `npm run seed:jpkr`。已有目录请先备份，备份文件名按实际批次选用。
+
+```sh
+sqlite3 .tmp/beauty-jpkr.db ".backup '.tmp/beauty-jpkr-backup-$(date +%Y%m%d%H%M%S).db'"
+npm run enrich:jpkr
+npm run start:jpkr
+```
+
+脚本按官网 URL 精确匹配，不修改已有单品地址。若缺少记录、有重复或人工编辑，整批中止。首次写入会保留第一版并生成第二版快照，重复运行直接跳过。图片地址保存在首个图片块，单品页在资料卡上显示一次。旧库内的对比链接按目标单品的官网 URL 重建，未收录的对比对象只保留文字。
+
+资料包为以官网 URL 为键的 JSON 对象。每项含 `image`、`price`、`currency`、`checkedOn`、`description`、`usage`、`composition`，并用 `priceSize` 或 `sourceNote` 说明规格和价格来源。花王日本商城使用日元含税价，资生堂美国站使用所选规格美元价，韩系参考价按原图文资料的美元选项恢复。标价会随时间和促销变化。成分表沿用官网语言，具体以销售版本和包装标注为准。

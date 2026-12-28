@@ -211,6 +211,40 @@ test('Japan and Korea edition has an independent store and verifiable topic link
       assert(urls.length > 0);
       assert.deepEqual(urls, edition.products.filter(topic.includes).map(p => p.productUrl));
     }
+    // No private data or network required. Use fictional details with unique URLs on each expected host.
+    const detailsFile = path.join(dir, 'sample.json');
+    const details = Object.fromEntries(edition.products.map((p, i) => [p.productUrl, {
+      price: i + 1, currency: p.productUrl.includes('kao-kirei.com/') ? 'JPY' : 'USD',
+      image: new URL('/fixture/' + i + '.jpg', p.productUrl).href, checkedOn: p.checkedOn,
+      description: 'Description ' + i, usage: 'Usage ' + i, composition: 'Ingredients ' + i, priceSize: p.volume,
+    }]));
+    fs.writeFileSync(detailsFile, JSON.stringify(details));
+    const enrich = () => spawnSync(process.execPath, ['scripts/enrich-jpkr.cjs'], {
+      encoding: 'utf8', timeout: seedTimeout,
+      env: { ...process.env, JPKR_DATABASE_FILENAME: filename, JPKR_DETAILS_FILE: detailsFile,
+        STRAPI_TELEMETRY_DISABLED: 'true', BLOCKWIKI_ADMINS: '', BROWSER: 'false' },
+    });
+    const last = rows.at(-1);
+    const update = db.prepare('UPDATE blocks SET product_attrs = ? WHERE document_id = ?');
+    update.run(JSON.stringify({ ...JSON.parse(last.product_attrs), tags: ['edited'] }), last.document_id);
+    assert.match(enrich().stderr, /Edited product attributes/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM blocks WHERE revision != 1').get().n, 0);
+    update.run(last.product_attrs, last.document_id);
+    const applied = enrich();
+    assert.equal(applied.status, 0, applied.stdout + applied.stderr);
+    assert.match(enrich().stdout, /Already applied/);
+    for (const row of db.prepare('SELECT document_id, cover_image_url, revision, product_attrs, content FROM blocks').all()) {
+      const source = byId.get(row.document_id);
+      const profile = details[source];
+      assert.equal(row.revision, 2);
+      assert.equal(row.cover_image_url, profile.image);
+      assert.equal(JSON.parse(row.product_attrs).price, profile.price);
+      const blocks = JSON.parse(row.content).blocks;
+      assert.equal(blocks[0].data.file.url, profile.image);
+      for (const field of ['description', 'usage', 'composition']) assert(blocks.some(b => b.data.text === profile[field]));
+    }
+    assert.equal(db.prepare('SELECT count(*) AS n FROM block_revisions').get().n, 200);
+    assert.deepEqual(db.prepare('SELECT slug, items FROM wiki_pages WHERE published = 1').all(), pages);
     db.exec("DELETE FROM strapi_core_store_settings WHERE key = 'core_beauty_jpkr-v1'");
     const collision = seed();
     assert.notEqual(collision.status, 0);
