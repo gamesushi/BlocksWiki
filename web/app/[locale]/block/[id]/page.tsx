@@ -161,6 +161,15 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     (first.data.file?.url ?? first.data.url) === productImage
     ? { ...block.content, blocks: block.content.blocks.slice(1) }
     : block.content;
+  const productDiscussion = block.templateKey === 'beauty' && !!block.productAttrs;
+  const discussion = (
+    <CommentSection
+      blockId={block.documentId}
+      initialComments={comments}
+      me={me?.username ?? null}
+      avatars={commentAvatars}
+    />
+  );
 
   return (
     <main data-section={block.section ?? undefined} className="px-6 py-10">
@@ -232,6 +241,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
             />
           )}
           {!isCatalogueSummary(block) && <RenderBlocks content={body} embeds={embeds} />}
+          {productDiscussion && <div className="mt-10">{discussion}</div>}
         </article>
 
         {/* ── 右：信息侧栏 ── */}
@@ -374,12 +384,7 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
           {usages && usages.total > 0 && <BlockUsages usages={usages} />}
 
           {/* 评论 */}
-          <CommentSection
-            blockId={block.documentId}
-            initialComments={comments}
-            me={me?.username ?? null}
-            avatars={commentAvatars}
-          />
+          {!productDiscussion && discussion}
         </aside>
       </div>
     </main>

@@ -14,6 +14,25 @@ import { nameFromCards, type NameCard } from '@/lib/display-name';
 import type { Comment } from '@/lib/types';
 import { TimeAgo } from '@/components/time-ago';
 
+// A source on its own line can be followed without copying a long URL.
+// Keep all other text literal. Never accept markup or a user-specified link label.
+function CommentBody({ body }: { body: string }) {
+  return body.split(/\r?\n/).map((line, i) => {
+    if (/^https:\/\/[^\s]+$/i.test(line) && URL.canParse(line)) {
+      const url = new URL(line);
+      if (!url.username && !url.password && url.protocol === 'https:') {
+        return (
+          <a key={i} href={url.href} target="_blank" rel="ugc nofollow noopener noreferrer"
+            className="block w-fit text-sm text-primary underline underline-offset-2" title={url.href}>
+            {url.host} ↗
+          </a>
+        );
+      }
+    }
+    return <span key={i} className="block min-h-[0.75em] whitespace-pre-wrap">{line}</span>;
+  });
+}
+
 export function CommentSection({
   blockId,
   initialComments,
@@ -61,7 +80,7 @@ export function CommentSection({
   };
 
   return (
-    <section>
+    <section id="comments" className="scroll-mt-24">
       <h2 className="bw-sep">
         {t('heading')} · {comments.length}
       </h2>
@@ -69,16 +88,18 @@ export function CommentSection({
       {comments.length > 0 && (
         <ul className="mb-4 space-y-3">
           {comments.map((c) => (
-            <li key={c.documentId} className="group flex items-start justify-between gap-2 rounded-lg border border-base-300/60 bg-base-100 px-3 py-2">
+            <li key={c.documentId} id={`comment-${c.documentId}`} className="group flex scroll-mt-24 items-start justify-between gap-2 rounded-lg border border-base-300/60 bg-base-100 px-3 py-3">
               <Avatar username={c.authorName} avatarUrl={avatars[c.authorName]?.avatarUrl} size={20} className="mt-0.5" />
               <div className="min-w-0 flex-1">
-                <p className="text-sm leading-relaxed text-base-content/80">
+                <p className="mb-1 flex flex-wrap items-baseline gap-x-2 text-sm">
                   <Link href={`/user/${c.authorName}`} className="font-medium text-base-content hover:text-primary">
                     {nameFromCards(c.authorName, avatars)}
-                  </Link>{' '}
-                  {c.body}
+                  </Link>
+                  <a href={`#comment-${c.documentId}`} className="text-xs bw-muted hover:underline"><TimeAgo date={c.createdAt} /></a>
                 </p>
-                <p className="mt-0.5 text-[11px] bw-muted"><TimeAgo date={c.createdAt} /></p>
+                <div className="text-[15px] leading-7 text-base-content/90 [overflow-wrap:anywhere]">
+                  <CommentBody body={c.body} />
+                </div>
               </div>
               <span className="flex shrink-0 items-center gap-1">
                 {me && me !== c.authorName && <ReportButton type="comment" id={c.documentId} />}
