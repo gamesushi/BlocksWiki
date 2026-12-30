@@ -225,6 +225,8 @@
     "likeBlock": "があなたの Block にいいねしました"
   },
   "Comment": {
+    "discussionSample": "コメント例",
+    "simulated": "架空のコメント",
     "heading": "コメント",
     "placeholder": "考えを共有…",
     "posting": "送信中…",

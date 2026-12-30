@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { SiteHeader } from '@/components/site-header';
+import { PreviewSampleCounts } from '@/components/block-card';
+import { localDiscussion } from '@/lib/jpkr-discussion';
 import { routing } from '@/i18n/routing';
 import { getPathname } from '@/i18n/navigation';
 import '@/app/globals.css';
@@ -62,6 +64,7 @@ export default async function LocaleLayout({
   // 既消除 "ENVIRONMENT_FALLBACK" 警告，又因同一时间戳被序列化到客户端
   // 而避免服务端/客户端 hydration 不一致。
   const now = new Date();
+  const preview = await localDiscussion();
 
   return (
     <html
@@ -91,7 +94,7 @@ export default async function LocaleLayout({
         />
         <NextIntlClientProvider now={now}>
           <SiteHeader />
-          {children}
+          {preview ? <PreviewSampleCounts counts={preview.counts}>{children}</PreviewSampleCounts> : children}
         </NextIntlClientProvider>
       </body>
     </html>

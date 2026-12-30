@@ -10,9 +10,10 @@ import { strapiFetch, StrapiError, type StrapiResponse } from '@/lib/strapi';
 import { getTranslations } from 'next-intl/server';
 import { includeAllStances } from '@/lib/blocks-query';
 import type { NameCard } from '@/lib/display-name';
+import { localDiscussion } from '@/lib/jpkr-discussion';
 
 export type PublicProfile = {
-  id: number;
+  id: number | null; // 本地预览角色没有用户记录，不能对它发起账号操作。
   username: string;
   displayName: string | null;
   avatarUrl: string | null;
@@ -33,7 +34,10 @@ export async function getPublicProfile(username: string): Promise<PublicProfile 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
     const rows = await strapiFetch<any[]>(`/users?${qs}`, { revalidate: 0 });
     const row = Array.isArray(rows) ? rows[0] : undefined;
-    if (!row) return null;
+    if (!row) {
+      const card = (await localDiscussion())?.profiles.get(username);
+      return card ? { id: null, username, ...card, followerCount: 0 } : null;
+    }
     return {
       id: row.id,
       username: row.username,

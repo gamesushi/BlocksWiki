@@ -1,6 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
-import type { NextRequest } from 'next/server';
+import { NextResponse, type NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
+import { previewAliases } from './lib/jpkr-preview';
 import {
   JWT_COOKIE,
   REFRESH_COOKIE,
@@ -28,6 +29,16 @@ const cookieBase = { httpOnly: true, sameSite: 'lax' as const, path: '/', secure
  * strapiFetch 里的 401 重试仍然保留，兜住"停在页面上很久后直接发 Server Action"的情况。
  */
 export default async function proxy(request: NextRequest) {
+  // 仅在日韩预览库中兼容原有的个人页、关注和粉丝链接。
+  if (process.env.JPKR_PREVIEW === '1' && ['GET', 'HEAD'].includes(request.method)) {
+    const url = request.nextUrl.clone();
+    const match = url.pathname.match(/^\/([^/]+)\/user\/([^/]+)(\/(?:following|followers))?$/);
+    const handle = match && previewAliases.get(match[2]);
+    if (match && handle && routing.locales.some((locale) => locale === match[1])) {
+      url.pathname = `/${match[1]}/user/${handle}${match[3] ?? ''}`;
+      return NextResponse.redirect(url);
+    }
+  }
   const response = intl(request);
 
   const jwt = request.cookies.get(JWT_COOKIE)?.value;

@@ -225,6 +225,8 @@
     "likeBlock": "a aimé votre Block"
   },
   "Comment": {
+    "discussionSample": "Exemple de commentaire",
+    "simulated": "Contenu simulé",
     "heading": "Commentaires",
     "placeholder": "Partagez vos pensées…",
     "posting": "Envoi…",

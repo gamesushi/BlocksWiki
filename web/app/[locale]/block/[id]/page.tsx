@@ -24,6 +24,8 @@ import { DeleteButton } from '@/components/delete-button';
 import { BlockDescription } from '@/components/block-description';
 import { BlockCover } from '@/components/block-cover';
 import { CommentSection } from '@/components/comment-section';
+import { previewAliases } from '@/lib/jpkr-preview';
+import { localDiscussion } from '@/lib/jpkr-discussion';
 import { ReactionBar } from '@/components/reaction-bar';
 import { StanceToggle } from '@/components/stance-toggle';
 import { ReportButton } from '@/components/report-button';
@@ -150,8 +152,6 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
   // 权限以后端算好的 viewerCan 为准（含分类维护者）；接口没返回时退回旧规则
   const canEdit = block.viewerCan ? block.viewerCan.edit : isLocked ? !!me?.isAdmin : isAuthor;
   const canDelete = block.viewerCan ? block.viewerCan.delete : canEdit;
-  // 评论区头像：评论量小，等评论取回后再补一次批量查询，不拖慢上面的并发
-  const commentAvatars = await getAvatarMap(comments.map((c) => c.authorName));
   const productImage = block.productAttrs && (!block.templateKey || block.templateKey === 'beauty')
     ? block.coverImageUrl || extractProductImage(block.content)
     : null;
@@ -162,12 +162,29 @@ export default async function BlockPage({ params }: { params: Promise<{ id: stri
     ? { ...block.content, blocks: block.content.blocks.slice(1) }
     : block.content;
   const productDiscussion = block.templateKey === 'beauty' && !!block.productAttrs;
+  const previewDiscussion = productDiscussion && process.env.JPKR_PREVIEW === '1';
+  const preview = previewDiscussion ? await localDiscussion() : null;
+  const times = preview?.times[block.documentId];
+  const extra = preview?.samples[block.documentId]?.filter(c => !session?.blockedNames.includes(c.authorName));
+  const entries = extra?.length ? [...comments, ...extra].sort((a, b) =>
+    Date.parse(times?.[a.documentId] ?? a.createdAt) - Date.parse(times?.[b.documentId] ?? b.createdAt)
+  ) : comments;
+  const commentAvatars = await getAvatarMap(entries
+    .filter(c => !preview?.profiles.has(c.authorName))
+    .map(c => c.authorName));
+  for (const { authorName } of extra ?? []) {
+    const card = preview?.profiles.get(authorName);
+    if (card) commentAvatars[authorName] = { displayName: card.displayName, avatarUrl: card.avatarUrl };
+  }
   const discussion = (
     <CommentSection
       blockId={block.documentId}
-      initialComments={comments}
+      initialComments={entries}
       me={me?.username ?? null}
       avatars={commentAvatars}
+      simulatedAuthors={previewDiscussion ? [...previewAliases.values()] : undefined}
+      localPreview={!!preview}
+      previewTimes={times}
     />
   );
 

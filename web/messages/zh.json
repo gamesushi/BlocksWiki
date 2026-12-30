@@ -225,6 +225,8 @@
     "likeBlock": "赞了你的 Block"
   },
   "Comment": {
+    "discussionSample": "讨论样例",
+    "simulated": "模拟内容",
     "heading": "评论",
     "placeholder": "写下你的想法…",
     "posting": "发布中…",

@@ -225,6 +225,8 @@
     "likeBlock": "оценил(а) ваш Block"
   },
   "Comment": {
+    "discussionSample": "Пример комментария",
+    "simulated": "Смоделированные комментарии",
     "heading": "Комментарии",
     "placeholder": "Поделитесь мыслями…",
     "posting": "Отправка…",

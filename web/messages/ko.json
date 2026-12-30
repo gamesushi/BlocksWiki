@@ -225,6 +225,8 @@
     "likeBlock": "님이 회원님의 Block을 좋아합니다"
   },
   "Comment": {
+    "discussionSample": "예시 댓글",
+    "simulated": "예시 댓글",
     "heading": "댓글",
     "placeholder": "생각을 나눠보세요…",
     "posting": "게시 중…",

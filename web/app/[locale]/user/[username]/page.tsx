@@ -128,7 +128,7 @@ export default async function UserPage({
                   {tp('editProfile')}
                 </Link>
               )}
-              {me && !isSelf && (
+              {me && !isSelf && profile?.id !== null && (
                 <>
                   {/* 已屏蔽的人不显示关注/私信 —— 后端会拒，摆在这儿只会让人点了才知道 */}
                   {!isBlocked && (
