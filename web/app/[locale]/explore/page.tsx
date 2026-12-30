@@ -11,7 +11,11 @@ import type { Metadata } from 'next';
 import Link, { getPathname } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { getSession } from '@/app/actions/auth';
+import { getRecommendations } from '@/app/actions/recommend';
+import { RecommendedFollows } from '@/components/recommended-follows';
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
+import { getTrendingTags } from '@/app/actions/tags';
 import type { Channel, Connection } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -83,7 +87,11 @@ async function getExploreData() {
 export default async function ExplorePage() {
   const t = await getTranslations('Explore');
   const tc = await getTranslations('Common');
+  const session = await getSession();
   const { channels, previews } = await getExploreData();
+  const recs = session ? await getRecommendations() : { users: [], channels: [] };
+  // 按使用量排序而不是字母序 —— 探索页要的是"大家在聊什么"
+  const tags = await getTrendingTags(24);
 
   return (
     <main className="px-6 py-10">
@@ -91,6 +99,32 @@ export default async function ExplorePage() {
         <h1 className="text-lg font-medium tracking-tight">{t('title')}</h1>
         <Link href="/" className="text-sm bw-muted hover:text-base-content">{tc('backHome')}</Link>
       </header>
+
+      {tags.length > 0 && (
+        <section className="mb-10">
+          <h2 className="mb-3 bw-sep">{t('popularTags')}</h2>
+          <ul className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li key={tag.documentId}>
+                <Link
+                  href={`/tag/${tag.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-base-300 bg-base-100 px-3 py-1 text-xs text-base-content/70 transition-colors hover:border-primary/40 hover:text-base-content"
+                >
+                  {tag.color && (
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tag.color }} />
+                  )}
+                  #{tag.name}
+                  <span className="text-base-content/35 tabular-nums">{tag.blockCount}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {session && (
+        <RecommendedFollows users={recs.users} channels={recs.channels} />
+      )}
 
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {channels.map((ch) => {

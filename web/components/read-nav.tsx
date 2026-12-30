@@ -13,6 +13,7 @@ export function ReadNav({ ids }: { ids: string[] }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     setMounted(true);
     const sections = ids
       .map((id) => document.getElementById(`block-${id}`))

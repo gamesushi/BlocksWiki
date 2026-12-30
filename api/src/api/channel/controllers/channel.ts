@@ -29,24 +29,28 @@ function ensureVisibilityFields(fields: unknown) {
 }
 
 export default factories.createCoreController('api::channel.channel', ({ strapi }) => ({
-  /** private 频道仅属主+协作者可见（列表） */
+  /** private 频道仅属主+协作者可见（列表）；被审核下架的频道对普通用户隐藏 */
   async find(ctx) {
     ensureVisibilityFields(ctx.query?.fields);
     const response = await super.find(ctx);
     const username = ctx.state.user?.username;
+    const isAdmin = ctx.state.user?.isAdmin;
     if (Array.isArray(response?.data)) {
-      response.data = response.data.filter((ch: any) => canViewPrivateChannel(ch, username));
+      response.data = response.data.filter(
+        (ch: any) => canViewPrivateChannel(ch, username) && (isAdmin || !ch.hidden)
+      );
     }
     return response;
   },
 
-  /** private 频道对无权者返回 404（不暴露存在性） */
+  /** private 频道对无权者返回 404；被下架频道同样 404（不暴露存在性） */
   async findOne(ctx) {
     ensureVisibilityFields(ctx.query?.fields);
     const response = await super.findOne(ctx);
     const ch = response?.data;
-    if (ch && !canViewPrivateChannel(ch, ctx.state.user?.username)) {
-      return ctx.notFound();
+    if (ch) {
+      if (!canViewPrivateChannel(ch, ctx.state.user?.username)) return ctx.notFound();
+      if (ch.hidden && !ctx.state.user?.isAdmin) return ctx.notFound();
     }
     return response;
   },

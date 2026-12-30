@@ -1,7 +1,7 @@
 'use server';
 
 import { strapiFetch, type StrapiResponse } from '@/lib/strapi';
-import { blockGridFieldParams, FEED_PAGE_SIZE } from '@/lib/blocks-query';
+import { blockGridFieldParams, includeAllStances, FEED_PAGE_SIZE } from '@/lib/blocks-query';
 import type { Block, Channel } from '@/lib/types';
 
 export type SearchBlockPage = { blocks: Block[]; hasMore: boolean; page: number };
@@ -22,6 +22,8 @@ export async function searchBlocks(query: string, page: number): Promise<SearchB
     'pagination[pageSize]': String(FEED_PAGE_SIZE),
   });
   blockGridFieldParams(qs);
+  // 客观词条不进信息流，但必须搜得到 —— 搜索是找到一个词条最直接的路径
+  includeAllStances(qs);
 
   const res = await strapiFetch<StrapiResponse<Block[]>>(`/blocks?${qs}`, { revalidate: 0 });
   const total = res.meta?.pagination?.total ?? 0;

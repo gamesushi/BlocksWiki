@@ -7,12 +7,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 <!-- BEGIN:i18n-rules -->
 # i18n 约定（next-intl，子路径路由）
 
-本项目已接入多语言：**默认 zh-CN，另支持 en**。所有面向用户的文案必须进翻译词典，禁止在代码里硬编码任何语言（注释除外）。
+本项目已接入多语言：**默认 zh-CN（简体中文），中文另含 zh-TW（繁體中文），另支持 en、ru、fr、ja、ko、de、es、pt、it 共 11 种语言**。所有面向用户的文案必须进翻译词典，禁止在代码里硬编码任何语言（注释除外）。
 
 ## 路由与文件位置
 - 所有页面在 `app/[locale]/...` 下；`app/api/*`、`app/manifest.ts`、`app/robots.ts` 等**根级路由在 `[locale]` 之外**（无请求级 locale 上下文）。
-- locales 定义在 `i18n/routing.ts`（`locales: ['zh','en']`，`defaultLocale: 'zh'`）。
-- 词典：`messages/zh.json` 与 `messages/en.json`（两个文件**键必须一一对应**）。
+- locales 定义在 `i18n/routing.ts`（`locales: ['zh','zh-TW','en','ru','fr','ja','ko','de','es','pt','it']`，`defaultLocale: 'zh'`）。简体中文=zh（URL `/zh/...`），繁體中文=zh-TW（URL `/zh-TW/...`）。
+- 词典：`messages/` 下每个 locale 一个 JSON 文件（`zh.json`、`en.json`、`ru.json`、`fr.json`、`ja.json`、`ko.json`、`de.json`、`es.json`、`pt.json`、`it.json`），**所有文件键必须一一对应**。
 
 ## 取译文
 - **Server Component / Server Action**：`import {getTranslations} from 'next-intl/server'`，用 `const t = await getTranslations({locale, namespace})`（显式 locale，安全）或 `await getTranslations('Namespace')`（依赖请求上下文，只能在 `[locale]` 内用）。
@@ -46,7 +46,7 @@ UI 短语里为可读性可用中文（如「我的频道」），但裸实体�
 - 验证 i18n 是否真的接好：起 `next dev`，至少访问 `/`（应 307→`/zh`）、`/zh/publish`（应 200 且 `<html lang="zh-CN">` 并含 `<link rel="alternate" hrefLang=...>`）、`/manifest.webmanifest`（200）。数据页（feed/channel/block）需要后端，后端没起会 `ECONNREFUSED` 而 500——那是环境问题，不是 i18n 缺陷。
 
 ## 新增一条文案的步骤
-1. 在 `messages/zh.json` 和 `messages/en.json` **同时**加 key（保持键一致）。
+1. 在所有 `messages/*.json`（zh/en/ru/fr/ja/ko/de/es/pt/it）**同时**加 key（保持键与占位符一致）。
 2. 代码里用 `t('Namespace.key')` 引用。
 3. （可选）跑键对齐校验，确保两文件 key 数相同、占位符一致。
 

@@ -9,10 +9,18 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
+import { timingSafeEqual } from 'node:crypto';
+
+// 常量时间比较，防止通过响应耗时猜测密钥
+function safeEqual(a: string, b: string) {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
 
 export async function POST(req: NextRequest) {
   const secret = process.env.REVALIDATE_SECRET;
-  if (!secret || req.headers.get('x-revalidate-secret') !== secret) {
+  if (!secret || !safeEqual(req.headers.get('x-revalidate-secret') ?? '', secret)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 

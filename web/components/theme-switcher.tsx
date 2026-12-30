@@ -4,27 +4,29 @@ import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 /**
- * 风格切换器：可选 Mosaic（默认·Logo 蓝绿紫马赛克）/ Blocks（暖白·珊瑚）/
- * Corporate（商务·冷蓝）/ Cupcake（甜美·粉彩）/ Dracula（暗夜·紫），外加「跟随系统」。
+ * 风格切换器：柜台（默认）/ 柜台·深色 / Are.na，外加「跟随系统」（浅色=柜台，深色=柜台·深色）。
  * 实际换肤走 data-theme 属性（DaisyUI 多主题），选择持久化到 localStorage，
  * 由 layout 里的内联脚本在首屏前应用，避免闪烁（FOUC）。
  * 文案走 next-intl（Theme 命名空间），随 locale 本地化；hint 保留 daisyUI 主题原名。
  */
 const THEMES = [
   { value: 'system', hint: 'Auto' },
-  { value: 'blocks', hint: 'Blocks' },
-  { value: 'corporate', hint: 'Corporate' },
-  { value: 'cupcake', hint: 'Cupcake' },
-  { value: 'dracula', hint: 'Dracula' },
-  { value: 'mosaic', hint: 'Mosaic' },
+  { value: 'counter', hint: 'Counter' },
+  { value: 'counter-dark', hint: 'Counter Dark' },
+  { value: 'arena', hint: 'Are.na' },
 ] as const;
+
+const KNOWN = new Set<string>(THEMES.map((x) => x.value));
 
 export function ThemeSwitcher() {
   const [theme, setTheme] = useState<string>('system');
   const t = useTranslations('Theme');
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme') ?? 'system';
+    const raw = localStorage.getItem('theme') ?? 'system';
+    // 旧版本存过的主题名（mosaic 等）已下线，按"跟随系统"处理
+    const saved = KNOWN.has(raw) ? raw : 'system';
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     setTheme(saved);
   }, []);
 
@@ -34,6 +36,7 @@ export function ThemeSwitcher() {
     const root = document.documentElement;
     if (value === 'system') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', value);
+    (document.activeElement as HTMLElement | null)?.blur();
   };
 
   const current = THEMES.find((t) => t.value === theme) ?? THEMES[0];
@@ -45,7 +48,7 @@ export function ThemeSwitcher() {
         tabIndex={0}
         role="button"
         aria-label={t('ariaLabel')}
-        className="btn btn-ghost btn-sm rounded-full gap-1.5 px-2.5"
+        className="bw-nav-link inline-flex items-center gap-1.5 px-2.5"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -78,7 +81,7 @@ export function ThemeSwitcher() {
               className={theme === opt.value ? 'active' : ''}
             >
               <span className="flex-1 text-left text-sm">{t(opt.value)}</span>
-              <span className="text-[10px] uppercase tracking-wider text-base-content/40">{opt.hint}</span>
+              <span className="text-[10px] text-base-content/40">{opt.hint}</span>
             </button>
           </li>
         ))}

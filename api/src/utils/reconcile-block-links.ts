@@ -1,5 +1,6 @@
 /**
  * Block → Block 链接提取与 Connection 边协调。
+ * 两种引用都算：正文里的 /block/<id> 超链接，以及 blockEmbed 嵌入块（整块显示另一个 Block 的实时内容）。
  *
  * 设计：block 正文（Editor.js）里出现的 `/block/<id>` 超链接，在 block 保存时（生命周期钩子）
  * 被扫描，自动 upsert 成带 `targetBlock` 的 Connection 边，并维护：
@@ -45,6 +46,10 @@ export function extractBlockLinks(content: any): string[] {
         break;
       case 'image':
         ids.push(...extractIdsFromHtml(b.data?.caption));
+        break;
+      // 嵌入（整块引用另一个 Block，显示它的实时内容）：同样建边、计反链
+      case 'blockEmbed':
+        if (typeof b.data?.blockId === 'string' && b.data.blockId) ids.push(b.data.blockId);
         break;
       default:
         break;

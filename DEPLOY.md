@@ -57,16 +57,8 @@ cd /opt/blockswiki && sudo docker compose ps
 curl -sI https://api.yourdomain.com/api/channels | head -1   # 期望 200
 ```
 
-### 保留本地已有数据（可选）
-如果本机 `api/.tmp/data.db` 里已有频道/Block，想搬到线上：
-```bash
-# 在 VM 上，停容器后把文件塞进命名卷
-sudo docker compose stop strapi
-sudo docker run --rm -v blockswiki_strapi-data:/data -v $PWD/api/.tmp:/src \
-  busybox cp /src/data.db /data/data.db
-sudo docker compose start strapi
-```
-（`.env` / 密钥不会进仓库，迁移的是你自己的数据文件。）
+### 美妆资料库
+首次使用空卷启动，执行 `sudo docker compose exec strapi node scripts/seed-beauty.cjs` 录入首批单品。保留旧库离线备份，不要将旧 data.db 或抓取样本复制到新库。详见 [数据说明](docs/beauty-catalog.md)。
 
 ---
 
@@ -98,7 +90,7 @@ sudo docker compose start strapi
 | 变量 | 在哪设 | 作用 |
 |---|---|---|
 | `APP_KEYS` 等 6 个密钥 | VM 的 `/opt/blockswiki/.env` | Strapi 运行必需，脚本随机生成 |
-| `DATABASE_CLIENT` / `DATABASE_FILENAME` | VM `.env` | SQLite 文件位置（卷内 `.tmp/data.db`） |
+| `DATABASE_CLIENT` / `DATABASE_FILENAME` | VM `.env` | SQLite 文件位置（卷内 `.tmp/beauty.db`） |
 | `CORS_ORIGINS` | VM `.env` | 允许跨域的前端域名，逗号分隔 |
 | `STRAPI_URL` | Vercel 环境变量 | 前端指向的后端地址 |
 | `REVALIDATE_SECRET` | Vercel 环境变量 | 按需重新验证密钥 |

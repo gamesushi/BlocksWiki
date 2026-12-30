@@ -15,7 +15,7 @@ export async function followUser(
   try {
     await strapiFetch('/follow/user', { method: 'POST', body: { username, action } });
     revalidatePath(`/user/${username}`);
-    revalidatePath('/feed');
+    revalidatePath('/');
     return { ok: true };
   } catch (err) {
     if (err instanceof StrapiError && err.status === 401) return { ok: false, error: t('loginRequired') };
@@ -32,7 +32,7 @@ export async function followChannel(
   try {
     await strapiFetch('/follow/channel', { method: 'POST', body: { channelId, action } });
     revalidatePath(`/channel/${slug}`);
-    revalidatePath('/feed');
+    revalidatePath('/');
     return { ok: true };
   } catch (err) {
     if (err instanceof StrapiError) {

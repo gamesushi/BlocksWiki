@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_blocks",
+  "info": {
+    "singularName": "user-block",
+    "pluralName": "user-blocks",
+    "displayName": "UserBlock",
+    "description": "拉黑关系：blocker 屏蔽了 blocked。注意本站的「Block」是内容单元，这里说的是「屏蔽用户」，两者无关。全反规范化（id + name 都存），执行侧查询零 join。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "blockerId": {
+      "type": "integer",
+      "required": true
+    },
+    "blockerName": {
+      "type": "string"
+    },
+    "blockedId": {
+      "type": "integer",
+      "required": true
+    },
+    "blockedName": {
+      "type": "string"
+    },
+    "pairKey": {
+      "type": "string",
+      "unique": true
+    }
+  }
+}

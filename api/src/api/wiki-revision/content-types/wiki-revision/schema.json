@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wiki_revisions",
+  "info": {
+    "singularName": "wiki-revision",
+    "pluralName": "wiki-revisions",
+    "displayName": "WikiRevision",
+    "description": "Wiki 页的版本快照。每次创建、编辑、回滚各写一行，只增不改。没有对外路由，只经 wiki-page 的自定义接口读写。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "pageDocumentId": {
+      "type": "string",
+      "required": true
+    },
+    "version": {
+      "type": "integer",
+      "required": true,
+      "min": 1
+    },
+    "action": {
+      "type": "enumeration",
+      "enum": ["create", "update", "revert", "baseline"],
+      "required": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "json"
+    },
+    "items": {
+      "type": "json"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "editorId": {
+      "type": "integer"
+    },
+    "editorName": {
+      "type": "string"
+    },
+    "revertedFrom": {
+      "type": "integer"
+    }
+  }
+}

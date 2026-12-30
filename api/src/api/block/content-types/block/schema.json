@@ -17,7 +17,12 @@
     },
     "blockType": {
       "type": "enumeration",
-      "enum": ["text", "image", "link", "file"],
+      "enum": [
+        "text",
+        "image",
+        "link",
+        "file"
+      ],
       "default": "text",
       "required": true
     },
@@ -47,6 +52,22 @@
       "type": "integer",
       "default": 0,
       "min": 0
+    },
+    "likeCount": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "saveCount": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "reactions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::reaction.reaction",
+      "mappedBy": "block"
     },
     "comments": {
       "type": "relation",
@@ -82,6 +103,79 @@
     "incomingLinkCount": {
       "type": "integer",
       "min": 0
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "stance": {
+      "type": "enumeration",
+      "enum": [
+        "subjective",
+        "objective"
+      ],
+      "default": "subjective",
+      "description": "内容立场。subjective=个人看法（进信息流）；objective=词条事实（由 Wiki 维护，不进信息流）。普通用户发布的一律是 subjective，objective 只能由管理员提升。"
+    },
+    "locked": {
+      "type": "boolean",
+      "default": false,
+      "description": "锁定编辑：仅管理员可改动/删除。stance=objective 时由 lifecycle 自动置为 true。"
+    },
+    "rankScore": {
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "description": "综合互动分（含新鲜度衰减），Wiki 主观评价槽位的排序依据。见 utils/rank-score.ts。"
+    },
+    "productAttrs": {
+      "type": "json",
+      "description": "模板属性（历史上只用于美妆，故名 productAttrs）。结构由 templateKey 指定的模板决定，见 src/utils/templates.ts。"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "blocks"
+    },
+    "templateKey": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "分类模板 key（beauty / recipe / travel）。为空表示普通 Block。"
+    },
+    "facetCategory": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "派生筛选列：分类路径，段间用 / 连接。由 lifecycle 从模板属性生成，勿手写。"
+    },
+    "facetBrand": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "派生筛选列：品牌（或模板指定的同类字段）。"
+    },
+    "facetRegion": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "派生筛选列：地区（或模板指定的同类字段）。"
+    },
+    "facetScore": {
+      "type": "float",
+      "description": "派生排序列：0–1 归一化评分。"
+    },
+    "revision": {
+      "type": "integer",
+      "min": 1,
+      "description": "乐观锁版本号。空等同于 1（从未被编辑过的导入数据）。"
+    },
+    "section": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "板块（beauty / food / travel）。带模板的内容由模板决定，普通心得发布时选择。见 src/utils/sections.ts。"
+    },
+    "ownerWiki": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Wiki 页自有的文字段：所属 Wiki 页 documentId。编辑权跟随该页（见 utils/block-perms.ts）。"
     }
   }
 }

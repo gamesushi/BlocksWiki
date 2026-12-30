@@ -33,6 +33,7 @@ export function ChannelConnectButton({
   useEffect(() => {
     const q = query.trim();
     if (timer.current) clearTimeout(timer.current);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- effect 内同步状态是有意为之（防抖搜索/水合/props 重置），逐个改写有行为风险
     if (!q) { setResults([]); setSearching(false); return; }
     setSearching(true);
     timer.current = setTimeout(async () => {
@@ -78,7 +79,7 @@ export function ChannelConnectButton({
             />
           </div>
           {!query.trim() && (
-            <p className="px-3 pb-1 text-[10px] uppercase tracking-widest text-base-content/30">{tc('myChannels')}</p>
+            <p className="px-3 pb-1 text-[10px] text-base-content/30">{tc('myChannels')}</p>
           )}
           <ul className="max-h-64 overflow-y-auto">
             {searching && <li className="px-3 py-2 text-xs bw-muted">{t('searching')}</li>}

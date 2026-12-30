@@ -9,5 +9,35 @@ export default {
       handler: 'block.updateDescription',
       config: { policies: [] },
     },
+    {
+      method: 'POST',
+      path: '/blocks/:id/stance',
+      handler: 'block.setStance',
+      config: { policies: [] },
+    },
+    {
+      method: 'GET',
+      path: '/blocks/:id/usages',
+      handler: 'block.usages',
+      config: { policies: [] },
+    },
+    {
+      method: 'GET',
+      path: '/blocks/:id/revisions',
+      handler: 'block.revisions',
+      config: { policies: [] },
+    },
+    {
+      method: 'GET',
+      path: '/blocks/:id/revisions/:version',
+      handler: 'block.revisionDetail',
+      config: { policies: [] },
+    },
+    {
+      method: 'POST',
+      path: '/blocks/:id/revert',
+      handler: 'block.revert',
+      config: { policies: [] },
+    },
   ],
 };

@@ -16,11 +16,12 @@ export async function createChannel(
   if (!title) return { error: t('channelNameEmpty') };
   const raw = String(formData.get('visibility') ?? 'public');
   const visibility = raw === 'private' ? 'private' : 'public';
+  const tagIds = formData.getAll('tags').filter(Boolean).map(String);
 
   try {
     await strapiFetch<StrapiResponse<Channel>>('/channels', {
       method: 'POST',
-      body: { data: { title, visibility } },
+      body: { data: { title, visibility, ...(tagIds.length ? { tags: tagIds } : {}) } },
     });
   } catch (err) {
     if (err instanceof StrapiError) {
@@ -93,11 +94,12 @@ export async function updateChannel(
   const description = String(formData.get('description') ?? '').trim();
   const raw = String(formData.get('visibility') ?? 'public');
   const visibility = ['public', 'closed', 'private'].includes(raw) ? raw : 'public';
+  const tagIds = formData.getAll('tags').filter(Boolean).map(String);
 
   try {
     await strapiFetch(`/channels/${documentId}`, {
       method: 'PUT',
-      body: { data: { title, description, visibility } },
+      body: { data: { title, description, visibility, ...(tagIds.length ? { tags: tagIds } : {}) } },
     });
   } catch (err) {
     if (err instanceof StrapiError && err.status === 403) {

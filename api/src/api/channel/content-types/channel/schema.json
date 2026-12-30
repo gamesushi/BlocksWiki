@@ -76,6 +76,16 @@
       "type": "integer",
       "default": 0,
       "min": 0
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
+      "inversedBy": "channels"
     }
   }
 }

@@ -8,9 +8,11 @@ import { useFormatter } from 'next-intl';
 export function TimeAgo({
   date,
   className,
+  showDate = false,
 }: {
   date?: string | Date | null;
   className?: string;
+  showDate?: boolean;
 }) {
   const format = useFormatter();
   if (!date) return null;
@@ -19,7 +21,7 @@ export function TimeAgo({
 
   return (
     <time dateTime={d.toISOString()} className={className}>
-      {format.relativeTime(d, { style: 'short' })}
+      {showDate ? format.dateTime(d, { month: 'short', day: 'numeric' }) : format.relativeTime(d, { style: 'short' })}
     </time>
   );
 }

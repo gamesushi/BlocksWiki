@@ -24,6 +24,8 @@ export function NotificationRow({ n }: { n: AppNotification }) {
         return { text: t('addCollaborator', { ch }), href: n.targetChannelSlug ? `/channel/${n.targetChannelSlug}` : '#' };
       case 'comment_on_block':
         return { text: t('commentOnBlock'), href: n.targetBlockId ? `/block/${n.targetBlockId}` : '#' };
+      case 'like_block':
+        return { text: t('likeBlock'), href: n.targetBlockId ? `/block/${n.targetBlockId}` : '#' };
       default:
         return { text: t('default'), href: '#' };
     }

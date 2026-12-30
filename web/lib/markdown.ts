@@ -88,6 +88,7 @@ export function markdownToEditorJs(md: string): EditorJsOutput {
 /** Editor.js OutputData → HTML（expand 编辑器的「渲染后」预览用；与 RenderBlocks 语义一致）。 */
 export function editorJsToHtml(content: EditorJsOutput): string {
   return (content.blocks ?? [])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- 外部（Strapi/Editor.js）数据结构不固定，暂用 any
     .map((b: any) => {
       switch (b.type) {
         case 'header': {
@@ -101,7 +102,7 @@ export function editorJsToHtml(content: EditorJsOutput): string {
         case 'list': {
           const tag = b.data.style === 'ordered' ? 'ol' : 'ul';
           const items = (b.data.items ?? [])
-            .map((it: any) => `<li>${typeof it === 'string' ? it : it?.content ?? ''}</li>`)
+            .map((it: string | { content?: string }) => `<li>${typeof it === 'string' ? it : it?.content ?? ''}</li>`)
             .join('');
           return `<${tag}>${items}</${tag}>`;
         }

@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": {
+    "singularName": "tag",
+    "pluralName": "tags",
+    "displayName": "Tag",
+    "description": "扁平分类标签，可挂载到 Block 与 Channel，用于跨频道归类与发现。name 全局唯一，slug 用于 URL。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "slug": {
+      "type": "uid",
+      "target": "name"
+    },
+    "color": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 280
+    },
+    "blockCount": {
+      "type": "integer",
+      "default": 0,
+      "min": 0
+    },
+    "blocks": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::block.block",
+      "mappedBy": "tags"
+    },
+    "channels": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::channel.channel",
+      "mappedBy": "tags"
+    }
+  }
+}

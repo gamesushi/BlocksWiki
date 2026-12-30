@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wiki_refs",
+  "info": {
+    "singularName": "wiki-ref",
+    "pluralName": "wiki-refs",
+    "displayName": "WikiRef",
+    "description": "Block 正文里指向 Wiki 页的引用（反链索引）。全反规范化：wikiSlug 与 block 的展示字段都平铺在行上，Wiki 页尾列反链时零 join、零 populate。由 block 保存时的 reconcileWikiRefs 维护。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "wikiSlug": {
+      "type": "string",
+      "required": true
+    },
+    "blockDocumentId": {
+      "type": "string",
+      "required": true
+    },
+    "blockExcerpt": {
+      "type": "text"
+    },
+    "creatorName": {
+      "type": "string"
+    },
+    "pairKey": {
+      "type": "string",
+      "unique": true
+    }
+  }
+}
